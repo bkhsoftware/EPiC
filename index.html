@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EPiC - Exercise Programmer in Code</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+    <header>
+        <h1>EPiC</h1>
+        <p data-i18n="subtitle">Exercise Programmer in Code</p>
+        <select id="language-select" aria-label="Select language">
+            <option value="en">English</option>
+            <option value="es">Español</option>
+        </select>
+    </header>
+
+    <main>
+        <section id="user-input">
+            <h2 data-i18n="welcome">Welcome to EPiC</h2>
+            <p data-i18n="choose-option">Choose an option to get started:</p>
+            <nav>
+                <ul>
+                    <li><a href="exercise-browser.html" data-i18n="browse-exercises">Browse Exercises</a></li>
+                    <li><a href="#" data-i18n="create-workout">Create Workout (Coming Soon)</a></li>
+                    <li><a href="#" data-i18n="view-progress">View Progress (Coming Soon)</a></li>
+                </ul>
+            </nav>
+        </section>
+
+        <section id="exercise-routine">
+            <!-- This section can be used for quick stats or featured content -->
+        </section>
+    </main>
+
+    <footer>
+        <p data-i18n="copyright">&copy; 2024 Björn Kenneth Holmström. All rights reserved.</p>
+    </footer>
+
+    <script src="app.js" type="module"></script>
+</body>
+</html>
