@@ -25,7 +25,7 @@ const translations = {
     "exercise-browser": "EPiC Exercise Browser",
     "back-to-home": "Back to Home",
     filters: "Filters:",
-    "clear-filters"": "Clear Filters",
+    "clear-filters": "Clear Filters",
     difficulty: "Difficulty",
     type: "Type",
     equipment: "Equipment",
