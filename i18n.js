@@ -78,7 +78,7 @@ export function setLanguage(lang) {
     document.documentElement.lang = lang;
     updatePageLanguage();
   } else {
-    console.warn(`Language ${lang} not available, falling back to English`);
+    console.warn("Language " + lang + " not available, falling back to English");
     currentLanguage = 'en';
   }
 }
@@ -92,13 +92,13 @@ export function getCurrentLanguage() {
 }
 
 function updatePageLanguage() {
-  document.querySelectorAll('[data-i18n]').forEach(element => {
-    const key = element.getAttribute('data-i18n');
+  document.querySelectorAll('[data-i18n]').forEach(function(element) {
+    var key = element.getAttribute('data-i18n');
     element.textContent = translate(key);
   });
 }
 
 // Initialize the page language
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', function() {
   setLanguage(getCurrentLanguage());
 });
