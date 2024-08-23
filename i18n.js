@@ -35,7 +35,17 @@ const enTranslations = {
   page: "Page",
   of: "of",
   wiki: "Wiki",
-  video: "Video"
+  video: "Video",
+  "add-new-exercise": "Add New Exercise",
+  "exercise-name": "Name:",
+  "exercise-category": "Category:",
+  "exercise-difficulty": "Difficulty:",
+  "exercise-type": "Type:",
+  "exercise-equipment": "Equipment:",
+  "exercise-description": "Description:",
+  "exercise-instructions": "Instructions:",
+  "exercise-wiki-link": "Wiki Link:",
+  "exercise-video-link": "Video Link:",
 };
 
 const esTranslations = {
@@ -71,7 +81,17 @@ const esTranslations = {
   page: "Página",
   of: "de",
   wiki: "Wiki",
-  video: "Video"
+  video: "Video",
+  "add-new-exercise": "Añadir nuevo ejercicio",
+  "exercise-name": "Nombre:",
+  "exercise-category": "Categoría:",
+  "exercise-difficulty": "Dificultad:",
+  "exercise-type": "Tipo:",
+  "exercise-equipment": "Equipo:",
+  "exercise-description": "Descripción:",
+  "exercise-instructions": "Instrucciones:",
+  "exercise-wiki-link": "Enlace de Wiki:",
+  "exercise-video-link": "Enlace de Video:",
 };
 
 const translations = {
