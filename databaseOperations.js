@@ -3,7 +3,26 @@
 import database from './database.js';
 
 export async function getExercisesWithFilters(filters) {
-  return await database.getExercisesWithFilters(filters);
+    console.log('getExercisesWithFilters called with filters:', filters);
+    try {
+        const allExercises = await database.getAll('exercises');
+        console.log(`Retrieved ${allExercises.length} exercises from database`);
+        
+        const filteredExercises = allExercises.filter(exercise => {
+            for (let key in filters) {
+                if (filters[key] && exercise[key] != filters[key]) {
+                    return false;
+                }
+            }
+            return true;
+        });
+        
+        console.log(`Filtered to ${filteredExercises.length} exercises`);
+        return filteredExercises;
+    } catch (error) {
+        console.error('Error in getExercisesWithFilters:', error);
+        throw error;
+    }
 }
 
 export async function updateExerciseCategory(exerciseId, categoryId) {
@@ -28,7 +47,7 @@ export async function batchUpdateExerciseCategories(updates) {
   console.log('Batch update completed');
 }
 
-export async function addNewExercise(exerciseData, categoryId, difficultyId, typeId, equipmentId) {
+/*export async function addNewExercise(exerciseData, categoryId, difficultyId, typeId, equipmentId) {
   const newExercise = {
     ...exerciseData,
     categoryId: categoryId,
@@ -37,7 +56,7 @@ export async function addNewExercise(exerciseData, categoryId, difficultyId, typ
     equipmentId: equipmentId
   };
   return await database.add('exercises', newExercise);
-}
+}*/
 
 export async function getAllCategories() {
   return await database.getAll('exerciseCategories');
@@ -73,5 +92,22 @@ export async function getTypeName(typeId) {
 export async function getEquipmentName(equipmentId) {
   const equipment = await database.get('exerciseEquipments', equipmentId);
   return equipment ? equipment.name : 'Unknown Equipment';
+}
+
+export async function addNewExercise(exerciseData) {
+    console.log("Adding new exercise:", exerciseData); // Add this line for debugging
+    return await database.add('exercises', exerciseData);
+}
+
+export async function getAllExercises() {
+    return await database.getAll('exercises');
+}
+
+export async function updateExercise(exerciseData) {
+    return await database.put('exercises', exerciseData);
+}
+
+export async function deleteExercise(id) {
+    return await database.delete('exercises', id);
 }
 

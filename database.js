@@ -170,38 +170,47 @@ class Database {
   }
 
   async getExercisesWithFilters(filters) {
-    return this.dbOperation('exercises', 'readonly', (store) => {
-      // Start with all exercises
-      let index = store.index('name');
-      let query = index.openCursor();
+      console.log('database.getExercisesWithFilters called with filters:', filters);
+      return this.dbOperation('exercises', 'readonly', (store) => {
+          return new Promise((resolve, reject) => {
+              let matches = [];
+              let index = store.index('name');
+              let request = index.openCursor();
+              let count = 0;
 
-      return new Promise((resolve) => {
-        let matches = [];
+              request.onerror = (event) => {
+                  console.error('Error in cursor request:', event.target.error);
+                  reject(event.target.error);
+              };
 
-        query.onsuccess = (event) => {
-          let cursor = event.target.result;
-          if (cursor) {
-            let exercise = cursor.value;
-            let match = true;
+              request.onsuccess = (event) => {
+                  let cursor = event.target.result;
+                  if (cursor) {
+                      count++;
+                      if (count % 100 === 0) {
+                          console.log(`Processed ${count} exercises`);
+                      }
+                      let exercise = cursor.value;
+                      let match = true;
 
-            // Check if the exercise matches all filter criteria
-            for (let key in filters) {
-              if (filters[key] && exercise[key] != filters[key]) {
-                match = false;
-                break;
-              }
-            }
+                      for (let key in filters) {
+                          if (filters[key] && exercise[key] != filters[key]) {
+                              match = false;
+                              break;
+                          }
+                      }
 
-            if (match) {
-              matches.push(exercise);
-            }
-            cursor.continue();
-          } else {
-            resolve(matches);
-          }
-        };
+                      if (match) {
+                          matches.push(exercise);
+                      }
+                      cursor.continue();
+                  } else {
+                      console.log(`Found ${matches.length} matching exercises out of ${count} total`);
+                      resolve(matches);
+                  }
+              };
+          });
       });
-    });
   }
 }
 
