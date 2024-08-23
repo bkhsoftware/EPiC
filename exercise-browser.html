@@ -35,19 +35,21 @@
             </select>
         </section>
 
+        <button id="clear-filters" data-i18n="clear-filters">Clear Filters</button>
+
         <section id="exercise-list" class="exercise-list">
             <!-- Exercise items will be populated by JavaScript -->
         </section>
 
         <nav class="pagination">
-            <button id="prev-page" aria-label="Previous page" data-i18n="previous">Previous</button>
+            <button id="prev-page" data-i18n="previous">Previous</button>
             <span id="page-info">
                 <span data-i18n="page">Page</span> 
                 <span id="current-page">1</span> 
                 <span data-i18n="of">of</span> 
                 <span id="total-pages">1</span>
             </span>
-            <button id="next-page" aria-label="Next page" data-i18n="next">Next</button>
+            <button id="next-page" data-i18n="next">Next</button>
         </nav>
     </main>
 
@@ -64,7 +66,7 @@
             </div>
         </article>
     </template>
-
-    <script src="exercise-browser.js" type="module"></script>
+    <script type="module" src="i18n.js"></script>
+    <script type="module" src="exercise-browser.js"></script>
 </body>
 </html>

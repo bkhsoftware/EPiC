@@ -2,8 +2,8 @@
 import { setLanguage, translate, getCurrentLanguage } from './i18n.js';
 import database from './database.js';
 import { populateInitialData } from './dataManagement.js';
-import { populateInitialExercises, updateExerciseCategories } from './dataManagement.js';
-import { getAllCategories, getExercisesByCategory } from './databaseOperations.js';
+import { updateExerciseCategories } from './dataManagement.js';
+import { getAllCategories } from './databaseOperations.js';
 
 async function checkIfFirstRun() {
   try {
@@ -22,12 +22,17 @@ async function checkIfFirstRun() {
 async function initApp() {
   await database.open();
 
+  const isFirstRun = await checkIfFirstRun();
+
   if (isFirstRun) {
     console.log('First run detected. Initializing app data...');
     await populateInitialData();
+    await initializeCategories();
+    await populateInitialExercises();
   } else {
     console.log('App already initialized. Checking for updates...');
     // You can add update logic here if needed
+    // await updateExerciseCategories();
   }
 
   // Set initial language
@@ -40,17 +45,6 @@ async function initApp() {
     languageSelect.addEventListener('change', (event) => {
       setLanguage(event.target.value);
     });
-  }
-
-  const isFirstRun = await checkIfFirstRun();
-
-  if (isFirstRun) {
-    console.log('First run detected. Initializing app data...');
-    await initializeCategories();
-    await populateInitialExercises();
-  } else {
-    console.log('App already initialized. Checking for updates...');
-    await updateExerciseCategories();
   }
 
   // Update UI with translations

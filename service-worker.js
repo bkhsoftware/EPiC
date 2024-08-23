@@ -10,9 +10,10 @@ const urlsToCache = [
   '/app.js',
   '/database.js',
   '/i18n.js',
+  '/databaseOperations.js',
+  '/dataManagement.js',
+  '/exercise-browser.js',
   '/manifest.json',
-  '/icons/icon-192x192.png',
-  '/icons/icon-512x512.png',
   '/offline.html',
   // Add other assets (images, fonts, etc.) that should be available offline
 ];
@@ -20,7 +21,16 @@ const urlsToCache = [
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then((cache) => cache.addAll(urlsToCache))
+      .then((cache) => {
+        // Use addAll, but catch and log any errors
+        return Promise.all(
+          urlsToCache.map(url => {
+            return cache.add(url).catch(error => {
+              console.warn(`Failed to cache ${url}: ${error}`);
+            });
+          })
+        );
+      })
       .then(() => self.skipWaiting())
   );
 });
