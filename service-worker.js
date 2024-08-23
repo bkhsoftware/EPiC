@@ -1,6 +1,9 @@
 // service-worker.js
 
-const CACHE_NAME = 'epic-cache-v1';
+const VERSION = '1.0.0';
+console.log('Service Worker version:', VERSION);
+
+const CACHE_NAME = 'epic-cache-v2';
 const OFFLINE_URL = '/offline.html';
 
 const urlsToCache = [
@@ -9,10 +12,11 @@ const urlsToCache = [
   '/styles.css',
   '/app.js',
   '/database.js',
-  '/i18n.js',
+  '/i18n.js',  // Updated to new filename
+  '/databaseOperations.js',
+  '/dataManagement.js',
+  '/exercise-browser.js',
   '/manifest.json',
-  '/icons/icon-192x192.png',
-  '/icons/icon-512x512.png',
   '/offline.html',
   // Add other assets (images, fonts, etc.) that should be available offline
 ];
@@ -20,7 +24,16 @@ const urlsToCache = [
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then((cache) => cache.addAll(urlsToCache))
+      .then((cache) => {
+        console.log('Opened cache');
+        return Promise.all(
+          urlsToCache.map(url => {
+            return cache.add(url).catch(error => {
+              console.warn(`Failed to cache ${url}: ${error}`);
+            });
+          })
+        );
+      })
       .then(() => self.skipWaiting())
   );
 });
@@ -31,43 +44,46 @@ self.addEventListener('activate', (event) => {
       return Promise.all(
         cacheNames.map((cacheName) => {
           if (cacheName !== CACHE_NAME) {
+            console.log('Deleting old cache:', cacheName);
             return caches.delete(cacheName);
           }
         })
       );
-    }).then(() => self.clients.claim())
+    }).then(() => {
+      console.log('New service worker activated');
+      return self.clients.claim();
+    })
   );
 });
 
 self.addEventListener('fetch', (event) => {
+  // Check if the request is for a page navigation
   if (event.request.mode === 'navigate' || (event.request.method === 'GET' && event.request.headers.get('accept').includes('text/html'))) {
     event.respondWith(
-      fetch(event.request.url).catch((error) => {
+      fetch(event.request).catch((error) => {
+        console.log('Fetch failed; returning offline page instead.', error);
         return caches.match(OFFLINE_URL);
       })
     );
   } else {
+    // For non-HTML requests, try the network first, then the cache
     event.respondWith(
-      caches.match(event.request)
+      fetch(event.request)
         .then((response) => {
-          if (response) {
-            return response; // If valid response is found in cache return it
-          } else {
-            return fetch(event.request) // Fetch from network
-              .then((response) => {
-                if(!response || response.status !== 200 || response.type !== 'basic') {
-                  return response; // If the response was not valid, just return it
-                }
-                
-                let responseToCache = response.clone(); // Clone the response
-                caches.open(CACHE_NAME)
-                  .then((cache) => {
-                    cache.put(event.request, responseToCache); // Add response to cache
-                  });
-
-                return response;
-              });
+          // Clone the response before using it
+          const responseToCache = response.clone();
+          
+          // If online, update the cache
+          if (response.ok) {
+            caches.open(CACHE_NAME).then((cache) => {
+              cache.put(event.request, responseToCache);
+            });
           }
+          return response;
+        })
+        .catch(() => {
+          // If offline, try to return from cache
+          return caches.match(event.request);
         })
     );
   }

@@ -21,7 +21,7 @@ EPiC is a Progressive Web App (PWA) that helps users browse and filter exercises
 ### Prerequisites
 
 - Modern web browser with JavaScript enabled (e.g., Chrome, Firefox, Safari)
-- Internet connection for initial setup and syncing
+- Node.js and npm (for running a local development server)
 
 ### Installation
 
@@ -33,11 +33,24 @@ EPiC is a Progressive Web App (PWA) that helps users browse and filter exercises
    ```
    cd EPiC
    ```
-3. Open `index.html` in your web browser.
+3. Install http-server globally (if not already installed):
+   ```
+   npm install -g http-server
+   ```
+
+### Running the Application
+
+1. Start the local development server:
+   ```
+   http-server
+   ```
+2. Open your web browser and navigate to `http://localhost:8080` (or the port number provided by http-server).
+
+Note: Using a local development server is necessary to avoid CORS issues when loading module scripts.
 
 ### Usage
 
-1. Open the app in your web browser.
+1. Open the app in your web browser at `http://localhost:8080`.
 2. Navigate to the Exercise Browser.
 3. Use the filters to find exercises based on category, difficulty, type, or equipment.
 4. Click on an exercise to view more details.
@@ -47,9 +60,13 @@ EPiC is a Progressive Web App (PWA) that helps users browse and filter exercises
 
 To set up the development environment:
 
-1. Ensure you have a modern web browser and a text editor.
-2. No build process or dependencies are required at this stage.
-3. To test service worker functionality, you'll need to serve the app over HTTPS or via localhost.
+1. Ensure you have Node.js and npm installed.
+2. Follow the installation instructions above.
+3. Make sure all script tags in your HTML files use the `type="module"` attribute for ES6 module support.
+4. When using import statements in your JavaScript files, include the `.js` extension:
+   ```javascript
+   import { someFunction } from './someModule.js';
+   ```
 
 ## Contributing
 
@@ -71,4 +88,3 @@ This project is licensed under a custom license - see the [LICENSE.md](LICENSE.m
 - Add user accounts and data synchronization
 - Integrate diet and meal planning features
 - Expand exercise database and add more languages
-

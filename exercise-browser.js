@@ -1,5 +1,10 @@
 // exercise-browser.js
-import { setLanguage, translate, getCurrentLanguage } from './i18n.js';
+window.addEventListener('error', function(event) {
+  console.error('Global error:', event.error);
+  console.error('Stack trace:', event.error.stack);
+});
+
+import { setLanguage, translate, getCurrentLanguage, translations } from './i18n.js';
 import { 
   getAllCategories, getAllDifficulties, getAllTypes, getAllEquipments, 
   getExercisesWithFilters, getCategoryName, getDifficultyName, getTypeName, getEquipmentName 
@@ -12,7 +17,9 @@ let filters = {
   equipmentId: null
 };
 
-// Add this function to handle clearing filters
+let currentPage = 1;
+const exercisesPerPage = 10;
+
 function clearFilters() {
   filters = {
     categoryId: null,
@@ -21,32 +28,56 @@ function clearFilters() {
     equipmentId: null
   };
 
-  // Reset all select elements to their default option
   document.querySelectorAll('select').forEach(select => {
     select.value = '';
   });
 
-  // Refresh the exercise list
   currentPage = 1;
   displayExercisesWithFilters();
 }
 
-
-let currentPage = 1;
-const exercisesPerPage = 10;
-
 async function initExerciseBrowser() {
-  // ... (keep existing language setup code)
+  try {
+    setLanguage(getCurrentLanguage());
 
-  await initializeFilters();
-  updateUITranslations();
+    const languageSelect = document.getElementById('language-select');
+    if (languageSelect) {
+      languageSelect.value = getCurrentLanguage();
+      languageSelect.addEventListener('change', (event) => {
+        setLanguage(event.target.value);
+        updateUITranslations();
+        displayExercisesWithFilters();
+      });
+    }
 
-  document.getElementById('prev-page').addEventListener('click', () => changePage(-1));
-  document.getElementById('next-page').addEventListener('click', () => changePage(1));
-  document.getElementById('clear-filters').addEventListener('click', clearFilters);
+    await initializeFilters();
+    updateUITranslations();
+    await displayExercisesWithFilters();
 
-  // Initial display of exercises
-  await displayExercisesWithFilters();
+    const prevPageButton = document.getElementById('prev-page');
+    const nextPageButton = document.getElementById('next-page');
+    const clearFiltersButton = document.getElementById('clear-filters');
+
+    if (prevPageButton) {
+      prevPageButton.addEventListener('click', () => changePage(-1));
+    } else {
+      console.warn("'prev-page' element not found");
+    }
+
+    if (nextPageButton) {
+      nextPageButton.addEventListener('click', () => changePage(1));
+    } else {
+      console.warn("'next-page' element not found");
+    }
+
+    if (clearFiltersButton) {
+      clearFiltersButton.addEventListener('click', clearFilters);
+    } else {
+      console.warn("'clear-filters' element not found");
+    }
+  } catch (error) {
+    console.error('Error in initExerciseBrowser:', error);
+  }
 }
 
 async function initializeFilters() {
@@ -59,14 +90,18 @@ async function initializeFilters() {
 
   for (const setup of filterSetups) {
     const filterElement = document.getElementById(`${setup.id}-filter`);
-    const options = await setup.getAll();
-    populateFilterOptions(filterElement, options);
-    
-    filterElement.addEventListener('change', (event) => {
-      filters[`${setup.id}Id`] = event.target.value || null;
-      currentPage = 1;
-      displayExercisesWithFilters();
-    });
+    if (filterElement) {
+      const options = await setup.getAll();
+      populateFilterOptions(filterElement, options);
+      
+      filterElement.addEventListener('change', (event) => {
+        filters[`${setup.id}Id`] = event.target.value || null;
+        currentPage = 1;
+        displayExercisesWithFilters();
+      });
+    } else {
+      console.warn(`Filter element not found: ${setup.id}-filter`);
+    }
   }
 }
 
@@ -80,15 +115,22 @@ function populateFilterOptions(selectElement, options) {
   });
 }
 
-
-
 async function displayExercisesWithFilters() {
-  const exercises = await getExercisesWithFilters(filters);
-  displayExercises(exercises);
+  try {
+    const exercises = await getExercisesWithFilters(filters);
+    await displayExercises(exercises);
+  } catch (error) {
+    console.error('Error in displayExercisesWithFilters:', error);
+  }
 }
 
 async function displayExercises(exercises) {
   const exerciseList = document.getElementById('exercise-list');
+  if (!exerciseList) {
+    console.warn("Exercise list element not found");
+    return;
+  }
+
   exerciseList.innerHTML = '';
 
   const startIndex = (currentPage - 1) * exercisesPerPage;
@@ -105,6 +147,11 @@ async function displayExercises(exercises) {
 
 async function createExerciseElement(exercise) {
   const template = document.getElementById('exercise-item-template');
+  if (!template) {
+    console.warn("Exercise item template not found");
+    return document.createElement('div');
+  }
+
   const exerciseElement = template.content.cloneNode(true);
 
   exerciseElement.querySelector('.exercise-name').textContent = exercise.name;
@@ -130,14 +177,18 @@ async function createExerciseElement(exercise) {
 
 function updatePagination(totalExercises) {
   const totalPages = Math.ceil(totalExercises / exercisesPerPage);
-  document.getElementById('current-page').textContent = currentPage;
-  document.getElementById('total-pages').textContent = totalPages;
+  const currentPageElement = document.getElementById('current-page');
+  const totalPagesElement = document.getElementById('total-pages');
+  const prevPageButton = document.getElementById('prev-page');
+  const nextPageButton = document.getElementById('next-page');
+
+  if (currentPageElement) currentPageElement.textContent = currentPage;
+  if (totalPagesElement) totalPagesElement.textContent = totalPages;
   
-  document.getElementById('prev-page').disabled = currentPage === 1;
-  document.getElementById('next-page').disabled = currentPage === totalPages;
+  if (prevPageButton) prevPageButton.disabled = currentPage === 1;
+  if (nextPageButton) nextPageButton.disabled = currentPage === totalPages;
 }
 
-// Update changePage function
 function changePage(delta) {
   currentPage += delta;
   displayExercisesWithFilters();
@@ -148,7 +199,22 @@ function updateUITranslations() {
     const key = element.getAttribute('data-i18n');
     element.textContent = translate(key);
   });
+
+  updateFilterTranslations();
 }
 
-// Initialize the exercise browser
-initExerciseBrowser();
+function updateFilterTranslations() {
+  const filterIds = ['category', 'difficulty', 'type', 'equipment'];
+  filterIds.forEach(id => {
+    const filterElement = document.getElementById(`${id}-filter`);
+    if (filterElement) {
+      Array.from(filterElement.options).forEach(option => {
+        if (option.value !== '') {
+          option.textContent = translate(option.textContent);
+        }
+      });
+    }
+  });
+}
+
+document.addEventListener('DOMContentLoaded', initExerciseBrowser);
