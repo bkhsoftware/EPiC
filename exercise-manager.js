@@ -256,8 +256,16 @@ function updateUITranslations() {
     element.textContent = translate(key);
   });
 
-  updateFilterTranslations();
+  // Update filter labels
+  document.querySelectorAll('.filter-item label').forEach(label => {
+    const key = label.getAttribute('for').split('-')[0]; // Assumes IDs like 'category-filter'
+    label.textContent = translate(key);
+  });
+
+  // Re-display exercises to update their labels
+  displayExercisesWithFilters();
 }
+
 
 function updateFilterTranslations() {
   const filterIds = ['category', 'difficulty', 'type', 'equipment'];
@@ -380,6 +388,16 @@ function populateSelect(selectId, options) {
     select.appendChild(optionElement);
   });
 }
+
+document.getElementById('language-select').addEventListener('change', (event) => {
+  setLanguage(event.target.value);
+  updateUITranslations();
+});
+
+// Call updateUITranslations on page load
+document.addEventListener('DOMContentLoaded', () => {
+  updateUITranslations();
+});
 
 // Call this function when the page loads
 document.addEventListener("DOMContentLoaded", populateDropdowns);
