@@ -1,6 +1,6 @@
 // dataManagement.js
 
-import { batchUpdateExerciseCategories, getAllCategories } from './databaseOperations.js';
+import { batchUpdateExerciseCategories, getAllCategories, getAllExercises } from './databaseOperations.js';
 import database from './database.js';
 
 export async function populateInitialData() {
@@ -15,15 +15,28 @@ export async function populateInitialData() {
       return;
     }
 
-    await clearAllData();
-    console.log('All data cleared');
+    const databaseJustCleared = localStorage.getItem('databaseJustCleared') === 'true';
+    if (databaseJustCleared) {
+      console.log('Database was just cleared, skipping population');
+      return;
+    }
+
+//    await clearAllData();
+//    console.log('All data cleared');
 
     // Categories
     const categories = ['Calisthenics', 'Weightlifting', 'Cardio', 'Yoga', 'Pilates'];
     const categoryIds = {};
     for (const category of categories) {
-      const id = await database.add('exerciseCategories', { name: category });
-      categoryIds[category] = id;
+      const existingCategory = await database.dbOperation('exerciseCategories', 'readonly', store => 
+        store.index('name').get(category)
+      );
+      if (!existingCategory) {
+        const id = await database.add('exerciseCategories', { name: category });
+        categoryIds[category] = id;
+      } else {
+        categoryIds[category] = existingCategory.id;
+      }
     }
     console.log('Categories added:', categoryIds);
 
@@ -31,8 +44,15 @@ export async function populateInitialData() {
     const difficulties = ['Beginner', 'Intermediate', 'Advanced'];
     const difficultyIds = {};
     for (const difficulty of difficulties) {
-      const id = await database.add('exerciseDifficulties', { name: difficulty });
-      difficultyIds[difficulty] = id;
+      const existingDifficulty = await database.dbOperation('exerciseDifficulties', 'readonly', store => 
+        store.index('name').get(difficulty)
+      );
+      if (!existingDifficulty) {
+        const id = await database.add('exerciseDifficulties', { name: difficulty });
+        difficultyIds[difficulty] = id;
+      } else {
+        difficultyIds[difficulty] = existingDifficulty.id;
+      }
     }
     console.log('Difficulties added:', difficultyIds);
 
@@ -40,8 +60,15 @@ export async function populateInitialData() {
     const types = ['Strength', 'Endurance', 'Flexibility', 'Balance'];
     const typeIds = {};
     for (const type of types) {
-      const id = await database.add('exerciseTypes', { name: type });
-      typeIds[type] = id;
+      const existingType = await database.dbOperation('exerciseTypes', 'readonly', store => 
+        store.index('name').get(type)
+      );
+      if (!existingType) {
+        const id = await database.add('exerciseTypes', { name: type });
+        typeIds[type] = id;
+      } else {
+        typeIds[type] = existingType.id;
+      }
     }
     console.log('Types added:', typeIds);
 
@@ -49,8 +76,15 @@ export async function populateInitialData() {
     const equipment = ['None', 'Dumbbells', 'Barbell', 'Resistance Bands', 'Yoga Mat', 'Pull-up Bar'];
     const equipmentIds = {};
     for (const item of equipment) {
-      const id = await database.add('exerciseEquipments', { name: item });
-      equipmentIds[item] = id;
+      const existingEquipment = await database.dbOperation('exerciseEquipments', 'readonly', store => 
+        store.index('name').get(item)
+      );
+      if (!existingEquipment) {
+        const id = await database.add('exerciseEquipments', { name: item });
+        equipmentIds[item] = id;
+      } else {
+        equipmentIds[item] = existingEquipment.id;
+      }
     }
     console.log('Equipment added:', equipmentIds);
 
@@ -73,15 +107,20 @@ export async function populateInitialData() {
       { name: 'Dips', category: 'Calisthenics', difficulty: 'Intermediate', type: 'Strength', equipment: 'None' }
     ];
 
+    const existingExercises = await getAllExercises();
+    const existingExerciseNames = new Set(existingExercises.map(e => e.name));
+
     for (const exercise of exercises) {
-      const exerciseData = {
-        name: exercise.name,
-        categoryId: categoryIds[exercise.category],
-        difficultyId: difficultyIds[exercise.difficulty],
-        typeId: typeIds[exercise.type],
-        equipmentId: equipmentIds[exercise.equipment]
-      };
-      await database.add('exercises', exerciseData);
+      if (!existingExerciseNames.has(exercise.name)) {
+        const exerciseData = {
+          name: exercise.name,
+          categoryId: categoryIds[exercise.category],
+          difficultyId: difficultyIds[exercise.difficulty],
+          typeId: typeIds[exercise.type],
+          equipmentId: equipmentIds[exercise.equipment]
+        };
+        await database.add('exercises', exerciseData);
+      }
     }
     console.log('Exercises added');
 

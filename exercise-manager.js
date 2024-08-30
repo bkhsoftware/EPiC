@@ -52,7 +52,13 @@ function clearFilters() {
 async function initExerciseBrowser() {
   try {
     await database.open();
-    await populateInitialData(); // This will only populate if the database is empty
+    const databaseJustCleared = localStorage.getItem('databaseJustCleared') === 'true';
+    if (!databaseJustCleared) {
+      await populateInitialData(); // Only populate if the database wasn't just cleared
+    } else {
+      console.log('Database was just cleared, skipping initial population');
+      localStorage.removeItem('databaseJustCleared'); // Clear the flag
+    }
     setLanguage(getCurrentLanguage());
     await loadExercises();
     await initializeFilters();
@@ -60,7 +66,6 @@ async function initExerciseBrowser() {
     await displayExercisesWithFilters();
   } catch (error) {
     console.error('Error in initExerciseBrowser:', error);
-    alert('An error occurred while initializing the exercise browser. Please refresh the page and try again.');
   }
 }
 
@@ -427,11 +432,24 @@ async function clearDatabase() {
   if (confirm("Are you sure you want to clear the database? This will remove ALL exercises and cannot be undone.")) {
     try {
       await database.close();
-      await deleteDatabase();
-      await database.open();
-      exercises = [];
-      currentPage = 1;
-      await displayExercisesWithFilters();
+      const dbName = 'EPiCDatabase';
+      await new Promise((resolve, reject) => {
+        const request = indexedDB.deleteDatabase(dbName);
+        request.onerror = () => reject(new Error("Error deleting database."));
+        request.onsuccess = () => {
+          console.log("Database deleted successfully");
+          resolve();
+        };
+      });
+
+      // Set a flag in localStorage to indicate the database has just been cleared
+      localStorage.setItem('databaseJustCleared', 'true');
+
+      console.log("Database cleared");
+      exercises = []; // Clear the local exercises array
+      await displayExercisesWithFilters(); // Refresh the display
+      alert("Database has been cleared. The page will now reload.");
+      window.location.reload();
     } catch (error) {
       console.error("Error during database clear:", error);
       alert("An error occurred while clearing the database. Please try again.");
