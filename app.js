@@ -14,7 +14,6 @@ async function initApp() {
       console.log('First run detected. Initializing app data...');
       await populateInitialData();
       await initializeCategories();
-      await populateInitialExercises();
       await database.setAppSetting('initialized', true);
     } else {
       console.log('App already initialized. Checking for updates...');

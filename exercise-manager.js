@@ -419,6 +419,7 @@ async function resetDatabase() {
       await database.close();
       await deleteDatabase();
       await database.open();
+      localStorage.removeItem('databaseInitialized');
       await populateInitialData();
       await loadExercises();
       currentPage = 1;
@@ -444,13 +445,11 @@ async function clearDatabase() {
         };
       });
 
-      localStorage.removeItem('databaseInitialized');
       exercises = []; // Clear the local exercises array
 
       console.log("Database cleared and initialized flag reset");
       await database.open();
       await displayExercisesWithFilters(); // Refresh the display
-      alert("Database has been cleared. The page will now reload.");
       window.location.reload();
     } catch (error) {
       console.error("Error during database clear:", error);
