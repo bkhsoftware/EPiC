@@ -93,7 +93,6 @@ function setupEventListeners() {
 function handleLanguageChange(event) {
   setLanguage(event.target.value);
   updateUITranslations();
-  displayExercisesWithFilters();
 }
 
 async function initializeFilters() {
@@ -141,6 +140,7 @@ async function displayExercisesWithFilters() {
       return;
     }
     exerciseList.innerHTML = '<p>Fetching exercises, please wait...</p>';
+    exerciseList.innerHTML = '';
 
     const filteredExercises = exercises.filter(exercise => {
       for (let key in filters) {
