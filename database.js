@@ -30,6 +30,14 @@ class Database {
     });
   }
 
+  async close() {
+    if (this.db) {
+      this.db.close();
+      this.db = null;
+      console.log('Database closed');
+    }
+  }
+
   createObjectStores(db) {
 
     // App Settings
@@ -149,8 +157,8 @@ class Database {
   }
 
   // CRUD operations
-  async add(storeName, data) {
-    return this.dbOperation(storeName, 'readwrite', (store) => store.add(data));
+  async add(storeName, data, key = null) {
+    return this.dbOperation(storeName, 'readwrite', (store) => key ? store.add(data, key) : store.add(data));
   }
 
   async get(storeName, key) {
@@ -161,12 +169,21 @@ class Database {
     return this.dbOperation(storeName, 'readonly', (store) => store.getAll());
   }
 
-  async put(storeName, data) {
-    return this.dbOperation(storeName, 'readwrite', (store) => store.put(data));
+  async put(storeName, data, key = null) {
+    return this.dbOperation(storeName, 'readwrite', (store) => key ? store.put(data, key) : store.put(data));
   }
 
   async delete(storeName, key) {
     return this.dbOperation(storeName, 'readwrite', (store) => store.delete(key));
+  }
+
+  // Special operations for appSettings
+  async setAppSetting(key, value) {
+    return this.put('appSettings', value, key);
+  }
+
+  async getAppSetting(key) {
+    return this.get('appSettings', key);
   }
 
   async getExercisesWithFilters(filters) {
