@@ -6,7 +6,8 @@ EPiC is a Progressive Web App (PWA) that helps users browse and filter exercises
 
 - Browse a comprehensive database of exercises
 - Filter exercises by category, difficulty, type, and equipment
-- Add, Edit and Delete exercises
+- Add, edit, and delete exercises
+- Reset database to default state or clear all exercises
 - Offline functionality for use without internet connection
 - Multi-language support (currently English and Spanish)
 - Responsive design for use on various devices
@@ -49,13 +50,16 @@ EPiC is a Progressive Web App (PWA) that helps users browse and filter exercises
 
 Note: Using a local development server is necessary to avoid CORS issues when loading module scripts.
 
-### Usage
+## Usage
 
 1. Open the app in your web browser at `http://localhost:8080`.
-2. Navigate to the Exercise Browser.
-3. Use the filters to find exercises based on category, difficulty, type, or equipment.
-4. Click on an exercise to view more details.
-5. Use the language selector to switch between English and Spanish.
+2. Use the filters to find exercises based on category, difficulty, type, or equipment.
+3. Click on an exercise to view more details.
+4. Use the "Add Exercise" button to add new exercises to the database.
+5. Use the "Edit" and "Delete" buttons to modify or remove existing exercises.
+6. Use the "Reset Database" button to restore the default set of exercises.
+7. Use the "Clear Database" button to remove all exercises from the database.
+8. Use the language selector to switch between English and Spanish.
 
 ## Development
 
@@ -89,3 +93,4 @@ This project is licensed under a custom license - see the [LICENSE.md](LICENSE.m
 - Add user accounts and data synchronization
 - Integrate diet and meal planning features
 - Expand exercise database and add more languages
+- Implement data export and import functionality
