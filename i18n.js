@@ -18,23 +18,63 @@ const enTranslations = {
   offlineTip: "Tip: Make sure you're connected to the internet to sync your latest workouts and access new features.",
   subtitle: "Exercise Programmer in Code",
   "choose-option": "Choose an option to get started:",
-  "browse-exercises": "Browse Exercises",
+  "manage-exercises": "Manage Exercises",
   "create-workout": "Create Workout (Coming Soon)",
   "view-progress": "View Progress (Coming Soon)",
   copyright: "© 2024 Björn Kenneth Holmström. All rights reserved.",
-  "exercise-browser": "EPiC Exercise Browser",
+  "exercise-manager": "EPiC Exercise Manager",
   "back-to-home": "Back to Home",
   filters: "Filters:",
+  category: "Category",
   difficulty: "Difficulty",
   type: "Type",
   equipment: "Equipment",
   "clear-filters": "Clear Filters",
+  "add-exercise": "Add Exercise",
   previous: "Previous",
   next: "Next",
   page: "Page",
   of: "of",
   wiki: "Wiki",
-  video: "Video"
+  video: "Video",
+  "add-new-exercise": "Add New Exercise",
+  "exercise-name": "Name:",
+  "exercise-category": "Category:",
+  "exercise-difficulty": "Difficulty:",
+  "exercise-type": "Type:",
+  "exercise-equipment": "Equipment:",
+  "exercise-description": "Description:",
+  "exercise-instructions": "Instructions:",
+  "exercise-wiki-link": "Wiki Link:",
+  "exercise-video-link": "Video Link:",
+  "reset-database": "Reset Database to Default",
+  "clear-database": "Clear Database",
+
+  // Categories
+  Calisthenics: "Calisthenics",
+  Weightlifting: "Weightlifting",
+  Cardio: "Cardio",
+  Yoga: "Yoga",
+  Pilates: "Pilates",
+
+  // Difficulties
+  Beginner: "Beginner",
+  Intermediate: "Intermediate",
+  Advanced: "Advanced",
+
+  // Types
+  Strength: "Strength",
+  Endurance: "Endurance",
+  Flexibility: "Flexibility",
+  Balance: "Balance",
+
+  // Equipment
+  None: "None",
+  Dumbbells: "Dumbbells",
+  Barbell: "Barbell",
+  "Resistance Bands": "Resistance Bands",
+  "Yoga Mat": "Yoga Mat",
+  "Pull-up Bar": "Pull-up Bar",
 };
 
 const esTranslations = {
@@ -53,14 +93,16 @@ const esTranslations = {
   offlineTip: "Consejo: Asegúrate de estar conectado a internet para sincronizar tus últimos entrenamientos y acceder a nuevas funciones.",
   subtitle: "Programador de Ejercicios en Código",
   "choose-option": "Elige una opción para comenzar:",
-  "browse-exercises": "Explorar Ejercicios",
+  "manage-exercises": "Gestionar Ejercicios",
   "create-workout": "Crear Entrenamiento (Próximamente)",
   "view-progress": "Ver Progreso (Próximamente)",
   copyright: "© 2024 Björn Kenneth Holmström. Todos los derechos reservados.",
-  "exercise-browser": "Explorador de Ejercicios EPiC",
+  "exercise-manager": "Gerente de Ejercicios EPiC",
   "back-to-home": "Volver al Inicio",
   filters: "Filtros:",
   "clear-filters": "Limpiar Filtros",
+  "add-exercise": "Añadir Ejercicio",
+  category: "Categoría",
   difficulty: "Dificultad",
   type: "Tipo",
   equipment: "Equipo",
@@ -69,7 +111,45 @@ const esTranslations = {
   page: "Página",
   of: "de",
   wiki: "Wiki",
-  video: "Video"
+  video: "Video",
+  "add-new-exercise": "Añadir nuevo ejercicio",
+  "exercise-name": "Nombre:",
+  "exercise-category": "Categoría:",
+  "exercise-difficulty": "Dificultad:",
+  "exercise-type": "Tipo:",
+  "exercise-equipment": "Equipo:",
+  "exercise-description": "Descripción:",
+  "exercise-instructions": "Instrucciones:",
+  "exercise-wiki-link": "Enlace de Wiki:",
+  "exercise-video-link": "Enlace de Video:",
+  "reset-database": "Restablecer Base de Datos",
+  "clear-database": "Limpiar Base de Datos",
+
+  // Categories
+  Calisthenics: "Calistenia",
+  Weightlifting: "Levantamiento de pesas",
+  Cardio: "Cardio",
+  Yoga: "Yoga",
+  Pilates: "Pilates",
+
+  // Difficulties
+  Beginner: "Principiante",
+  Intermediate: "Intermedio",
+  Advanced: "Avanzado",
+
+  // Types
+  Strength: "Fuerza",
+  Endurance: "Resistencia",
+  Flexibility: "Flexibilidad",
+  Balance: "Equilibrio",
+
+  // Equipment
+  None: "Ninguno",
+  Dumbbells: "Mancuernas",
+  Barbell: "Barra",
+  "Resistance Bands": "Bandas de resistencia",
+  "Yoga Mat": "Esterilla de yoga",
+  "Pull-up Bar": "Barra de dominadas",
 };
 
 const translations = {
@@ -80,20 +160,24 @@ const translations = {
 export function setLanguage(lang) {
   if (translations[lang]) {
     currentLanguage = lang;
+    localStorage.setItem('epicLanguage', lang); // Store the language in localStorage
     document.documentElement.lang = lang;
     updatePageLanguage();
   } else {
     console.warn("Language " + lang + " not available, falling back to English");
     currentLanguage = 'en';
+    localStorage.setItem('epicLanguage', 'en');
   }
 }
 
-export function translate(key) {
-  return translations[currentLanguage][key] || translations['en'][key] || key;
+export function getCurrentLanguage() {
+  // Retrieve the language from localStorage, fallback to 'en' if not set
+  return localStorage.getItem('epicLanguage') || 'en';
 }
 
-export function getCurrentLanguage() {
-  return currentLanguage;
+export function translate(key) {
+  // Use getCurrentLanguage() instead of currentLanguage to ensure we're always using the latest setting
+  return translations[getCurrentLanguage()][key] || translations['en'][key] || key;
 }
 
 function updatePageLanguage() {

@@ -1,54 +1,43 @@
-// app.js
 import { setLanguage, translate, getCurrentLanguage } from './i18n.js';
 import database from './database.js';
 import { populateInitialData } from './dataManagement.js';
 import { updateExerciseCategories } from './dataManagement.js';
 import { getAllCategories } from './databaseOperations.js';
 
-async function checkIfFirstRun() {
-  try {
-    const appInitialized = await database.get('appSettings', 'appInitialized');
-    if (appInitialized === undefined) {
-      await database.put('appSettings', true, 'appInitialized');
-      return true;
-    }
-    return false;
-  } catch (error) {
-    console.error('Error checking if first run:', error);
-    return true;
-  }
-}
-
 async function initApp() {
-  await database.open();
+  try {
+    await database.open();
 
-  const isFirstRun = await checkIfFirstRun();
+    const isInitialized = localStorage.getItem('databaseInitialized') === 'true';
 
-  if (isFirstRun) {
-    console.log('First run detected. Initializing app data...');
-    await populateInitialData();
-    await initializeCategories();
-    await populateInitialExercises();
-  } else {
-    console.log('App already initialized. Checking for updates...');
-    // You can add update logic here if needed
-    // await updateExerciseCategories();
+    if (!isInitialized) {
+      console.log('First run detected. Initializing app data...');
+      await populateInitialData();
+      await initializeCategories();
+      localStorage.setItem('databaseInitialized', 'true');
+    } else {
+      console.log('App already initialized. Checking for updates...');
+      // You can add update logic here if needed
+      // await updateExerciseCategories();
+    }
+
+    // Set initial language
+    setLanguage(getCurrentLanguage());
+
+    // Add event listener for language selection
+    const languageSelect = document.getElementById('language-select');
+    if (languageSelect) {
+      languageSelect.value = getCurrentLanguage();
+      languageSelect.addEventListener('change', (event) => {
+        setLanguage(event.target.value);
+      });
+    }
+
+    // Update UI with translations
+    updateUITranslations();
+  } catch (error) {
+    console.error('Error initializing app:', error);
   }
-
-  // Set initial language
-  setLanguage(getCurrentLanguage());
-
-  // Add event listener for language selection
-  const languageSelect = document.getElementById('language-select');
-  if (languageSelect) {
-    languageSelect.value = getCurrentLanguage();
-    languageSelect.addEventListener('change', (event) => {
-      setLanguage(event.target.value);
-    });
-  }
-
-  // Update UI with translations
-  updateUITranslations();
 }
 
 function updateUITranslations() {
@@ -77,7 +66,7 @@ async function saveWorkout(workoutData) {
 }
 
 // Initialize the app
-initApp();
+initApp().catch(error => console.error('Error in initApp:', error));
 
 // Register service worker
 if ('serviceWorker' in navigator) {

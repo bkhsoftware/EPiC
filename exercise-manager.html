@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EPiC Exercise Manager</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+      <h1 data-i18n="exercise-manager">EPiC Exercise Manager</h1>
+      <nav>
+        <a href="index.html" data-i18n="back-to-home">Back to Home</a>
+      </nav>
+      <select id="language-select" aria-label="Select language">
+        <option value="en">English</option>
+        <option value="es">Español</option>
+      </select>
+    </header>
+
+    <main>
+        <section id="filters" class="section filters">
+            <h2 data-i18n="filters">Filters:</h2>
+            <div class="filter-container">
+                <div class="filter-item">
+                    <label for="category-filter" data-i18n="category">Category</label>
+                    <select id="category-filter"></select>
+                </div>
+                <div class="filter-item">
+                    <label for="difficulty-filter" data-i18n="difficulty">Difficulty</label>
+                    <select id="difficulty-filter"></select>
+                </div>
+                <div class="filter-item">
+                    <label for="type-filter" data-i18n="type">Type</label>
+                    <select id="type-filter"></select>
+                </div>
+                <div class="filter-item">
+                    <label for="equipment-filter" data-i18n="equipment">Equipment</label>
+                    <select id="equipment-filter"></select>
+                </div>
+                <button id="clear-filters" data-i18n="clear-filters">Clear Filters</button>
+            </div>
+        </section>
+
+
+        <div class="admin-actions">
+            <div class="left-actions">
+                <button id="add-exercise" data-i18n="add-exercise">Add Exercise</button>
+            </div>
+            <div class="right-actions">
+                <button id="resetDatabase" class="reset-button" data-i18n="reset-database">Reset Database (to Default)</button>
+                <button id="clearDatabase" class="clear-button" data-i18n="clear-database">Clear Database</button>
+            </div>
+        </div>
+
+        <section id="exercise-list" class="exercise-list">
+            <!-- Exercise items will be populated by JavaScript -->
+        </section>
+
+        <nav class="pagination">
+            <button id="prev-page" data-i18n="previous">Previous</button>
+            <span id="page-info">
+                <span data-i18n="page">Page</span> 
+                <span id="current-page">1</span> 
+                <span data-i18n="of">of</span> 
+                <span id="total-pages">1</span>
+            </span>
+            <button id="next-page" data-i18n="next">Next</button>
+        </nav>
+    </main>
+
+    <template id="exercise-item-template">
+        <article class="exercise-item">
+            <div class="exercise-icon"></div>
+            <div class="exercise-info">
+                <h3 class="exercise-name"></h3>
+                <p class="exercise-details"></p>
+            </div>
+            <div class="exercise-links">
+                <a href="#" class="wiki-link" target="_blank" rel="noopener noreferrer" data-i18n="wiki">Wiki</a>
+                <a href="#" class="video-link" target="_blank" rel="noopener noreferrer" data-i18n="video">Video</a>
+            </div>
+        </article>
+    </template>
+    <script type="module" src="i18n.js"></script>
+    <script type="module" src="exercise-manager.js"></script>
+    <div id="loading-spinner" style="display: none;">
+      <div class="spinner"></div>
+    </div>
+    <div id="add-exercise-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 data-i18n="add-new-exercise">Add New Exercise</h2>
+            <form id="add-exercise-form">
+                <label for="exercise-name" data-i18n="exercise-name">Name:</label>
+                <input type="text" id="exercise-name" required>
+
+                <label for="exercise-category" data-i18n="exercise-category">Category:</label>
+                <select id="exercise-category" required></select>
+
+                <label for="exercise-difficulty" data-i18n="exercise-difficulty">Difficulty:</label>
+                <select id="exercise-difficulty" required></select>
+
+                <label for="exercise-type" data-i18n="exercise-type">Type:</label>
+                <select id="exercise-type" required></select>
+
+                <label for="exercise-equipment" data-i18n="exercise-equipment">Equipment:</label>
+                <select id="exercise-equipment" required></select>
+
+                <label for="exercise-description" data-i18n="exercise-description">Description:</label>
+                <textarea id="exercise-description" rows="4"></textarea>
+
+                <label for="exercise-instructions" data-i18n="exercise-instructions">Instructions:</label>
+                <textarea id="exercise-instructions" rows="4"></textarea>
+
+                <label for="exercise-wiki-link" data-i18n="exercise-wiki-link">Wiki Link:</label>
+                <input type="url" id="exercise-wiki-link">
+
+                <label for="exercise-video-link" data-i18n="exercise-video-link">Video Link:</label>
+                <input type="url" id="exercise-video-link">
+
+                <button type="submit" data-i18n="add-exercise">Add Exercise</button>
+            </form>
+        </div>
+    </div>
+    <script type="module">
+      import { setLanguage, getCurrentLanguage } from './i18n.js';
+
+      document.addEventListener('DOMContentLoaded', () => {
+        const languageSelect = document.getElementById('language-select');
+        if (languageSelect) {
+          languageSelect.value = getCurrentLanguage();
+          languageSelect.addEventListener('change', (event) => {
+            setLanguage(event.target.value);
+          });
+        }
+      });
+    </script>
+</body>
+</html>
