@@ -52,13 +52,15 @@ function clearFilters() {
 async function initExerciseBrowser() {
   try {
     await database.open();
-    const databaseJustCleared = localStorage.getItem('databaseJustCleared') === 'true';
-    if (!databaseJustCleared) {
-      await populateInitialData(); // Only populate if the database wasn't just cleared
+    const isInitialized = localStorage.getItem('databaseInitialized') === 'true';
+
+    if (!isInitialized) {
+      console.log('Database not initialized, populating initial data');
+      await populateInitialData();
     } else {
-      console.log('Database was just cleared, skipping initial population');
-      localStorage.removeItem('databaseJustCleared'); // Clear the flag
+      console.log('Database already initialized, skipping initial population');
     }
+
     setLanguage(getCurrentLanguage());
     await loadExercises();
     await initializeFilters();
@@ -442,11 +444,11 @@ async function clearDatabase() {
         };
       });
 
-      // Set a flag in localStorage to indicate the database has just been cleared
-      localStorage.setItem('databaseJustCleared', 'true');
-
-      console.log("Database cleared");
+      localStorage.removeItem('databaseInitialized');
       exercises = []; // Clear the local exercises array
+
+      console.log("Database cleared and initialized flag reset");
+      await database.open();
       await displayExercisesWithFilters(); // Refresh the display
       alert("Database has been cleared. The page will now reload.");
       window.location.reload();
