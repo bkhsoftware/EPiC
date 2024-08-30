@@ -179,20 +179,20 @@ async function displayExercises(exercises) {
         exerciseElement.innerHTML = `
             <h3 class="exercise-name">${exercise.name}</h3>
             <div class="exercise-details">
-                <p><strong>Category:</strong> ${await getCategoryName(exercise.categoryId)}</p>
-                <p><strong>Difficulty:</strong> ${await getDifficultyName(exercise.difficultyId)}</p>
-                <p><strong>Type:</strong> ${await getTypeName(exercise.typeId)}</p>
-                <p><strong>Equipment:</strong> ${await getEquipmentName(exercise.equipmentId)}</p>
-                ${exercise.description ? `<p><strong>Description:</strong> ${exercise.description}</p>` : ''}
-                ${exercise.instructions ? `<p><strong>Instructions:</strong> ${exercise.instructions}</p>` : ''}
+                <p><strong>${translate('category')}:</strong> ${await getCategoryName(exercise.categoryId)}</p>
+                <p><strong>${translate('difficulty')}:</strong> ${await getDifficultyName(exercise.difficultyId)}</p>
+                <p><strong>${translate('type')}:</strong> ${await getTypeName(exercise.typeId)}</p>
+                <p><strong>${translate('equipment')}:</strong> ${await getEquipmentName(exercise.equipmentId)}</p>
+                ${exercise.description ? `<p><strong>${translate('exercise-description')}:</strong> ${exercise.description}</p>` : ''}
+                ${exercise.instructions ? `<p><strong>${translate('exercise-instructions')}:</strong> ${exercise.instructions}</p>` : ''}
             </div>
             <div class="exercise-links">
-                ${exercise.wikiLink ? `<p><strong>Wiki:</strong> <a href="${exercise.wikiLink}" target="_blank" rel="noopener noreferrer">Link</a></p>` : ''}
-                ${exercise.videoLink ? `<p><strong>Video:</strong> <a href="${exercise.videoLink}" target="_blank" rel="noopener noreferrer">Link</a></p>` : ''}
+                ${exercise.wikiLink ? `<p><strong>${translate('wiki')}:</strong> <a href="${exercise.wikiLink}" target="_blank" rel="noopener noreferrer">${translate('wiki')}</a></p>` : ''}
+                ${exercise.videoLink ? `<p><strong>${translate('video')}:</strong> <a href="${exercise.videoLink}" target="_blank" rel="noopener noreferrer">${translate('video')}</a></p>` : ''}
             </div>
             <div class="exercise-actions">
-                <button class="edit-btn" onclick="editExercise(${exercise.id})">Edit</button>
-                <button class="delete-btn" onclick="confirmDelete(${exercise.id})">Delete</button>
+                <button class="edit-btn" onclick="editExercise(${exercise.id})">${translate('edit')}</button>
+                <button class="delete-btn" onclick="confirmDelete(${exercise.id})">${translate('delete')}</button>
             </div>
         `;
         exerciseList.appendChild(exerciseElement);
