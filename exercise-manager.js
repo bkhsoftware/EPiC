@@ -448,7 +448,7 @@ async function clearDatabase() {
       });
 
       exercises = []; // Clear the local exercises array
-      localStorage.removeItem('databaseInitialized'); // Ensure the flag is removed
+      //localStorage.removeItem('databaseInitialized'); // Ensure the flag is removed
 
       console.log("Database cleared and initialized flag reset");
       await database.open();
