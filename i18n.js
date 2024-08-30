@@ -102,20 +102,24 @@ const translations = {
 export function setLanguage(lang) {
   if (translations[lang]) {
     currentLanguage = lang;
+    localStorage.setItem('epicLanguage', lang); // Store the language in localStorage
     document.documentElement.lang = lang;
     updatePageLanguage();
   } else {
     console.warn(`Language ${lang} not available, falling back to English`);
     currentLanguage = 'en';
+    localStorage.setItem('epicLanguage', 'en');
   }
 }
 
-export function translate(key) {
-  return translations[currentLanguage][key] || translations['en'][key] || key;
+export function getCurrentLanguage() {
+  // Retrieve the language from localStorage, fallback to 'en' if not set
+  return localStorage.getItem('epicLanguage') || 'en';
 }
 
-export function getCurrentLanguage() {
-  return currentLanguage;
+export function translate(key) {
+  // Use getCurrentLanguage() instead of currentLanguage to ensure we're always using the latest setting
+  return translations[getCurrentLanguage()][key] || translations['en'][key] || key;
 }
 
 function updatePageLanguage() {

@@ -6,6 +6,7 @@ EPiC is a Progressive Web App (PWA) that helps users browse and filter exercises
 
 - Browse a comprehensive database of exercises
 - Filter exercises by category, difficulty, type, and equipment
+- Add, Edit and Delete exercises
 - Offline functionality for use without internet connection
 - Multi-language support (currently English and Spanish)
 - Responsive design for use on various devices
