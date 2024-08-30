@@ -418,12 +418,14 @@ async function resetDatabase() {
     try {
       await database.close();
       await deleteDatabase();
+      localStorage.removeItem('databaseInitialized'); // Ensure this line is here
       await database.open();
-      localStorage.removeItem('databaseInitialized');
       await populateInitialData();
       await loadExercises();
       currentPage = 1;
       await displayExercisesWithFilters();
+      localStorage.setItem('databaseInitialized', 'true'); // Set the flag after successful initialization
+      alert("Database has been reset to its default state.");
     } catch (error) {
       console.error("Error during database reset:", error);
       alert("An error occurred while resetting the database. Please try again.");
@@ -446,6 +448,7 @@ async function clearDatabase() {
       });
 
       exercises = []; // Clear the local exercises array
+      localStorage.removeItem('databaseInitialized'); // Ensure the flag is removed
 
       console.log("Database cleared and initialized flag reset");
       await database.open();

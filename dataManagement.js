@@ -7,13 +7,13 @@ export async function populateInitialData() {
   try {
     console.log('Starting populateInitialData');
 
-    const isInitialized = localStorage.getItem('databaseInitialized') === 'true';
+/*    const isInitialized = localStorage.getItem('databaseInitialized') === 'true';
     console.log('Initialized status:', isInitialized);
 
     if (isInitialized) {
       console.log('Database already initialized');
       return;
-    }
+    }*/
 
     await clearAllData();
     console.log('All data cleared');
@@ -57,10 +57,14 @@ export async function populateInitialData() {
       { name: 'Dips', category: 'Calisthenics', difficulty: 'Intermediate', type: 'Strength', equipment: 'None' }
     ];
 
-    for (const exercise of exercises) {
-      await addUniqueExercise(exercise, categoryIds, difficultyIds, typeIds, equipmentIds);
+    try {
+      for (const exercise of exercises) {
+        await addUniqueExercise(exercise, categoryIds, difficultyIds, typeIds, equipmentIds);
+      }
+      console.log('Exercises added');
+    } catch (error) {
+      console.error('Error adding exercises:', error);
     }
-    console.log('Exercises added');
 
     console.log('About to set initialized flag');
     localStorage.setItem('databaseInitialized', 'true');
@@ -76,12 +80,22 @@ export async function populateInitialData() {
 async function addUniqueItems(storeName, items) {
   const ids = {};
   for (const item of items) {
-    const existingItem = await database.dbOperation(storeName, 'readonly', store => 
+    let existingItem = await database.dbOperation(storeName, 'readonly', store => 
       store.index('name').get(item)
     );
     if (!existingItem) {
-      const id = await database.add(storeName, { name: item });
-      ids[item] = id;
+      try {
+        const id = await database.add(storeName, { name: item });
+        ids[item] = id;
+      } catch (error) {
+        console.warn(`Failed to add ${item} to ${storeName}:`, error);
+        existingItem = await database.dbOperation(storeName, 'readonly', store => 
+          store.index('name').get(item)
+        );
+        if (existingItem) {
+          ids[item] = existingItem.id;
+        }
+      }
     } else {
       ids[item] = existingItem.id;
     }
@@ -90,10 +104,7 @@ async function addUniqueItems(storeName, items) {
 }
 
 async function addUniqueExercise(exercise, categoryIds, difficultyIds, typeIds, equipmentIds) {
-  const existingExercise = await database.dbOperation('exercises', 'readonly', store => 
-    store.index('name').get(exercise.name)
-  );
-  if (!existingExercise) {
+  try {
     const exerciseData = {
       name: exercise.name,
       categoryId: categoryIds[exercise.category],
@@ -102,9 +113,14 @@ async function addUniqueExercise(exercise, categoryIds, difficultyIds, typeIds, 
       equipmentId: equipmentIds[exercise.equipment]
     };
     await database.add('exercises', exerciseData);
+  } catch (error) {
+    if (error.name === 'ConstraintError') {
+      console.warn(`Exercise ${exercise.name} already exists. Skipping.`);
+    } else {
+      throw error;
+    }
   }
 }
-
 
 async function clearAllData() {
   const stores = ['exerciseCategories', 'exerciseDifficulties', 'exerciseTypes', 'exerciseEquipments', 'exercises', 'appSettings'];

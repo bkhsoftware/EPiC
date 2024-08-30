@@ -8,13 +8,13 @@ async function initApp() {
   try {
     await database.open();
 
-    const isInitialized = await database.getAppSetting('initialized');
+    const isInitialized = localStorage.getItem('databaseInitialized') === 'true';
 
     if (!isInitialized) {
       console.log('First run detected. Initializing app data...');
       await populateInitialData();
       await initializeCategories();
-      await database.setAppSetting('initialized', true);
+      localStorage.setItem('databaseInitialized', 'true');
     } else {
       console.log('App already initialized. Checking for updates...');
       // You can add update logic here if needed
