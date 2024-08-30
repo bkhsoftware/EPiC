@@ -201,20 +201,20 @@ async function createExerciseElement(exercise) {
   exerciseElement.innerHTML = `
     <h3 class="exercise-name">${exercise.name}</h3>
     <div class="exercise-details">
-      <p><strong>${translate('Category')}:</strong> ${translate(categoryName)}</p>
-      <p><strong>${translate('Difficulty')}:</strong> ${translate(difficultyName)}</p>
-      <p><strong>${translate('Type')}:</strong> ${translate(typeName)}</p>
-      <p><strong>${translate('Equipment')}:</strong> ${translate(equipmentName)}</p>
-      ${exercise.description ? `<p><strong>${translate('Description')}:</strong> ${exercise.description}</p>` : ''}
-      ${exercise.instructions ? `<p><strong>${translate('Instructions')}:</strong> ${exercise.instructions}</p>` : ''}
+      <p><strong>${translate('category')}:</strong> ${translate(categoryName)}</p>
+      <p><strong>${translate('difficulty')}:</strong> ${translate(difficultyName)}</p>
+      <p><strong>${translate('type')}:</strong> ${translate(typeName)}</p>
+      <p><strong>${translate('equipment')}:</strong> ${translate(equipmentName)}</p>
+      ${exercise.description ? `<p><strong>${translate('description')}:</strong> ${exercise.description}</p>` : ''}
+      ${exercise.instructions ? `<p><strong>${translate('instructions')}:</strong> ${exercise.instructions}</p>` : ''}
     </div>
     <div class="exercise-links">
-      ${exercise.wikiLink ? `<p><strong>${translate('Wiki')}:</strong> <a href="${exercise.wikiLink}" target="_blank" rel="noopener noreferrer">${translate('Wiki')}</a></p>` : ''}
-      ${exercise.videoLink ? `<p><strong>${translate('Video')}:</strong> <a href="${exercise.videoLink}" target="_blank" rel="noopener noreferrer">${translate('Video')}</a></p>` : ''}
+      ${exercise.wikiLink ? `<p><strong>${translate('wiki')}:</strong> <a href="${exercise.wikiLink}" target="_blank" rel="noopener noreferrer">${translate('wiki')}</a></p>` : ''}
+      ${exercise.videoLink ? `<p><strong>${translate('video')}:</strong> <a href="${exercise.videoLink}" target="_blank" rel="noopener noreferrer">${translate('video')}</a></p>` : ''}
     </div>
     <div class="exercise-actions">
-      <button class="edit-btn" onclick="editExercise(${exercise.id})">${translate('Edit')}</button>
-      <button class="delete-btn" onclick="confirmDelete(${exercise.id})">${translate('Delete')}</button>
+      <button class="edit-btn" onclick="editExercise(${exercise.id})">${translate('edit')}</button>
+      <button class="delete-btn" onclick="confirmDelete(${exercise.id})">${translate('delete')}</button>
     </div>
   `;
   return exerciseElement;
@@ -268,6 +268,15 @@ function updateUITranslations() {
           option.textContent = translate('All');
         }
       });
+    }
+  });
+
+  // Update filter labels
+  const filterLabels = ['category', 'difficulty', 'type', 'equipment'];
+  filterLabels.forEach(id => {
+    const labelElement = document.querySelector(`label[for="${id}-filter"]`);
+    if (labelElement) {
+      labelElement.textContent = translate(id);
     }
   });
 
