@@ -399,6 +399,47 @@ function populateSelect(selectId, options) {
   });
 }
 
+async function resetDatabase() {
+    if (confirm("Are you sure you want to reset the database to its default state? This will remove all custom exercises and restore the initial set.")) {
+        const dbName = 'EPiCDatabase';
+        const request = indexedDB.deleteDatabase(dbName);
+
+        request.onerror = function(event) {
+            console.error("Error resetting database.");
+        };
+
+        request.onsuccess = async function(event) {
+            console.log("Database reset successfully");
+            alert("Database has been reset to its default state. The page will now reload.");
+            await database.open(); // Reopen the database
+            await populateInitialData(); // Populate initial data
+            window.location.reload();
+        };
+    }
+}
+
+
+async function clearDatabase() {
+    if (confirm("Are you sure you want to clear the database? This will remove ALL exercises and cannot be undone.")) {
+        const dbName = 'EPiCDatabase';
+        const request = indexedDB.deleteDatabase(dbName);
+
+        request.onerror = function(event) {
+            console.error("Error clearing database.");
+        };
+
+        request.onsuccess = async function(event) {
+            console.log("Database cleared successfully");
+            alert("Database has been cleared. The page will now reload.");
+            await database.open(); // Reopen the database
+            window.location.reload();
+        };
+    }
+}
+
+document.getElementById('resetDatabase').addEventListener('click', resetDatabase);
+document.getElementById('clearDatabase').addEventListener('click', clearDatabase);
+
 document.getElementById('language-select').addEventListener('change', (event) => {
   setLanguage(event.target.value);
   updateUITranslations();

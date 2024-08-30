@@ -67,7 +67,7 @@ class Database {
 
     if (!db.objectStoreNames.contains('exercises')) {
       const exercisesStore = db.createObjectStore('exercises', { keyPath: 'id', autoIncrement: true });
-      exercisesStore.createIndex('name', 'name', { unique: false });
+      exercisesStore.createIndex('name', 'name', { unique: true }); // Add unique constraint
       exercisesStore.createIndex('categoryId', 'categoryId', { unique: false });
       exercisesStore.createIndex('difficultyId', 'difficultyId', { unique: false });
       exercisesStore.createIndex('typeId', 'typeId', { unique: false });

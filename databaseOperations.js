@@ -95,8 +95,24 @@ export async function getEquipmentName(equipmentId) {
 }
 
 export async function addNewExercise(exerciseData) {
-    console.log("Adding new exercise:", exerciseData); // Add this line for debugging
-    return await database.add('exercises', exerciseData);
+    console.log("Adding new exercise:", exerciseData);
+    try {
+        // Check if an exercise with the same name already exists
+        const existingExercise = await database.dbOperation('exercises', 'readonly', store => 
+            store.index('name').get(exerciseData.name)
+        );
+
+        if (existingExercise) {
+            console.log(`Exercise with name "${exerciseData.name}" already exists. Updating instead of adding.`);
+            exerciseData.id = existingExercise.id; // Ensure we update the existing exercise
+            return await database.put('exercises', exerciseData);
+        } else {
+            return await database.add('exercises', exerciseData);
+        }
+    } catch (error) {
+        console.error("Error in addNewExercise:", error);
+        throw error;
+    }
 }
 
 export async function getAllExercises() {

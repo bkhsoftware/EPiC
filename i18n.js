@@ -47,6 +47,8 @@ const enTranslations = {
   "exercise-instructions": "Instructions:",
   "exercise-wiki-link": "Wiki Link:",
   "exercise-video-link": "Video Link:",
+  "reset-database": "Reset Database to Default",
+  "clear-database": "Clear Database",
 
   // Categories
   Calisthenics: "Calisthenics",
@@ -120,6 +122,8 @@ const esTranslations = {
   "exercise-instructions": "Instrucciones:",
   "exercise-wiki-link": "Enlace de Wiki:",
   "exercise-video-link": "Enlace de Video:",
+  "reset-database": "Restablecer Base de Datos",
+  "clear-database": "Limpiar Base de Datos",
 
   // Categories
   Calisthenics: "Calistenia",

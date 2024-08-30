@@ -103,6 +103,67 @@ select, input {
 }
 
 /* Exercise Manager Styles */
+.admin-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding: 10px;
+    background-color: #f0f0f0;
+    border-radius: 5px;
+}
+
+.left-actions, .right-actions {
+    display: flex;
+    align-items: center;
+}
+
+.right-actions {
+    gap: 10px; /* This creates space between the Reset and Clear buttons */
+}
+
+#add-exercise {
+    background-color: #3498db; /* Light blue color */
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.3s ease;
+}
+
+#add-exercise:hover {
+    background-color: #2980b9; /* Slightly darker blue on hover */
+}
+
+
+.reset-button, .clear-button {
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.3s ease;
+}
+
+.reset-button {
+    background-color: #e74c3c; /* Red color for caution */
+}
+
+.reset-button:hover {
+    background-color: #c0392b; /* Darker red on hover */
+}
+
+.clear-button {
+    background-color: #f39c12; /* Orange color for warning */
+}
+
+.clear-button:hover {
+    background-color: #d35400; /* Darker orange on hover */
+}
+
 .filters {
   margin-bottom: 20px;
 }
@@ -316,21 +377,6 @@ select, input {
 .link-value {
     color: #777;
     word-break: break-all;
-}
-
-#add-exercise {
-    background-color: #3498db; /* Light blue color */
-    color: white;
-    border: none;
-    padding: 10px 20px;
-    border-radius: 5px;
-    cursor: pointer;
-    font-size: 16px;
-    transition: background-color 0.3s ease;
-}
-
-#add-exercise:hover {
-    background-color: #2980b9; /* Slightly darker blue on hover */
 }
 
 .modal {
