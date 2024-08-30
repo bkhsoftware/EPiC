@@ -47,6 +47,32 @@ const enTranslations = {
   "exercise-instructions": "Instructions:",
   "exercise-wiki-link": "Wiki Link:",
   "exercise-video-link": "Video Link:",
+
+  // Categories
+  Calisthenics: "Calisthenics",
+  Weightlifting: "Weightlifting",
+  Cardio: "Cardio",
+  Yoga: "Yoga",
+  Pilates: "Pilates",
+
+  // Difficulties
+  Beginner: "Beginner",
+  Intermediate: "Intermediate",
+  Advanced: "Advanced",
+
+  // Types
+  Strength: "Strength",
+  Endurance: "Endurance",
+  Flexibility: "Flexibility",
+  Balance: "Balance",
+
+  // Equipment
+  None: "None",
+  Dumbbells: "Dumbbells",
+  Barbell: "Barbell",
+  "Resistance Bands": "Resistance Bands",
+  "Yoga Mat": "Yoga Mat",
+  "Pull-up Bar": "Pull-up Bar",
 };
 
 const esTranslations = {
@@ -94,6 +120,32 @@ const esTranslations = {
   "exercise-instructions": "Instrucciones:",
   "exercise-wiki-link": "Enlace de Wiki:",
   "exercise-video-link": "Enlace de Video:",
+
+  // Categories
+  Calisthenics: "Calistenia",
+  Weightlifting: "Levantamiento de pesas",
+  Cardio: "Cardio",
+  Yoga: "Yoga",
+  Pilates: "Pilates",
+
+  // Difficulties
+  Beginner: "Principiante",
+  Intermediate: "Intermedio",
+  Advanced: "Avanzado",
+
+  // Types
+  Strength: "Fuerza",
+  Endurance: "Resistencia",
+  Flexibility: "Flexibilidad",
+  Balance: "Equilibrio",
+
+  // Equipment
+  None: "Ninguno",
+  Dumbbells: "Mancuernas",
+  Barbell: "Barra",
+  "Resistance Bands": "Bandas de resistencia",
+  "Yoga Mat": "Esterilla de yoga",
+  "Pull-up Bar": "Barra de dominadas",
 };
 
 const translations = {

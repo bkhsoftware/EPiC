@@ -115,7 +115,7 @@ async function initializeFilters() {
 }
 
 function populateFilterOptions(selectElement, options) {
-  selectElement.innerHTML = '<option value="">All</option>';
+  selectElement.innerHTML = `<option value="">${translate('All')}</option>`;
   options.forEach(option => {
     const optionElement = document.createElement('option');
     optionElement.value = option.id;
@@ -179,20 +179,20 @@ async function displayExercises(exercises) {
         exerciseElement.innerHTML = `
             <h3 class="exercise-name">${exercise.name}</h3>
             <div class="exercise-details">
-                <p><strong>${translate('category')}:</strong> ${await getCategoryName(exercise.categoryId)}</p>
-                <p><strong>${translate('difficulty')}:</strong> ${await getDifficultyName(exercise.difficultyId)}</p>
-                <p><strong>${translate('type')}:</strong> ${await getTypeName(exercise.typeId)}</p>
-                <p><strong>${translate('equipment')}:</strong> ${await getEquipmentName(exercise.equipmentId)}</p>
-                ${exercise.description ? `<p><strong>${translate('exercise-description')}:</strong> ${exercise.description}</p>` : ''}
-                ${exercise.instructions ? `<p><strong>${translate('exercise-instructions')}:</strong> ${exercise.instructions}</p>` : ''}
+                <p><strong>${translate('Category')}:</strong> ${translate(await getCategoryName(exercise.categoryId))}</p>
+                <p><strong>${translate('Difficulty')}:</strong> ${translate(await getDifficultyName(exercise.difficultyId))}</p>
+                <p><strong>${translate('Type')}:</strong> ${translate(await getTypeName(exercise.typeId))}</p>
+                <p><strong>${translate('Equipment')}:</strong> ${translate(await getEquipmentName(exercise.equipmentId))}</p>
+                ${exercise.description ? `<p><strong>${translate('Description')}:</strong> ${exercise.description}</p>` : ''}
+                ${exercise.instructions ? `<p><strong>${translate('Instructions')}:</strong> ${exercise.instructions}</p>` : ''}
             </div>
             <div class="exercise-links">
-                ${exercise.wikiLink ? `<p><strong>${translate('wiki')}:</strong> <a href="${exercise.wikiLink}" target="_blank" rel="noopener noreferrer">${translate('wiki')}</a></p>` : ''}
-                ${exercise.videoLink ? `<p><strong>${translate('video')}:</strong> <a href="${exercise.videoLink}" target="_blank" rel="noopener noreferrer">${translate('video')}</a></p>` : ''}
+                ${exercise.wikiLink ? `<p><strong>${translate('Wiki')}:</strong> <a href="${exercise.wikiLink}" target="_blank" rel="noopener noreferrer">${translate('Wiki')}</a></p>` : ''}
+                ${exercise.videoLink ? `<p><strong>${translate('Video')}:</strong> <a href="${exercise.videoLink}" target="_blank" rel="noopener noreferrer">${translate('Video')}</a></p>` : ''}
             </div>
             <div class="exercise-actions">
-                <button class="edit-btn" onclick="editExercise(${exercise.id})">${translate('edit')}</button>
-                <button class="delete-btn" onclick="confirmDelete(${exercise.id})">${translate('delete')}</button>
+                <button class="edit-btn" onclick="editExercise(${exercise.id})">${translate('Edit')}</button>
+                <button class="delete-btn" onclick="confirmDelete(${exercise.id})">${translate('Delete')}</button>
             </div>
         `;
         exerciseList.appendChild(exerciseElement);
@@ -256,16 +256,26 @@ function updateUITranslations() {
     element.textContent = translate(key);
   });
 
-  // Update filter labels
-  document.querySelectorAll('.filter-item label').forEach(label => {
-    const key = label.getAttribute('for').split('-')[0]; // Assumes IDs like 'category-filter'
-    label.textContent = translate(key);
+  // Update filter labels and options
+  document.querySelectorAll('.filter-item').forEach(item => {
+    const label = item.querySelector('label');
+    const select = item.querySelector('select');
+    if (label && select) {
+      const key = select.id.split('-')[0]; // Assumes IDs like 'category-filter'
+      label.textContent = translate(key.charAt(0).toUpperCase() + key.slice(1));
+      Array.from(select.options).forEach(option => {
+        if (option.value !== '') {
+          option.textContent = translate(option.textContent);
+        } else {
+          option.textContent = translate('All');
+        }
+      });
+    }
   });
 
   // Re-display exercises to update their labels
   displayExercisesWithFilters();
 }
-
 
 function updateFilterTranslations() {
   const filterIds = ['category', 'difficulty', 'type', 'equipment'];
@@ -380,11 +390,11 @@ async function populateDropdowns() {
 
 function populateSelect(selectId, options) {
   const select = document.getElementById(selectId);
-  select.innerHTML = '<option value="">Select...</option>';
+  select.innerHTML = `<option value="">${translate('Select')}...</option>`;
   options.forEach(option => {
     const optionElement = document.createElement("option");
     optionElement.value = option.id;
-    optionElement.textContent = option.name;
+    optionElement.textContent = translate(option.name);
     select.appendChild(optionElement);
   });
 }
