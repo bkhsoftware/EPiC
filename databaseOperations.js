@@ -81,12 +81,20 @@ export async function addNewExercise(exerciseData) {
     }
 }
 
-export async function getAllExercises() {
-    return await database.getAll('exercises');
+export async function updateExercise(exerciseData) {
+    console.log("Updating exercise:", exerciseData);
+    try {
+        const result = await database.put('exercises', exerciseData);
+        console.log("Exercise updated successfully:", result);
+        return result;
+    } catch (error) {
+        console.error("Error in updateExercise:", error);
+        throw error;
+    }
 }
 
-export async function updateExercise(exerciseData) {
-    return await database.put('exercises', exerciseData, exerciseData.id);
+export async function getAllExercises() {
+    return await database.getAll('exercises');
 }
 
 export async function deleteExercise(id) {

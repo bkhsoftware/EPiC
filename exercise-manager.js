@@ -8,7 +8,8 @@ import { setLanguage, translate, getCurrentLanguage } from './i18n.js';
 import { 
   getAllCategories, getAllDifficulties, getAllTypes, getAllEquipments, 
   getCategoryName, getDifficultyName, getTypeName, getEquipmentName,
-  addNewExercise, deleteExercise as dbDeleteExercise, getAllExercises
+  addNewExercise, deleteExercise as dbDeleteExercise, getAllExercises,
+  updateExercise
 } from './databaseOperations.js';
 import { populateInitialData } from './dataManagement.js';
 import database from './database.js';
@@ -48,6 +49,9 @@ function clearFilters() {
   currentPage = 1;
   displayExercisesWithFilters();
 }
+
+let addExerciseModal = document.getElementById("add-exercise-modal");
+let editExerciseModal = document.getElementById("edit-exercise-modal");
 
 async function initExerciseBrowser() {
   try {
@@ -141,6 +145,9 @@ async function displayExercisesWithFilters() {
     }
     exerciseList.innerHTML = '<p>Fetching exercises, please wait...</p>';
     exerciseList.innerHTML = '';
+
+    // Fetch the latest exercises from the database
+    exercises = await getAllExercises();
 
     const filteredExercises = exercises.filter(exercise => {
       for (let key in filters) {
@@ -308,10 +315,7 @@ function setupClearFilters() {
 }
 
 function editExercise(id) {
-    // Implement edit functionality
-    console.log(`Editing exercise with id: ${id}`);
-    // You might want to open a modal or navigate to an edit page
-    // For now, we'll just log the action
+    openEditExerciseModal(id);
 }
 
 function confirmDelete(id) {
@@ -391,12 +395,128 @@ document.getElementById("add-exercise-form").onsubmit = async function(event) {
     await addNewExercise(newExercise);
     modal.style.display = "none";
     await displayExercisesWithFilters(); // Refresh the exercise list
-    alert("Exercise added successfully!");
   } catch (error) {
     console.error("Error adding exercise:", error);
     alert("Failed to add exercise. Please try again.");
   }
 }
+
+async function openEditExerciseModal(exerciseId) {
+    const exercise = exercises.find(ex => ex.id === exerciseId);
+    if (!exercise) {
+        console.error(`Exercise with id ${exerciseId} not found`);
+        return;
+    }
+
+    // Populate dropdowns
+    await populateDropdowns();
+
+    document.getElementById("edit-exercise-id").value = exercise.id;
+    document.getElementById("edit-exercise-name").value = exercise.name;
+    document.getElementById("edit-exercise-category").value = exercise.categoryId;
+    document.getElementById("edit-exercise-difficulty").value = exercise.difficultyId;
+    document.getElementById("edit-exercise-type").value = exercise.typeId;
+    document.getElementById("edit-exercise-equipment").value = exercise.equipmentId;
+    document.getElementById("edit-exercise-description").value = exercise.description || "";
+    document.getElementById("edit-exercise-instructions").value = exercise.instructions || "";
+    document.getElementById("edit-exercise-wiki-link").value = exercise.wikiLink || "";
+    document.getElementById("edit-exercise-video-link").value = exercise.videoLink || "";
+
+    editExerciseModal.style.display = "block";
+}
+
+async function handleAddExerciseSubmit(event) {
+    event.preventDefault();
+  
+    const newExercise = {
+        name: document.getElementById("exercise-name").value,
+        categoryId: parseInt(document.getElementById("exercise-category").value),
+        difficultyId: parseInt(document.getElementById("exercise-difficulty").value),
+        typeId: parseInt(document.getElementById("exercise-type").value),
+        equipmentId: parseInt(document.getElementById("exercise-equipment").value),
+        description: document.getElementById("exercise-description").value,
+        instructions: document.getElementById("exercise-instructions").value,
+        wikiLink: document.getElementById("exercise-wiki-link").value,
+        videoLink: document.getElementById("exercise-video-link").value
+    };
+
+    console.log("New exercise data:", newExercise);
+
+    try {
+        await addNewExercise(newExercise);
+        addExerciseModal.style.display = "none";
+        await loadExercises(); // Refresh the exercises array
+        await displayExercisesWithFilters(); // Refresh the exercise list
+        alert("Exercise added successfully!");
+    } catch (error) {
+        console.error("Error adding exercise:", error);
+        alert("Failed to add exercise. Please try again.");
+    }
+}
+
+async function handleEditExerciseSubmit(event) {
+    event.preventDefault();
+    
+    const exerciseId = parseInt(document.getElementById("edit-exercise-id").value);
+    const updatedExercise = {
+        id: exerciseId,
+        name: document.getElementById("edit-exercise-name").value,
+        categoryId: parseInt(document.getElementById("edit-exercise-category").value),
+        difficultyId: parseInt(document.getElementById("edit-exercise-difficulty").value),
+        typeId: parseInt(document.getElementById("edit-exercise-type").value),
+        equipmentId: parseInt(document.getElementById("edit-exercise-equipment").value),
+        description: document.getElementById("edit-exercise-description").value,
+        instructions: document.getElementById("edit-exercise-instructions").value,
+        wikiLink: document.getElementById("edit-exercise-wiki-link").value,
+        videoLink: document.getElementById("edit-exercise-video-link").value
+    };
+
+    try {
+        await updateExercise(updatedExercise);
+        exercises = await getAllExercises(); // Refresh the local exercises array
+        await displayExercisesWithFilters(); // Refresh the display
+        editExerciseModal.style.display = "none";
+        alert("Exercise updated successfully!");
+    } catch (error) {
+        console.error("Error updating exercise:", error);
+        alert("Failed to update exercise. Please try again.");
+    }
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    // Add exercise modal
+    var addExerciseBtn = document.getElementById("add-exercise");
+    var addExerciseSpan = document.querySelector("#add-exercise-modal .close");
+
+    addExerciseBtn.onclick = function() {
+        addExerciseModal.style.display = "block";
+    }
+
+    addExerciseSpan.onclick = function() {
+        addExerciseModal.style.display = "none";
+    }
+
+    // Edit exercise modal
+    var editExerciseSpan = document.querySelector("#edit-exercise-modal .close");
+
+    editExerciseSpan.onclick = function() {
+        editExerciseModal.style.display = "none";
+    }
+
+    // Close modals when clicking outside
+    window.onclick = function(event) {
+        if (event.target == addExerciseModal) {
+            addExerciseModal.style.display = "none";
+        }
+        if (event.target == editExerciseModal) {
+            editExerciseModal.style.display = "none";
+        }
+    }
+
+    // Set up form submission handlers
+    document.getElementById("add-exercise-form").onsubmit = handleAddExerciseSubmit;
+    document.getElementById("edit-exercise-form").onsubmit = handleEditExerciseSubmit;
+});
 
 // Populate category, difficulty, type, and equipment dropdowns
 async function populateDropdowns() {
