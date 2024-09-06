@@ -208,6 +208,7 @@ select, input {
     box-shadow: 0 2px 5px rgba(0,0,0,0.1);
     display: flex;
     flex-direction: column;
+    min-height: 200px; /* Set a minimum height for consistency */
 }
 
 .exercise-icon {
@@ -223,7 +224,12 @@ select, input {
     margin-bottom: 10px;
     font-size: 1.2em;
     color: #333;
-    flex-grow: 1;
+}
+
+.exercise-details {
+    flex-grow: 1; /* Allow this section to grow and take up available space */
+    display: flex;
+    flex-direction: column;
 }
 
 .exercise-details p {
@@ -245,9 +251,13 @@ select, input {
 .exercise-actions {
     margin-top: 15px;
     display: flex;
-    justify-content: space-between;
-    gap: 5px;
-    margin-right: 15px;
+    justify-content: flex-start;
+    gap: 10px;
+}
+
+.edit-btn, .delete-btn {
+    flex: 1;
+    text-align: center;
 }
 
 .edit-btn {
@@ -416,23 +426,29 @@ select, input {
     cursor: pointer;
 }
 
-#add-exercise-form {
+#add-exercise-form,
+#edit-exercise-form {
     display: flex;
     flex-direction: column;
 }
 
-#add-exercise-form label {
+#add-exercise-form label,
+#edit-exercise-form label {
     margin-top: 10px;
 }
 
 #add-exercise-form input,
 #add-exercise-form select,
-#add-exercise-form textarea {
+#add-exercise-form textarea,
+#edit-exercise-form input,
+#edit-exercise-form select,
+#edit-exercise-form textarea {
     margin-bottom: 10px;
     padding: 5px;
 }
 
-#add-exercise-form button {
+#add-exercise-form button,
+#edit-exercise-form button {
     margin-top: 20px;
     padding: 10px;
     background-color: #3498db;
@@ -441,6 +457,7 @@ select, input {
     cursor: pointer;
 }
 
-#add-exercise-form button:hover {
+#add-exercise-form button:hover,
+#edit-exercise-form button:hover {
     background-color: #2980b9;
 }

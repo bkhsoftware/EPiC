@@ -11,6 +11,7 @@ EPiC is a Progressive Web App (PWA) that helps users browse and filter exercises
 - Offline functionality for use without internet connection
 - Multi-language support (currently English and Spanish)
 - Responsive design for use on various devices
+- Pagination for better navigation through exercise list
 
 ## Technologies Used
 
@@ -60,6 +61,7 @@ Note: Using a local development server is necessary to avoid CORS issues when lo
 6. Use the "Reset Database" button to restore the default set of exercises.
 7. Use the "Clear Database" button to remove all exercises from the database.
 8. Use the language selector to switch between English and Spanish.
+9. Navigate through exercise pages using the pagination controls.
 
 ## Development
 

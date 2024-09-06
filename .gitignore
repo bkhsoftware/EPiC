@@ -49,6 +49,9 @@ yarn-error.log*
 *.temp
 /temp
 
+# Personal TODO list
+/TODO
+
 # Optional: Ignore all .md files except README.md
 # *.md
 # !README.md
