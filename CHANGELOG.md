@@ -14,14 +14,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Offline capability using Service Workers and IndexedDB
 - Add, edit, and delete exercise features
 - Database management: reset to default state and clear all exercises
+- Pagination for exercise list
 
 ### Changed
 - Improved error handling in database operations
 - Enhanced initialization process for better reliability
+- Refactored code structure for better maintainability
+- Optimized state management and UI updates
 
 ### Fixed
 - Resolved issues with database clearing and resetting functionality
 - Fixed errors occurring during app initialization
+- Corrected exercise list duplication bug
+- Improved pagination accuracy and functionality
 
 ## [0.1.0] - 2023-05-30
 - Initial development version

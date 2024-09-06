@@ -31,6 +31,7 @@ const enTranslations = {
   equipment: "Equipment",
   "clear-filters": "Clear Filters",
   "add-exercise": "Add Exercise",
+  confirmDeleteMessage: "Are you sure you want to delete this exercise?",
   previous: "Previous",
   next: "Next",
   page: "Page",
@@ -38,6 +39,8 @@ const enTranslations = {
   wiki: "Wiki",
   video: "Video",
   "add-new-exercise": "Add New Exercise",
+  "edit-exercise": "Edit Exercise",
+  "save-exercise": "Save Exercise",
   "exercise-name": "Name:",
   "exercise-category": "Category:",
   "exercise-difficulty": "Difficulty:",
@@ -102,6 +105,7 @@ const esTranslations = {
   filters: "Filtros:",
   "clear-filters": "Limpiar Filtros",
   "add-exercise": "Añadir Ejercicio",
+  confirmDeleteMessage: "¿Estás seguro de que quieres eliminar este ejercicio?",
   category: "Categoría",
   difficulty: "Dificultad",
   type: "Tipo",
@@ -113,6 +117,8 @@ const esTranslations = {
   wiki: "Wiki",
   video: "Video",
   "add-new-exercise": "Añadir nuevo ejercicio",
+  "edit-exercise": "Editar Ejercicio",
+  "save-exercise": "Guardar Ejercicio",
   "exercise-name": "Nombre:",
   "exercise-category": "Categoría:",
   "exercise-difficulty": "Dificultad:",
@@ -160,7 +166,7 @@ const translations = {
 export function setLanguage(lang) {
   if (translations[lang]) {
     currentLanguage = lang;
-    localStorage.setItem('epicLanguage', lang); // Store the language in localStorage
+    localStorage.setItem('epicLanguage', lang);
     document.documentElement.lang = lang;
     updatePageLanguage();
   } else {
@@ -171,7 +177,6 @@ export function setLanguage(lang) {
 }
 
 export function getCurrentLanguage() {
-  // Retrieve the language from localStorage, fallback to 'en' if not set
   return localStorage.getItem('epicLanguage') || 'en';
 }
 
@@ -180,7 +185,7 @@ export function translate(key) {
   return translations[getCurrentLanguage()][key] || translations['en'][key] || key;
 }
 
-function updatePageLanguage() {
+export function updatePageLanguage() {
   document.querySelectorAll('[data-i18n]').forEach(element => {
     const key = element.getAttribute('data-i18n');
     element.textContent = translate(key);
