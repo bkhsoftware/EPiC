@@ -408,9 +408,10 @@ async function openEditExerciseModal(exerciseId) {
         return;
     }
 
-    // Populate dropdowns
+    // Populate dropdowns first
     await populateDropdowns();
 
+    // Now set the values
     document.getElementById("edit-exercise-id").value = exercise.id;
     document.getElementById("edit-exercise-name").value = exercise.name;
     document.getElementById("edit-exercise-category").value = exercise.categoryId;
@@ -525,14 +526,24 @@ async function populateDropdowns() {
   const types = await getAllTypes();
   const equipments = await getAllEquipments();
 
+  // Populate dropdowns for both add and edit forms
   populateSelect("exercise-category", categories);
   populateSelect("exercise-difficulty", difficulties);
   populateSelect("exercise-type", types);
   populateSelect("exercise-equipment", equipments);
+
+  populateSelect("edit-exercise-category", categories);
+  populateSelect("edit-exercise-difficulty", difficulties);
+  populateSelect("edit-exercise-type", types);
+  populateSelect("edit-exercise-equipment", equipments);
 }
 
 function populateSelect(selectId, options) {
   const select = document.getElementById(selectId);
+  if (!select) {
+    console.warn(`Select element with id "${selectId}" not found`);
+    return;
+  }
   select.innerHTML = `<option value="">${translate('Select')}...</option>`;
   options.forEach(option => {
     const optionElement = document.createElement("option");
