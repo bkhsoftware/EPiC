@@ -8,25 +8,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
-- Initial release of the EPiC application
-- Exercise browsing and filtering functionality
-- Multi-language support (English and Spanish)
-- Offline capability using Service Workers and IndexedDB
-- Add, edit, and delete exercise features
-- Database management: reset to default state and clear all exercises
-- Pagination for exercise list
+- Advanced filtering options for exercises (by difficulty, equipment, category, type, and muscle group)
+- Visual indicators for active filters
+- "Clear Filters" button to reset all filters at once
+- Workout plan generation based on user preferences
+- Ability to save and load custom workout plans
+- WorkoutPlanManager component for managing saved plans
 
 ### Changed
-- Improved error handling in database operations
-- Enhanced initialization process for better reliability
-- Refactored code structure for better maintainability
-- Optimized state management and UI updates
+- Enhanced Exercise Manager with improved UI and functionality
+- Updated ExerciseProgrammer component to include workout plan management
+- Improved responsive design for better cross-device compatibility
 
-### Fixed
-- Resolved issues with database clearing and resetting functionality
-- Fixed errors occurring during app initialization
-- Corrected exercise list duplication bug
-- Improved pagination accuracy and functionality
+## [0.2.0] - 2024-03-15
+- Initiated transition to PWA and TWA architecture
+- Converted the application to a Progressive Web App (PWA)
+- Implemented React for the user interface
+- Added Web App Manifest for PWA support
+- Integrated Trusted Web Activity (TWA) for Google Play Store distribution
+- Improved offline capabilities using advanced Service Worker strategies
+- Enhanced IndexedDB usage for robust local data management
 
 ## [0.1.0] - 2023-05-30
 - Initial development version

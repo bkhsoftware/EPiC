@@ -1,0 +1,66 @@
+.searchFilter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+  align-items: center;
+}
+
+.searchInput,
+.filterSelect {
+  padding: 8px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+.searchInput {
+  flex-grow: 1;
+  min-width: 200px;
+}
+
+.filterSelect {
+  min-width: 150px;
+}
+
+.filterWrapper {
+  position: relative;
+  display: inline-block;
+}
+
+.activeFilter .filterSelect {
+  border-color: #4CAF50;
+}
+
+.activeFilterIndicator {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  width: 10px;
+  height: 10px;
+  background-color: #4CAF50;
+  border-radius: 50%;
+}
+
+.clearFiltersButton {
+  padding: 8px 16px;
+  background-color: #f44336;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background-color 0.3s;
+}
+
+.clearFiltersButton:hover {
+  background-color: #d32f2f;
+}
+
+@media (max-width: 768px) {
+  .searchInput,
+  .filterSelect,
+  .clearFiltersButton {
+    width: 100%;
+  }
+}
