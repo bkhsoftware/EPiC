@@ -8,25 +8,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
-- Initial release of the EPiC application
-- Exercise browsing and filtering functionality
-- Multi-language support (English and Spanish)
-- Offline capability using Service Workers and IndexedDB
-- Add, edit, and delete exercise features
-- Database management: reset to default state and clear all exercises
-- Pagination for exercise list
+- Converted the application to a Progressive Web App (PWA)
+- Implemented React for the user interface
+- Added Web App Manifest for PWA support
+- Integrated Trusted Web Activity (TWA) for Google Play Store distribution
+- Improved offline capabilities using advanced Service Worker strategies
+- Enhanced IndexedDB usage for robust local data management
 
 ### Changed
-- Improved error handling in database operations
-- Enhanced initialization process for better reliability
-- Refactored code structure for better maintainability
-- Optimized state management and UI updates
+- Refactored entire codebase to use React components and hooks
+- Updated build process to support PWA and TWA requirements
+- Improved responsive design for better cross-device compatibility
+- Enhanced state management using React Context API
+- Optimized performance for smoother user experience
 
-### Fixed
-- Resolved issues with database clearing and resetting functionality
-- Fixed errors occurring during app initialization
-- Corrected exercise list duplication bug
-- Improved pagination accuracy and functionality
+### Removed
+- Removed direct DOM manipulation in favor of React's declarative approach
+
+## [0.2.0] - 2024-03-15
+- Initiated transition to PWA and TWA architecture
 
 ## [0.1.0] - 2023-05-30
 - Initial development version

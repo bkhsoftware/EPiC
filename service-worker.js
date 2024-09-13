@@ -1,6 +1,4 @@
-// service-worker.js
-
-const VERSION = '1.0.0';
+const VERSION = '1.0.1';
 console.log('Service Worker version:', VERSION);
 
 const CACHE_NAME = 'epic-cache-v2';
@@ -9,13 +7,16 @@ const OFFLINE_URL = '/offline.html';
 const urlsToCache = [
   '/',
   '/index.html',
-  '/styles.css',
-  '/app.js',
-  '/database.js',
-  '/i18n.js',  // Updated to new filename
-  '/databaseOperations.js',
-  '/dataManagement.js',
-  '/exercise-browser.js',
+  '/css/styles.css',
+  '/css/mobile.css',
+  '/css/tablet.css',
+  '/css/desktop.css',
+  '/js/app.js',
+  '/js/database.js',
+  '/js/i18n.js',
+  '/js/databaseOperations.js',
+  '/js/dataManagement.js',
+  '/js/exercise-browser.js',
   '/manifest.json',
   '/offline.html',
   // Add other assets (images, fonts, etc.) that should be available offline
@@ -57,7 +58,6 @@ self.addEventListener('activate', (event) => {
 });
 
 self.addEventListener('fetch', (event) => {
-  // Check if the request is for a page navigation
   if (event.request.mode === 'navigate' || (event.request.method === 'GET' && event.request.headers.get('accept').includes('text/html'))) {
     event.respondWith(
       fetch(event.request).catch((error) => {
@@ -66,14 +66,10 @@ self.addEventListener('fetch', (event) => {
       })
     );
   } else {
-    // For non-HTML requests, try the network first, then the cache
     event.respondWith(
       fetch(event.request)
         .then((response) => {
-          // Clone the response before using it
           const responseToCache = response.clone();
-          
-          // If online, update the cache
           if (response.ok) {
             caches.open(CACHE_NAME).then((cache) => {
               cache.put(event.request, responseToCache);
@@ -82,7 +78,6 @@ self.addEventListener('fetch', (event) => {
           return response;
         })
         .catch(() => {
-          // If offline, try to return from cache
           return caches.match(event.request);
         })
     );
@@ -111,8 +106,6 @@ async function syncNewWorkouts() {
 }
 
 async function syncWorkoutToServer(workout) {
-  // Implement the logic to send the workout to your server
-  // This is a placeholder implementation
   const response = await fetch('/api/workouts', {
     method: 'POST',
     headers: {'Content-Type': 'application/json'},
@@ -132,10 +125,16 @@ async function markWorkoutAsSynced(workoutId) {
 }
 
 async function openDatabase() {
-  // This is a simplified version. In a real app, you'd import your database module
   return new Promise((resolve, reject) => {
     const request = indexedDB.open('EPiCDatabase', 1);
     request.onerror = () => reject(request.error);
     request.onsuccess = () => resolve(request.result);
   });
 }
+
+// Add message event listener for update notifications
+self.addEventListener('message', (event) => {
+  if (event.data && event.data.type === 'SKIP_WAITING') {
+    self.skipWaiting();
+  }
+});

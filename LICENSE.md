@@ -13,3 +13,5 @@ Permission is hereby granted, free of charge, to any person or organization obta
 4. The Software is provided "as is", without warranty of any kind, express or implied, including but not limited to the warranties of merchantability, fitness for a particular purpose and noninfringement. In no event shall the authors or copyright holders be liable for any claim, damages or other liability, whether in an action of contract, tort or otherwise, arising from, out of or in connection with the Software or the use or other dealings in the Software.
 
 5. Users interested in commercial use must contact bjorn.kenneth.holmstrom@gmail.com to request permission.
+
+6. Distribution of the Software as a Progressive Web App (PWA) or Trusted Web Activity (TWA) on app stores or websites is subject to the same terms as outlined above.

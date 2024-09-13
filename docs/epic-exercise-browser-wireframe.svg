@@ -1,0 +1,36 @@
+<svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="800" height="600" fill="#f0f0f0"/>
+  
+  <!-- Header -->
+  <rect x="0" y="0" width="800" height="60" fill="#d0d0d0"/>
+  <text x="20" y="40" font-family="Arial" font-size="24" fill="black">EPiC Exercise Browser</text>
+  
+  <!-- Filter Section -->
+  <rect x="20" y="80" width="760" height="60" fill="#e0e0e0"/>
+  <text x="30" y="110" font-family="Arial" font-size="16" fill="black">Filters:</text>
+  <rect x="100" y="90" width="100" height="40" fill="white" stroke="black"/>
+  <text x="110" y="115" font-family="Arial" font-size="14" fill="black">Category</text>
+  <rect x="220" y="90" width="100" height="40" fill="white" stroke="black"/>
+  <text x="230" y="115" font-family="Arial" font-size="14" fill="black">Difficulty</text>
+  <rect x="340" y="90" width="100" height="40" fill="white" stroke="black"/>
+  <text x="350" y="115" font-family="Arial" font-size="14" fill="black">Type</text>
+  <rect x="460" y="90" width="100" height="40" fill="white" stroke="black"/>
+  <text x="470" y="115" font-family="Arial" font-size="14" fill="black">Equipment</text>
+  
+  <!-- Exercise List -->
+  <rect x="20" y="160" width="760" height="420" fill="white" stroke="black"/>
+  
+  <!-- Exercise Item (repeated) -->
+  <rect x="30" y="170" width="740" height="100" fill="#f9f9f9" stroke="#e0e0e0"/>
+  <circle cx="80" cy="220" r="40" fill="#d0d0d0"/>
+  <text x="140" y="200" font-family="Arial" font-size="18" font-weight="bold" fill="black">Exercise Name</text>
+  <text x="140" y="230" font-family="Arial" font-size="14" fill="#505050">Category | Difficulty | Type | Equipment</text>
+  <rect x="600" y="190" width="80" height="30" fill="#4CAF50" rx="5"/>
+  <text x="615" y="210" font-family="Arial" font-size="14" fill="white">Wiki Link</text>
+  <rect x="690" y="190" width="70" height="30" fill="#2196F3" rx="5"/>
+  <text x="700" y="210" font-family="Arial" font-size="14" fill="white">Video</text>
+  
+  <!-- Pagination -->
+  <rect x="300" y="590" width="200" height="40" fill="#e0e0e0"/>
+  <text x="370" y="615" font-family="Arial" font-size="14" fill="black">Pagination</text>
+</svg>
