@@ -1,13 +1,14 @@
 # EPiC (Exercise Programmer in Code)
 
-EPiC is a Progressive Web App (PWA) that helps users browse and filter exercises, with offline functionality and multi-language support. It's designed to be accessible via web browsers and installable on Android devices through Google Play.
+EPiC is a Progressive Web App (PWA) that helps users browse and filter exercises, create custom workout plans, and manage their fitness routines. It offers offline functionality and multi-language support, and is designed to be accessible via web browsers and installable on Android devices through Google Play.
 
 ## Features
 
 - Browse a comprehensive database of exercises
-- Filter exercises by category, difficulty, type, and equipment
+- Advanced filtering of exercises by category, difficulty, type, equipment, and muscle group
 - Add, edit, and delete exercises
-- Reset database to default state or clear all exercises
+- Generate personalized workout plans based on user preferences
+- Save and load custom workout plans
 - Offline functionality for use without internet connection
 - Multi-language support (currently English and Spanish)
 - Responsive design for use on various devices
@@ -57,14 +58,13 @@ EPiC is a Progressive Web App (PWA) that helps users browse and filter exercises
 ## Usage
 
 1. Open the app in your web browser or install it as a PWA.
-2. Use the filters to find exercises based on category, difficulty, type, or equipment.
+2. Use the advanced filters to find exercises based on various criteria.
 3. Click on an exercise to view more details.
-4. Use the "Add Exercise" button to add new exercises to the database.
-5. Use the "Edit" and "Delete" buttons to modify or remove existing exercises.
-6. Use the "Reset Database" button to restore the default set of exercises.
-7. Use the "Clear Database" button to remove all exercises from the database.
-8. Use the language selector to switch between English and Spanish.
-9. Navigate through exercise pages using the pagination controls.
+4. Use the Exercise Manager to add, edit, or delete exercises.
+5. Generate personalized workout plans using the Exercise Programmer.
+6. Save your favorite workout plans and load them later.
+7. Use the language selector to switch between English and Spanish.
+8. Navigate through exercise pages using the pagination controls.
 
 ## Development
 
@@ -88,8 +88,7 @@ This project is licensed under a custom license - see the [LICENSE.md](LICENSE.m
 
 ## Future Plans
 
-- Implement custom workout creation and management
-- Add user accounts and data synchronization
+- Implement user accounts and data synchronization
 - Integrate diet and meal planning features
 - Expand exercise database and add more languages
 - Implement data export and import functionality
