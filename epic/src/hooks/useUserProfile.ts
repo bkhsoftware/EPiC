@@ -1,22 +1,39 @@
-import { useState, useEffect } from 'react';
-import { UserProfile } from '../types/User';
+// src/hooks/useUserProfile.ts
 
-const USER_PROFILE_KEY = 'epicUserProfile';
+import { useState, useEffect } from 'react';
+import { User } from '../types/User';
+import { getUserProfile, updateUserProfile } from '../services/userService';
 
 export const useUserProfile = () => {
-  const [userProfile, setUserProfile] = useState<UserProfile | null>(null);
+  const [user, setUser] = useState<User | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<Error | null>(null);
 
   useEffect(() => {
-    const storedProfile = localStorage.getItem(USER_PROFILE_KEY);
-    if (storedProfile) {
-      setUserProfile(JSON.parse(storedProfile));
-    }
+    const fetchUser = async () => {
+      try {
+        const userData = await getUserProfile();
+        setUser(userData);
+      } catch (err) {
+        setError(err instanceof Error ? err : new Error('An unknown error occurred'));
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchUser();
   }, []);
 
-  const saveUserProfile = (profile: UserProfile) => {
-    localStorage.setItem(USER_PROFILE_KEY, JSON.stringify(profile));
-    setUserProfile(profile);
+  const updateUser = async (updatedUser: User) => {
+    try {
+      const updated = await updateUserProfile(updatedUser);
+      setUser(updated);
+      return updated;
+    } catch (err) {
+      setError(err instanceof Error ? err : new Error('An unknown error occurred'));
+      throw err;
+    }
   };
 
-  return { userProfile, saveUserProfile };
+  return { user, loading, error, updateUser };
 };

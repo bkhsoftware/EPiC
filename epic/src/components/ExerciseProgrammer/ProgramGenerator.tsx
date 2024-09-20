@@ -17,30 +17,51 @@ const ProgramGenerator: React.FC = () => {
   const { userProfile } = useUser();
   const [workoutPlan, setWorkoutPlan] = useState<WorkoutPlan | null>(null);
   const [exercises, setExercises] = useState<Exercise[]>([]);
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     const fetchExercises = async () => {
-      const allExercises = await getExercises();
-      setExercises(allExercises);
+      setIsLoading(true);
+      setError(null);
+      try {
+        const allExercises = await getExercises();
+        setExercises(allExercises);
+      } catch (err) {
+        setError('Failed to fetch exercises. Please try again later.');
+        console.error(err);
+      } finally {
+        setIsLoading(false);
+      }
     };
     fetchExercises();
   }, []);
 
   const generateProgram = async () => {
     if (!userProfile) {
-      alert('Please complete your user profile first');
+      setError('Please complete your user profile first');
       return;
     }
 
-    const workoutDays = getWorkoutDays(userProfile.workoutDaysPerWeek);
-    const plan: WorkoutPlan = { days: [], week: 1 };
+    setIsLoading(true);
+    setError(null);
 
-    for (const day of workoutDays) {
-      const dayExercises = await selectExercisesForDay(userProfile, exercises, plan.week);
-      plan.days.push({ dayOfWeek: day, exercises: dayExercises });
+    try {
+      const workoutDays = getWorkoutDays(userProfile.workoutDaysPerWeek);
+      const plan: WorkoutPlan = { days: [], week: 1 };
+
+      for (const day of workoutDays) {
+        const dayExercises = await selectExercisesForDay(userProfile, exercises, plan.week);
+        plan.days.push({ dayOfWeek: day, exercises: dayExercises });
+      }
+
+      setWorkoutPlan(plan);
+    } catch (err) {
+      setError('Failed to generate workout plan. Please try again.');
+      console.error(err);
+    } finally {
+      setIsLoading(false);
     }
-
-    setWorkoutPlan(plan);
   };
 
   const getWorkoutDays = (daysPerWeek: number): string[] => {
@@ -125,10 +146,15 @@ const ProgramGenerator: React.FC = () => {
   return (
     <div>
       <h2>Program Generator</h2>
-      {userProfile ? (
+      {error && <div className="error">{error}</div>}
+      {isLoading ? (
+        <p>Loading...</p>
+      ) : userProfile ? (
         <>
           <p>Generate a workout plan based on your profile:</p>
-          <button onClick={generateProgram}>Generate Workout Plan</button>
+          <button onClick={generateProgram} disabled={isLoading}>
+            {isLoading ? 'Generating...' : 'Generate Workout Plan'}
+          </button>
           {workoutPlan && (
             <div>
               <h3>Your Workout Plan - Week {workoutPlan.week}</h3>

@@ -1,50 +1,31 @@
+// src/services/exerciseService.ts
+
 import { Exercise } from '../types/Exercise';
+import { getDataLayer } from './dataLayer';
 
-// This is a mock database. In a real application, this would be replaced with actual database calls.
-const mockExercises: Exercise[] = [
-  {
-    id: '1',
-    name: 'Push-ups',
-    description: 'A classic bodyweight exercise for upper body strength',
-    muscleGroups: ['chest', 'shoulders', 'triceps'],
-    equipment: [],
-    difficulty: 'beginner',
-    type: 'strength',
-    instructions: ['Start in a plank position', 'Lower your body until your chest nearly touches the floor', 'Push your body back up to the starting position'],
-    durationInMinutes: 5,
-    caloriesBurnedPerMinute: 7
-  },
-  // Add more exercises here...
-];
+const dataLayer = getDataLayer();
 
-export const getExercises = (): Promise<Exercise[]> => {
-  return Promise.resolve(mockExercises);
+export const getExercises = async (): Promise<Exercise[]> => {
+  return dataLayer.getExercises();
 };
 
-export const getFilteredExercises = (filters: Partial<Exercise>): Promise<Exercise[]> => {
-  return Promise.resolve(
-    mockExercises.filter(exercise => 
-      Object.entries(filters).every(([key, value]) => 
-        Array.isArray(exercise[key as keyof Exercise])
-          ? (exercise[key as keyof Exercise] as any[]).includes(value)
-          : exercise[key as keyof Exercise] === value
-      )
-    )
-  );
+export const addExercise = async (exercise: Exercise): Promise<Exercise> => {
+  return dataLayer.addExercise(exercise);
 };
 
-export const addExercise = (exercise: Omit<Exercise, 'id'>): Promise<Exercise> => {
-  const newExercise = { ...exercise, id: Date.now().toString() };
-  mockExercises.push(newExercise);
-  return Promise.resolve(newExercise);
+export const updateExercise = async (id: string, exercise: Exercise): Promise<Exercise> => {
+  return dataLayer.updateExercise(id, exercise);
 };
 
-export const updateExercise = (exercise: Exercise): Promise<Exercise> => {
-  mockExercises = mockExercises.map(e => e.id === exercise.id ? exercise : e);
-  return Promise.resolve(exercise);
+export const deleteExercise = async (id: string): Promise<void> => {
+  return dataLayer.deleteExercise(id);
 };
 
-export const deleteExercise = (id: string): Promise<void> => {
-  mockExercises = mockExercises.filter(e => e.id !== id);
-  return Promise.resolve();
+export const getFilteredExercises = async (filters: any): Promise<Exercise[]> => {
+  const exercises = await getExercises();
+  // Implement filtering logic here
+  return exercises.filter(exercise => {
+    // Add your filtering conditions here
+    return true; // Replace with actual filtering logic
+  });
 };

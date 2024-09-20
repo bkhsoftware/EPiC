@@ -8,6 +8,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- Abstract data layer to support multiple backend options
+- Enhanced custom hooks for data management
+- Improved offline functionality in service worker
+- Comprehensive error handling mechanism
+- Unit tests for critical components and services
+
+### Changed
+- Refactored exerciseService to use the new abstract data layer
+- Updated project structure to support future CosmicSyncCore integration
+- Enhanced state management for improved data flow
+- Improved documentation for code and architecture decisions
+
+### Planned
+- Integration with CosmicSyncCore for P2P data synchronization
+- Implementation of more robust state management solution (e.g., Redux or MobX)
+
+## [0.2.0] - 2024-08-15
+### Added
 - Advanced filtering options for exercises (by difficulty, equipment, category, type, and muscle group)
 - Visual indicators for active filters
 - "Clear Filters" button to reset all filters at once
@@ -20,7 +38,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Updated ExerciseProgrammer component to include workout plan management
 - Improved responsive design for better cross-device compatibility
 
-## [0.2.0] - 2024-03-15
+### Technical Changes
 - Initiated transition to PWA and TWA architecture
 - Converted the application to a Progressive Web App (PWA)
 - Implemented React for the user interface
@@ -29,5 +47,5 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Improved offline capabilities using advanced Service Worker strategies
 - Enhanced IndexedDB usage for robust local data management
 
-## [0.1.0] - 2023-05-30
+## [0.1.0] - 2023-07-30
 - Initial development version

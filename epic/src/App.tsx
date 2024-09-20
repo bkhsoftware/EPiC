@@ -1,9 +1,9 @@
 import React from 'react';
 import { BrowserRouter as Router, Route, Link, Routes } from 'react-router-dom';
 import './App.css';
-import ExerciseManager from './components/ExerciseManager/ExerciseManager';
-import ExerciseProgrammer from './pages/ExerciseProgrammer';
-import UserProfile from './pages/UserProfile';
+import ExerciseManagerPage from './pages/ExerciseManagerPage';
+import ExerciseProgrammerPage from './pages/ExerciseProgrammerPage';
+import UserProfilePage from './pages/UserProfilePage';
 import { UserProvider } from './context/UserContext';
 
 function App() {
@@ -25,9 +25,9 @@ function App() {
           <main>
             <Routes>
               <Route path="/" element={<h2>Welcome to EPiC</h2>} />
-              <Route path="/exercises" element={<ExerciseManager />} />
-              <Route path="/programmer" element={<ExerciseProgrammer />} />
-              <Route path="/profile" element={<UserProfile />} />
+              <Route path="/exercises" element={<ExerciseManagerPage />} />
+              <Route path="/programmer" element={<ExerciseProgrammerPage />} />
+              <Route path="/profile" element={<UserProfilePage />} />
             </Routes>
           </main>
         </div>

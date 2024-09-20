@@ -8,7 +8,7 @@ import SearchFilter from './SearchFilter';
 import styles from './ExerciseManager.module.css';
 
 const ExerciseManager: React.FC = () => {
- const [exercises, setExercises] = useState<Exercise[]>([]);
+  const [exercises, setExercises] = useState<Exercise[]>([]);
   const [filteredExercises, setFilteredExercises] = useState<Exercise[]>([]);
   const [selectedExercise, setSelectedExercise] = useState<Exercise | null>(null);
   const [isAddingExercise, setIsAddingExercise] = useState(false);
@@ -22,6 +22,8 @@ const ExerciseManager: React.FC = () => {
     type: '',
     muscleGroup: '',
   });
+  const [error, setError] = useState<string | null>(null);
+  const [isLoading, setIsLoading] = useState(false);
 
   useEffect(() => {
     loadExercises();
@@ -32,8 +34,17 @@ const ExerciseManager: React.FC = () => {
   }, [exercises, searchTerm, filterOptions]);
 
   const loadExercises = async () => {
-    const loadedExercises = await getExercises();
-    setExercises(loadedExercises);
+    setIsLoading(true);
+    setError(null);
+    try {
+      const loadedExercises = await getExercises();
+      setExercises(loadedExercises);
+    } catch (err) {
+      setError('Failed to load exercises. Please try again later.');
+      console.error(err);
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   const filterExercises = () => {
@@ -63,25 +74,47 @@ const ExerciseManager: React.FC = () => {
   };
 
   const handleAddExercise = async (exercise: Omit<Exercise, 'id'>) => {
-    const newExercise = await addExercise(exercise);
-    setExercises([...exercises, newExercise]);
-    setIsAddingExercise(false);
+    setError(null);
+    try {
+      const newExercise = await addExercise(exercise);
+      setExercises([...exercises, newExercise]);
+      setIsAddingExercise(false);
+    } catch (err) {
+      setError('Failed to add exercise. Please try again.');
+      console.error(err);
+    }
   };
 
   const handleUpdateExercise = async (exercise: Exercise) => {
-    const updatedExercise = await updateExercise(exercise);
-    setExercises(exercises.map(e => e.id === updatedExercise.id ? updatedExercise : e));
-    setSelectedExercise(null);
+    setError(null);
+    try {
+      const updatedExercise = await updateExercise(exercise.id, exercise);
+      setExercises(exercises.map(e => e.id === updatedExercise.id ? updatedExercise : e));
+      setSelectedExercise(null);
+    } catch (err) {
+      setError('Failed to update exercise. Please try again.');
+      console.error(err);
+    }
   };
 
   const handleDeleteExercise = async (id: string) => {
-    await deleteExercise(id);
-    setExercises(exercises.filter(e => e.id !== id));
+    setError(null);
+    try {
+      await deleteExercise(id);
+      setExercises(exercises.filter(e => e.id !== id));
+    } catch (err) {
+      setError('Failed to delete exercise. Please try again.');
+      console.error(err);
+    }
   };
 
   const indexOfLastItem = currentPage * itemsPerPage;
   const indexOfFirstItem = indexOfLastItem - itemsPerPage;
   const currentItems = filteredExercises.slice(indexOfFirstItem, indexOfLastItem);
+
+  if (isLoading) {
+    return <div>Loading exercises...</div>;
+  }
 
   return (
     <div className={styles.container}>
@@ -89,6 +122,7 @@ const ExerciseManager: React.FC = () => {
         <h2>Exercise Manager</h2>
         <button className={styles.addButton} onClick={() => setIsAddingExercise(true)}>Add New Exercise</button>
       </div>
+      {error && <div className={styles.error}>{error}</div>}
       <SearchFilter 
         searchTerm={searchTerm} 
         setSearchTerm={setSearchTerm}

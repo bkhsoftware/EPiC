@@ -1,19 +1,22 @@
-import React, { createContext, useContext, ReactNode } from 'react';
+// src/context/UserContext.tsx
+
+import React, { createContext, useContext } from 'react';
 import { UserProfile } from '../types/User';
-import { useUserProfile } from '../hooks/useUserProfile';
 
 interface UserContextType {
   userProfile: UserProfile | null;
-  saveUserProfile: (profile: UserProfile) => void;
+  saveUserProfile: (profile: UserProfile) => Promise<void>;
+  isLoading: boolean;
+  error: Error | null;
 }
 
-const UserContext = createContext<UserContextType | undefined>(undefined);
+export const UserContext = createContext<UserContextType | undefined>(undefined);
 
 export const UserProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
-  const { userProfile, saveUserProfile } = useUserProfile();
+  const { user: userProfile, loading: isLoading, error, updateUser: saveUserProfile } = useUserProfile();
 
   return (
-    <UserContext.Provider value={{ userProfile, saveUserProfile }}>
+    <UserContext.Provider value={{ userProfile, saveUserProfile, isLoading, error }}>
       {children}
     </UserContext.Provider>
   );

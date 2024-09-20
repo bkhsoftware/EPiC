@@ -2,6 +2,10 @@
 
 EPiC is a Progressive Web App (PWA) that helps users browse and filter exercises, create custom workout plans, and manage their fitness routines. It offers offline functionality and multi-language support, and is designed to be accessible via web browsers and installable on Android devices through Google Play.
 
+## New Direction
+
+EPiC is evolving to prepare for potential integration with CosmicSyncCore, a P2P-based platform that will enable decentralized data storage and synchronization. While maintaining current functionality, we are refactoring the codebase to be more modular and adaptable to future P2P capabilities.
+
 ## Features
 
 - Browse a comprehensive database of exercises
@@ -16,9 +20,17 @@ EPiC is a Progressive Web App (PWA) that helps users browse and filter exercises
 - Installable as a PWA on supported devices
 - Available on Google Play Store as a Trusted Web Activity (TWA)
 
+## Upcoming Features
+
+- Modular data layer to support multiple backend options
+- Enhanced offline capabilities
+- Improved state management for complex data flows
+- Preparation for P2P data synchronization (via CosmicSyncCore)
+
 ## Technologies Used
 
 - React for building the user interface
+- TypeScript for type-safe code
 - HTML5, CSS3, and JavaScript (ES6+)
 - IndexedDB for client-side storage
 - Service Workers for offline functionality
@@ -40,7 +52,7 @@ EPiC is a Progressive Web App (PWA) that helps users browse and filter exercises
    ```
 2. Navigate to the project directory:
    ```
-   cd EPiC
+   cd EPiC/epic
    ```
 3. Install dependencies:
    ```

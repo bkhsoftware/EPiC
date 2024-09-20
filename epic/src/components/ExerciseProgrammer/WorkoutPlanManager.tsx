@@ -26,37 +26,55 @@ interface WorkoutPlanManagerProps {
 const WorkoutPlanManager: React.FC<WorkoutPlanManagerProps> = ({ currentPlan, onLoadPlan }) => {
   const [savedPlans, setSavedPlans] = useState<WorkoutPlan[]>([]);
   const [planName, setPlanName] = useState('');
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    const storedPlans = localStorage.getItem('workoutPlans');
-    if (storedPlans) {
-      setSavedPlans(JSON.parse(storedPlans));
+    try {
+      const storedPlans = localStorage.getItem('workoutPlans');
+      if (storedPlans) {
+        setSavedPlans(JSON.parse(storedPlans));
+      }
+    } catch (err) {
+      setError('Failed to load saved plans. Please try refreshing the page.');
+      console.error(err);
     }
   }, []);
 
   const savePlan = () => {
     if (!currentPlan) return;
     if (!planName.trim()) {
-      alert('Please enter a name for the workout plan');
+      setError('Please enter a name for the workout plan');
       return;
     }
 
-    const newPlan: WorkoutPlan = {
-      ...currentPlan,
-      id: Date.now().toString(),
-      name: planName,
-    };
+    try {
+      const newPlan: WorkoutPlan = {
+        ...currentPlan,
+        id: Date.now().toString(),
+        name: planName,
+      };
 
-    const updatedPlans = [...savedPlans, newPlan];
-    setSavedPlans(updatedPlans);
-    localStorage.setItem('workoutPlans', JSON.stringify(updatedPlans));
-    setPlanName('');
+      const updatedPlans = [...savedPlans, newPlan];
+      setSavedPlans(updatedPlans);
+      localStorage.setItem('workoutPlans', JSON.stringify(updatedPlans));
+      setPlanName('');
+      setError(null);
+    } catch (err) {
+      setError('Failed to save the workout plan. Please try again.');
+      console.error(err);
+    }
   };
 
   const deletePlan = (id: string) => {
-    const updatedPlans = savedPlans.filter(plan => plan.id !== id);
-    setSavedPlans(updatedPlans);
-    localStorage.setItem('workoutPlans', JSON.stringify(updatedPlans));
+    try {
+      const updatedPlans = savedPlans.filter(plan => plan.id !== id);
+      setSavedPlans(updatedPlans);
+      localStorage.setItem('workoutPlans', JSON.stringify(updatedPlans));
+      setError(null);
+    } catch (err) {
+      setError('Failed to delete the workout plan. Please try again.');
+      console.error(err);
+    }
   };
 
   return (
@@ -86,6 +104,7 @@ const WorkoutPlanManager: React.FC<WorkoutPlanManagerProps> = ({ currentPlan, on
           </li>
         ))}
       </ul>
+      {error && <div className={styles.error}>{error}</div>}
     </div>
   );
 };

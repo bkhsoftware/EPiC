@@ -10,19 +10,23 @@ interface ExerciseFormProps {
 
 const ExerciseForm: React.FC<ExerciseFormProps> = ({ exercise, onSubmit, onCancel }) => {
   const [formData, setFormData] = useState<Omit<Exercise, 'id'>>({
-    name: '',
-    description: '',
-    muscleGroups: [],
-    equipment: [],
-    difficulty: 'beginner',
-    type: 'strength',
-    category: 'other',
-    instructions: [],
-    durationInMinutes: 0,
-    caloriesBurnedPerMinute: 0,
+    name: exercise?.name || '',
+    description: exercise?.description || '',
+    muscleGroups: exercise?.muscleGroups || [],
+    equipment: exercise?.equipment || [],
+    difficulty: exercise?.difficulty || 'beginner',
+    type: exercise?.type || 'strength',
+    category: exercise?.category || 'other',
+    instructions: exercise?.instructions || [],
+    durationInMinutes: exercise?.durationInMinutes || 0,
+    caloriesBurnedPerMinute: exercise?.caloriesBurnedPerMinute || 0,
   });
 
   const [errors, setErrors] = useState<Partial<Record<keyof Omit<Exercise, 'id'>, string>>>({});
+
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
+
 
   useEffect(() => {
     if (exercise) {
@@ -56,10 +60,18 @@ const ExerciseForm: React.FC<ExerciseFormProps> = ({ exercise, onSubmit, onCance
     return Object.keys(newErrors).length === 0;
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (validateForm()) {
-      onSubmit(formData);
+      setSubmitting(true);
+      setSubmitError(null);
+      try {
+        await onSubmit(formData);
+      } catch (error) {
+        setSubmitError('Failed to submit exercise. Please try again.');
+      } finally {
+        setSubmitting(false);
+      }
     }
   };
 
@@ -169,13 +181,14 @@ const ExerciseForm: React.FC<ExerciseFormProps> = ({ exercise, onSubmit, onCance
       </div>
 
       <div className={styles.formActions}>
-        <button type="submit" className={styles.submitButton}>
-          {exercise ? 'Update' : 'Add'} Exercise
+        <button type="submit" className={styles.submitButton} disabled={submitting}>
+          {submitting ? 'Submitting...' : (exercise ? 'Update' : 'Add') + ' Exercise'}
         </button>
-        <button type="button" onClick={onCancel} className={styles.cancelButton}>
+        <button type="button" onClick={onCancel} className={styles.cancelButton} disabled={submitting}>
           Cancel
         </button>
       </div>
+      {submitError && <div className={styles.error}>{submitError}</div>}
     </form>
   );
 };
