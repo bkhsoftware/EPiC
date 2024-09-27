@@ -1,14 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import styles from './WorkoutPlanManager.module.css';
+import { Exercise } from '../../types/Exercise';
 
 interface WorkoutDay {
   dayOfWeek: string;
-  exercises: {
-    id: string;
-    name: string;
-    durationInMinutes: number;
-    caloriesBurnedPerMinute: number;
-  }[];
+  exercises: Exercise[];
 }
 
 interface WorkoutPlan {

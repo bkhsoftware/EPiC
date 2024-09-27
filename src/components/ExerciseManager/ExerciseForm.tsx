@@ -1,15 +1,15 @@
 import React, { useState, useEffect } from 'react';
-import { Exercise } from '../../types/Exercise';
+import { Exercise, NewExercise } from '../../types/Exercise';
 import styles from './ExerciseForm.module.css';
 
 interface ExerciseFormProps {
   exercise?: Exercise;
-  onSubmit: (exercise: Omit<Exercise, 'id'>) => void;
+  onSubmit: (exercise: NewExercise) => void;
   onCancel: () => void;
 }
 
 const ExerciseForm: React.FC<ExerciseFormProps> = ({ exercise, onSubmit, onCancel }) => {
-  const [formData, setFormData] = useState<Omit<Exercise, 'id'>>({
+  const [formData, setFormData] = useState<NewExercise>({
     name: exercise?.name || '',
     description: exercise?.description || '',
     muscleGroups: exercise?.muscleGroups || [],

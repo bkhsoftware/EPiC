@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { Exercise } from '../../types/Exercise';
-import { getExercises, addExercise, updateExercise, deleteExercise } from '../../services/exerciseService';
+import { Exercise, NewExercise } from '../../types/Exercise';
+import { getExercises, addExercise, updateExercise, deleteExercise, getFilteredExercises } from '../../services/exerciseService';
 import ExerciseForm from './ExerciseForm';
 import ExerciseList from './ExerciseList';
 import Pagination from './Pagination';
@@ -47,33 +47,26 @@ const ExerciseManager: React.FC = () => {
     }
   };
 
-  const filterExercises = () => {
-    let filtered = exercises.filter((exercise) =>
-      exercise.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      exercise.description.toLowerCase().includes(searchTerm.toLowerCase())
-    );
-
-    if (filterOptions.difficulty) {
-      filtered = filtered.filter(exercise => exercise.difficulty === filterOptions.difficulty);
+  const filterExercises = async () => {
+    setIsLoading(true);
+    setError(null);
+    try {
+      const filtered = await getFilteredExercises({
+        name: searchTerm,
+        description: searchTerm,
+        ...filterOptions
+      });
+      setFilteredExercises(filtered);
+      setCurrentPage(1);
+    } catch (err) {
+      setError('Failed to filter exercises. Please try again.');
+      console.error(err);
+    } finally {
+      setIsLoading(false);
     }
-    if (filterOptions.equipment) {
-      filtered = filtered.filter(exercise => exercise.equipment.includes(filterOptions.equipment));
-    }
-    if (filterOptions.category) {
-      filtered = filtered.filter(exercise => exercise.category === filterOptions.category);
-    }
-    if (filterOptions.type) {
-      filtered = filtered.filter(exercise => exercise.type === filterOptions.type);
-    }
-    if (filterOptions.muscleGroup) {
-      filtered = filtered.filter(exercise => exercise.muscleGroups.includes(filterOptions.muscleGroup));
-    }
-
-    setFilteredExercises(filtered);
-    setCurrentPage(1);
   };
 
-  const handleAddExercise = async (exercise: Omit<Exercise, 'id'>) => {
+  const handleAddExercise = async (exercise: NewExercise) => {
     setError(null);
     try {
       const newExercise = await addExercise(exercise);

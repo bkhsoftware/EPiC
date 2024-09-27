@@ -1,13 +1,13 @@
 import React, { useState } from 'react';
-import { UserProfile } from '../../types/User';
+import { UserProfile, NewUserProfile } from '../../types/User';
 
 interface UserProfileFormProps {
-  onSubmit: (profile: UserProfile) => void;
+  onSubmit: (profile: NewUserProfile) => void;
   initialProfile?: UserProfile;
 }
 
 const UserProfileForm: React.FC<UserProfileFormProps> = ({ onSubmit, initialProfile }) => {
-  const [profile, setProfile] = useState<UserProfile>(initialProfile || {
+  const [profile, setProfile] = useState<NewUserProfile>(initialProfile || {
     name: '',
     age: 0,
     gender: 'other',
