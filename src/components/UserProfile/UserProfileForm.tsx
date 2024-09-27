@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { UserProfile, NewUserProfile } from '../../types/User';
+import { UserProfile, NewUserProfile } from '../../types';
+import styles from './UserProfileForm.module.css';
 
 interface UserProfileFormProps {
   onSubmit: (profile: NewUserProfile) => void;
@@ -50,7 +51,7 @@ const UserProfileForm: React.FC<UserProfileFormProps> = ({ onSubmit, initialProf
       ...prev,
       availableEquipment: checked
         ? [...prev.availableEquipment, value]
-        : prev.availableEquipment.filter(item => item !== value)
+        : prev.availableEquipment.filter((item: string) => item !== value)
     }));
   };
 
@@ -76,65 +77,65 @@ const UserProfileForm: React.FC<UserProfileFormProps> = ({ onSubmit, initialProf
   };
 
   return (
-    <form onSubmit={handleSubmit}>
-      <div>
-        <label htmlFor="name">Name:</label>
-        <input type="text" id="name" name="name" value={profile.name} onChange={handleChange} required />
-        {errors.name && <span className="error">{errors.name}</span>}
+    <form onSubmit={handleSubmit} className={styles.form}>
+      <div className={styles.formGroup}>
+        <label htmlFor="name" className={styles.label}>Name:</label>
+        <input type="text" id="name" name="name" value={profile.name} onChange={handleChange} required className={styles.input} />
+        {errors.name && <span className={styles.error}>{errors.name}</span>}
       </div>
-      <div>
-        <label htmlFor="age">Age:</label>
-        <input type="number" id="age" name="age" value={profile.age} onChange={handleChange} required min="1" max="120" />
-        {errors.age && <span className="error">{errors.age}</span>}
+      <div className={styles.formGroup}>
+        <label htmlFor="age" className={styles.label}>Age:</label>
+        <input type="number" id="age" name="age" value={profile.age} onChange={handleChange} required min="1" max="120" className={styles.input} />
+        {errors.age && <span className={styles.error}>{errors.age}</span>}
       </div>
-      <div>
-        <label htmlFor="gender">Gender:</label>
-        <select id="gender" name="gender" value={profile.gender} onChange={handleChange}>
+      <div className={styles.formGroup}>
+        <label htmlFor="gender" className={styles.label}>Gender:</label>
+        <select id="gender" name="gender" value={profile.gender} onChange={handleChange} className={styles.select}>
           <option value="male">Male</option>
           <option value="female">Female</option>
           <option value="other">Other</option>
         </select>
       </div>
-      <div>
-        <label htmlFor="height">Height (cm):</label>
-        <input type="number" id="height" name="height" value={profile.height} onChange={handleChange} required min="1" max="300" />
-        {errors.height && <span className="error">{errors.height}</span>}
+      <div className={styles.formGroup}>
+        <label htmlFor="height" className={styles.label}>Height (cm):</label>
+        <input type="number" id="height" name="height" value={profile.height} onChange={handleChange} required min="1" max="300" className={styles.input} />
+        {errors.height && <span className={styles.error}>{errors.height}</span>}
       </div>
-      <div>
-        <label htmlFor="weight">Weight (kg):</label>
-        <input type="number" id="weight" name="weight" value={profile.weight} onChange={handleChange} required min="1" max="500" />
-        {errors.weight && <span className="error">{errors.weight}</span>}
+      <div className={styles.formGroup}>
+        <label htmlFor="weight" className={styles.label}>Weight (kg):</label>
+        <input type="number" id="weight" name="weight" value={profile.weight} onChange={handleChange} required min="1" max="500" className={styles.input} />
+        {errors.weight && <span className={styles.error}>{errors.weight}</span>}
       </div>
-      <div>
-        <label htmlFor="fitnessLevel">Fitness Level:</label>
-        <select id="fitnessLevel" name="fitnessLevel" value={profile.fitnessLevel} onChange={handleChange}>
+      <div className={styles.formGroup}>
+        <label htmlFor="fitnessLevel" className={styles.label}>Fitness Level:</label>
+        <select id="fitnessLevel" name="fitnessLevel" value={profile.fitnessLevel} onChange={handleChange} className={styles.select}>
           <option value="beginner">Beginner</option>
           <option value="intermediate">Intermediate</option>
           <option value="advanced">Advanced</option>
         </select>
       </div>
-      <div>
-        <label htmlFor="goals">Goals:</label>
-        <select id="goals" name="goals" multiple value={profile.goals} onChange={handleMultiSelect} required>
+      <div className={styles.formGroup}>
+        <label htmlFor="goals" className={styles.label}>Goals:</label>
+        <select id="goals" name="goals" multiple value={profile.goals} onChange={handleMultiSelect} required className={styles.select}>
           <option value="weight loss">Weight Loss</option>
           <option value="muscle gain">Muscle Gain</option>
           <option value="endurance">Endurance</option>
           <option value="flexibility">Flexibility</option>
         </select>
-        {errors.goals && <span className="error">{errors.goals}</span>}
+        {errors.goals && <span className={styles.error}>{errors.goals}</span>}
       </div>
-      <div>
-        <label htmlFor="preferredExerciseTypes">Preferred Exercise Types:</label>
-        <select id="preferredExerciseTypes" name="preferredExerciseTypes" multiple value={profile.preferredExerciseTypes} onChange={handleMultiSelect} required>
+      <div className={styles.formGroup}>
+        <label htmlFor="preferredExerciseTypes" className={styles.label}>Preferred Exercise Types:</label>
+        <select id="preferredExerciseTypes" name="preferredExerciseTypes" multiple value={profile.preferredExerciseTypes} onChange={handleMultiSelect} required className={styles.select}>
           <option value="cardio">Cardio</option>
           <option value="strength">Strength</option>
           <option value="flexibility">Flexibility</option>
           <option value="balance">Balance</option>
         </select>
-        {errors.preferredExerciseTypes && <span className="error">{errors.preferredExerciseTypes}</span>}
+        {errors.preferredExerciseTypes && <span className={styles.error}>{errors.preferredExerciseTypes}</span>}
       </div>
-      <div>
-        <label htmlFor="limitations">Limitations (comma-separated):</label>
+      <div className={styles.formGroup}>
+        <label htmlFor="limitations" className={styles.label}>Limitations (comma-separated):</label>
         <input 
           type="text" 
           id="limitations" 
@@ -142,16 +143,18 @@ const UserProfileForm: React.FC<UserProfileFormProps> = ({ onSubmit, initialProf
           value={profile.limitations.join(', ')} 
           onChange={handleArrayInput}
           placeholder="e.g., knee pain, back injury"
+          className={styles.input}
         />
       </div>
-      <div>
-        <label htmlFor="workoutDaysPerWeek">Workout Days Per Week:</label>
+      <div className={styles.formGroup}>
+        <label htmlFor="workoutDaysPerWeek" className={styles.label}>Workout Days Per Week:</label>
         <select
           id="workoutDaysPerWeek"
           name="workoutDaysPerWeek"
           value={profile.workoutDaysPerWeek}
           onChange={handleChange}
           required
+          className={styles.select}
         >
           {[2, 3, 4, 5, 6, 7].map(days => (
             <option key={days} value={days}>{days} days</option>
@@ -159,10 +162,10 @@ const UserProfileForm: React.FC<UserProfileFormProps> = ({ onSubmit, initialProf
         </select>
       </div>
       
-      <div>
-        <label>Available Equipment:</label>
+      <div className={styles.formGroup}>
+        <label className={styles.label}>Available Equipment:</label>
         {['Dumbbells', 'Barbell', 'Resistance Bands', 'Treadmill', 'Exercise Bike', 'Yoga Mat', 'Pull-up Bar'].map(equipment => (
-          <div key={equipment}>
+          <div key={equipment} className={styles.checkbox}>
             <input
               type="checkbox"
               id={`equipment-${equipment}`}
@@ -175,7 +178,7 @@ const UserProfileForm: React.FC<UserProfileFormProps> = ({ onSubmit, initialProf
           </div>
         ))}
       </div>
-      <button type="submit">Save Profile</button>
+      <button type="submit" className={styles.button}>Save Profile</button>
     </form>
   );
 };

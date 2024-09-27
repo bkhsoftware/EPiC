@@ -1,7 +1,6 @@
 // src/services/dataLayer.ts
 
-import { UserProfile, NewUserProfile } from '../types/User';
-import { Exercise, NewExercise } from '../types/Exercise';
+import { UserProfile, NewUserProfile, Exercise, NewExercise } from '../types';
 
 export interface DataLayer {
   // UserProfile operations
@@ -91,14 +90,50 @@ class CosmicSyncDataLayer implements DataLayer {
     this.cosmicSync = cosmicSync;
   }
 
-  // Implement methods using CosmicSyncCore
-  // For now, these are placeholders
   async getUserProfile(id: string): Promise<UserProfile | null> {
-    // return await this.cosmicSync.getInstance('UserProfile', id);
+    // Implement method
     throw new Error('Method not implemented.');
   }
 
-  // Implement other methods similarly
+  async createUserProfile(user: NewUserProfile): Promise<UserProfile> {
+    // Implement method
+    throw new Error('Method not implemented.');
+  }
+
+  async updateUserProfile(id: string, user: Partial<UserProfile>): Promise<UserProfile> {
+    // Implement method
+    throw new Error('Method not implemented.');
+  }
+
+  async deleteUserProfile(id: string): Promise<void> {
+    // Implement method
+    throw new Error('Method not implemented.');
+  }
+
+  async getExercise(id: string): Promise<Exercise | null> {
+    // Implement method
+    throw new Error('Method not implemented.');
+  }
+
+  async createExercise(exercise: NewExercise): Promise<Exercise> {
+    // Implement method
+    throw new Error('Method not implemented.');
+  }
+
+  async updateExercise(id: string, exercise: Partial<Exercise>): Promise<Exercise> {
+    // Implement method
+    throw new Error('Method not implemented.');
+  }
+
+  async deleteExercise(id: string): Promise<void> {
+    // Implement method
+    throw new Error('Method not implemented.');
+  }
+
+  async searchExercises(criteria: Partial<Exercise>): Promise<Exercise[]> {
+    // Implement method
+    throw new Error('Method not implemented.');
+  }
 }
 
 export function getDataLayer(cosmicSync?: any): DataLayer {

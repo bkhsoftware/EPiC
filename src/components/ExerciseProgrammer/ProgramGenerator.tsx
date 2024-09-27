@@ -1,19 +1,14 @@
 import React, { useState, useEffect } from 'react';
 import { useUser } from '../../context/UserContext';
-import { Exercise } from '../../types/Exercise';
+import { Exercise, UserProfile, WorkoutPlan } from '../../types';
 import { getExercises, getFilteredExercises } from '../../services/exerciseService';
+import styles from './ProgramGenerator.module.css';
 
-interface WorkoutDay {
-  dayOfWeek: string;
-  exercises: Exercise[];
+interface ProgramGeneratorProps {
+  onGeneratePlan: (plan: WorkoutPlan) => void;
 }
 
-interface WorkoutPlan {
-  days: WorkoutDay[];
-  week: number;
-}
-
-const ProgramGenerator: React.FC = () => {
+const ProgramGenerator: React.FC<ProgramGeneratorProps> = ({ onGeneratePlan }) => {
   const { userProfile } = useUser();
   const [workoutPlan, setWorkoutPlan] = useState<WorkoutPlan | null>(null);
   const [exercises, setExercises] = useState<Exercise[]>([]);
@@ -48,7 +43,7 @@ const ProgramGenerator: React.FC = () => {
 
     try {
       const workoutDays = getWorkoutDays(userProfile.workoutDaysPerWeek);
-      const plan: WorkoutPlan = { days: [], week: 1 };
+      const plan: WorkoutPlan = { name: `Week ${1} Plan`, days: [], week: 1 };
 
       for (const day of workoutDays) {
         const dayExercises = await selectExercisesForDay(userProfile, exercises, plan.week);
@@ -56,6 +51,7 @@ const ProgramGenerator: React.FC = () => {
       }
 
       setWorkoutPlan(plan);
+      onGeneratePlan(plan);
     } catch (err) {
       setError('Failed to generate workout plan. Please try again.');
       console.error(err);
@@ -70,7 +66,7 @@ const ProgramGenerator: React.FC = () => {
   };
 
   const selectExercisesForDay = async (
-    profile: typeof userProfile, 
+    profile: UserProfile, 
     allExercises: Exercise[], 
     week: number
   ): Promise<Exercise[]> => {
@@ -79,7 +75,7 @@ const ProgramGenerator: React.FC = () => {
    
     // Filter exercises based on available equipment
     const availableExercises = allExercises.filter(exercise => 
-      exercise.equipment.every(eq => profile.availableEquipment.includes(eq))
+      exercise.equipment.every((eq: string) => profile.availableEquipment.includes(eq))
     );
 
     // Select a cardio exercise
@@ -123,7 +119,7 @@ const ProgramGenerator: React.FC = () => {
 
   const selectBalancedExercise = (exercises: Exercise[], usedMuscleGroups: string[]): Exercise | null => {
     const unusedExercises = exercises.filter(exercise => 
-      !exercise.muscleGroups.some(group => usedMuscleGroups.includes(group))
+      !exercise.muscleGroups.some((group: string) => usedMuscleGroups.includes(group))
     );
     
     if (unusedExercises.length > 0) {

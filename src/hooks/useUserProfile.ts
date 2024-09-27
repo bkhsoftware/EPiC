@@ -1,19 +1,21 @@
-// src/hooks/useUserProfile.ts
-
 import { useState, useEffect } from 'react';
-import { User } from '../types/User';
+import { UserProfile } from '../types';
 import { getUserProfile, updateUserProfile } from '../services/userService';
 
 export const useUserProfile = () => {
-  const [user, setUser] = useState<User | null>(null);
+  const [user, setUser] = useState<UserProfile | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<Error | null>(null);
 
   useEffect(() => {
     const fetchUser = async () => {
       try {
-        const userData = await getUserProfile();
-        setUser(userData);
+        // Assuming we have a way to get the user ID, e.g., from localStorage
+        const userId = localStorage.getItem('userId');
+        if (userId) {
+          const userData = await getUserProfile(userId);
+          setUser(userData);
+        }
       } catch (err) {
         setError(err instanceof Error ? err : new Error('An unknown error occurred'));
       } finally {
@@ -24,13 +26,16 @@ export const useUserProfile = () => {
     fetchUser();
   }, []);
 
-  const updateUser = async (updatedUser: User) => {
+  const updateUser = async (updatedUser: UserProfile) => {
     try {
-      const updated = await updateUserProfile(updatedUser);
+      if (!updatedUser.id) {
+        throw new Error('User ID is required for updating');
+      }
+      const updated = await updateUserProfile(updatedUser.id, updatedUser);
       setUser(updated);
       return updated;
     } catch (err) {
-      setError(err instanceof Error ? err : new Error('An unknown error occurred'));
+      setError(err instanceof Error ? err : new Error('Failed to update user profile'));
       throw err;
     }
   };

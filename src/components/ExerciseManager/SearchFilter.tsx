@@ -1,11 +1,12 @@
 import React from 'react';
+import { FitnessLevel, ExerciseType, ExerciseCategory } from '../../types';
 import styles from './SearchFilter.module.css';
 
-interface FilterOptions {
-  difficulty: string;
-  equipment: string;
-  category: string;
-  type: string;
+export interface FilterOptions {
+  difficulty?: FitnessLevel;
+  equipment: string[];
+  category?: ExerciseCategory;
+  type?: ExerciseType;
   muscleGroup: string;
 }
 
@@ -26,27 +27,36 @@ const SearchFilter: React.FC<SearchFilterProps> = ({
 }) => {
   const handleFilterChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
     const { name, value } = e.target;
-    setFilterOptions({ ...filterOptions, [name]: value });
+    if (name === 'equipment') {
+      setFilterOptions({ ...filterOptions, [name]: value ? [value] : [] });
+    } else {
+      setFilterOptions({ ...filterOptions, [name]: value || undefined });
+    }
   };
 
   const clearFilters = () => {
     setSearchTerm('');
     setFilterOptions({
-      difficulty: '',
-      equipment: '',
-      category: '',
-      type: '',
+      difficulty: undefined,
+      equipment: [],
+      category: undefined,
+      type: undefined,
       muscleGroup: '',
     });
   };
 
-  const isFilterActive = (filterName: keyof FilterOptions) => filterOptions[filterName] !== '';
+  const isFilterActive = (filterName: keyof FilterOptions) => {
+    if (filterName === 'equipment') {
+      return filterOptions[filterName].length > 0;
+    }
+    return filterOptions[filterName] !== undefined && filterOptions[filterName] !== '';
+  };
 
   const renderSelect = (name: keyof FilterOptions, options: { value: string; label: string }[]) => (
     <div className={`${styles.filterWrapper} ${isFilterActive(name) ? styles.activeFilter : ''}`}>
       <select
         name={name}
-        value={filterOptions[name]}
+        value={name === 'equipment' ? filterOptions[name][0] || '' : filterOptions[name] || ''}
         onChange={handleFilterChange}
         className={styles.filterSelect}
       >
@@ -85,6 +95,7 @@ const SearchFilter: React.FC<SearchFilterProps> = ({
         { value: 'gym', label: 'Gym' },
         { value: 'yoga', label: 'Yoga' },
         { value: 'pilates', label: 'Pilates' },
+        { value: 'gymnastics', label: 'Gymnastics' },
         { value: 'other', label: 'Other' },
       ])}
       {renderSelect('type', [

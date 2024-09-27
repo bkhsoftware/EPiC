@@ -1,6 +1,6 @@
 // src/services/userService.ts
 
-import { UserProfile, NewUserProfile } from '../types/User';
+import { UserProfile, NewUserProfile } from '../types';
 import { getDataLayer } from './dataLayer';
 
 const dataLayer = getDataLayer();

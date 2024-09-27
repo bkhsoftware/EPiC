@@ -1,6 +1,6 @@
 // src/services/exerciseService.ts
 
-import { Exercise, NewExercise } from '../types/Exercise';
+import { Exercise, NewExercise } from '../types';
 import { getDataLayer } from './dataLayer';
 
 const dataLayer = getDataLayer();

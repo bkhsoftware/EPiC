@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import UserProfileForm from '../components/UserProfile/UserProfileForm';
 import { useUser } from '../context/UserContext';
+import { UserProfile } from '../types';
 import styles from './UserProfile.module.css';
 
 const UserProfilePage: React.FC = () => {

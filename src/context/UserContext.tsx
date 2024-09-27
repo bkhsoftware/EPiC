@@ -1,11 +1,12 @@
 // src/context/UserContext.tsx
 
-import React, { createContext, useContext } from 'react';
-import { UserProfile } from '../types/User';
+import React, { createContext, useContext, ReactNode } from 'react';
+import { UserProfile } from '../types';
+import { useUserProfile } from '../hooks/useUserProfile';
 
 interface UserContextType {
   userProfile: UserProfile | null;
-  saveUserProfile: (profile: UserProfile) => Promise<void>;
+  saveUserProfile: (profile: UserProfile) => Promise<UserProfile>;
   isLoading: boolean;
   error: Error | null;
 }

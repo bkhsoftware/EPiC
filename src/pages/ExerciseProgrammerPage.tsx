@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useUser } from '../context/UserContext';
 import ProgramGenerator from '../components/ExerciseProgrammer/ProgramGenerator';
 import WorkoutPlanManager from '../components/ExerciseProgrammer/WorkoutPlanManager';
+import { WorkoutPlan } from '../types';
 import styles from './ExerciseProgrammerPage.module.css';
 
 const ExerciseProgrammerPage: React.FC = () => {
@@ -51,7 +52,10 @@ const ExerciseProgrammerPage: React.FC = () => {
               ))}
             </div>
           )}
-          <WorkoutPlanManager currentPlan={workoutPlan} onLoadPlan={handleLoadPlan} />
+          <WorkoutPlanManager 
+            currentPlan={workoutPlan}
+            onLoadPlan={handleLoadPlan} 
+          />
         </>
       ) : (
         <p>Please complete your user profile to generate a workout plan.</p>

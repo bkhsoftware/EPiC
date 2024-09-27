@@ -1,5 +1,6 @@
 import React from 'react';
-import { Exercise } from '../../types/Exercise';
+import { Exercise } from '../../types';
+import styles from './ExerciseList.module.css';
 
 interface ExerciseListProps {
   exercises: Exercise[];

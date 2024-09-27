@@ -1,10 +1,10 @@
 import React, { useState, useEffect } from 'react';
-import { Exercise, NewExercise } from '../../types/Exercise';
+import { Exercise, NewExercise, FitnessLevel, ExerciseType, ExerciseCategory } from '../../types';
 import { getExercises, addExercise, updateExercise, deleteExercise, getFilteredExercises } from '../../services/exerciseService';
 import ExerciseForm from './ExerciseForm';
 import ExerciseList from './ExerciseList';
 import Pagination from './Pagination';
-import SearchFilter from './SearchFilter';
+import SearchFilter, { FilterOptions } from './SearchFilter';
 import styles from './ExerciseManager.module.css';
 
 const ExerciseManager: React.FC = () => {
@@ -15,11 +15,11 @@ const ExerciseManager: React.FC = () => {
   const [currentPage, setCurrentPage] = useState(1);
   const [itemsPerPage] = useState(10);
   const [searchTerm, setSearchTerm] = useState('');
-  const [filterOptions, setFilterOptions] = useState({
-    difficulty: '',
-    equipment: '',
-    category: '',
-    type: '',
+  const [filterOptions, setFilterOptions] = useState<FilterOptions>({
+    difficulty: undefined,
+    equipment: [],
+    category: undefined,
+    type: undefined,
     muscleGroup: '',
   });
   const [error, setError] = useState<string | null>(null);
@@ -54,7 +54,9 @@ const ExerciseManager: React.FC = () => {
       const filtered = await getFilteredExercises({
         name: searchTerm,
         description: searchTerm,
-        ...filterOptions
+        ...filterOptions,
+        equipment: filterOptions.equipment,
+        muscleGroups: filterOptions.muscleGroup ? [filterOptions.muscleGroup] : undefined,
       });
       setFilteredExercises(filtered);
       setCurrentPage(1);
@@ -78,10 +80,10 @@ const ExerciseManager: React.FC = () => {
     }
   };
 
-  const handleUpdateExercise = async (exercise: Exercise) => {
+  const handleUpdateExercise = async (id: string, exercise: NewExercise) => {
     setError(null);
     try {
-      const updatedExercise = await updateExercise(exercise.id, exercise);
+      const updatedExercise = await updateExercise(id, exercise);
       setExercises(exercises.map(e => e.id === updatedExercise.id ? updatedExercise : e));
       setSelectedExercise(null);
     } catch (err) {
@@ -129,7 +131,7 @@ const ExerciseManager: React.FC = () => {
       {selectedExercise && (
         <ExerciseForm 
           exercise={selectedExercise} 
-          onSubmit={handleUpdateExercise} 
+          onSubmit={(updatedExercise) => handleUpdateExercise(selectedExercise.id, updatedExercise)}
           onCancel={() => setSelectedExercise(null)} 
         />
       )}

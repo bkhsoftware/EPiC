@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Exercise, NewExercise } from '../../types/Exercise';
+import { Exercise, NewExercise } from '../../types';
 import styles from './ExerciseForm.module.css';
 
 interface ExerciseFormProps {

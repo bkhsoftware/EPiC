@@ -1,18 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import styles from './WorkoutPlanManager.module.css';
-import { Exercise } from '../../types/Exercise';
-
-interface WorkoutDay {
-  dayOfWeek: string;
-  exercises: Exercise[];
-}
-
-interface WorkoutPlan {
-  id: string;
-  name: string;
-  days: WorkoutDay[];
-  week: number;
-}
+import { Exercise, WorkoutDay, WorkoutPlan } from '../../types';
 
 interface WorkoutPlanManagerProps {
   currentPlan: WorkoutPlan | null;
@@ -61,7 +49,8 @@ const WorkoutPlanManager: React.FC<WorkoutPlanManagerProps> = ({ currentPlan, on
     }
   };
 
-  const deletePlan = (id: string) => {
+  const deletePlan = (id: string | undefined) => {
+    if (!id) return;
     try {
       const updatedPlans = savedPlans.filter(plan => plan.id !== id);
       setSavedPlans(updatedPlans);
@@ -72,6 +61,7 @@ const WorkoutPlanManager: React.FC<WorkoutPlanManagerProps> = ({ currentPlan, on
       console.error(err);
     }
   };
+
 
   return (
     <div className={styles.container}>
@@ -89,17 +79,17 @@ const WorkoutPlanManager: React.FC<WorkoutPlanManagerProps> = ({ currentPlan, on
         </div>
       )}
       <h4>Saved Plans</h4>
-      <ul className={styles.planList}>
-        {savedPlans.map(plan => (
-          <li key={plan.id} className={styles.planItem}>
-            <span>{plan.name}</span>
-            <div>
-              <button onClick={() => onLoadPlan(plan)} className={styles.loadButton}>Load</button>
-              <button onClick={() => deletePlan(plan.id)} className={styles.deleteButton}>Delete</button>
-            </div>
-          </li>
-        ))}
-      </ul>
+        <ul className={styles.planList}>
+          {savedPlans.map(plan => (
+            <li key={plan.id} className={styles.planItem}>
+              <span>{plan.name}</span>
+              <div>
+                <button onClick={() => onLoadPlan(plan)} className={styles.loadButton}>Load</button>
+                <button onClick={() => plan.id && deletePlan(plan.id)} className={styles.deleteButton}>Delete</button>
+              </div>
+            </li>
+          ))}
+        </ul>
       {error && <div className={styles.error}>{error}</div>}
     </div>
   );
