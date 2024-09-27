@@ -5,7 +5,26 @@ All notable changes to the EPiC (Exercise Programmer in Code) project will be do
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [0.3.0] - 2024-09-27
+
+### Added
+- Implemented internationalization (i18n) support using i18next
+- Added language selection feature with English, Spanish, and Swedish options
+- Integrated search functionality for language selection
+- Created a more welcoming and informative front page
+- Implemented comprehensive error handling for i18n-related issues
+
+### Changed
+- Refactored App component to include language selection and improve overall layout
+- Updated CSS styles for better visual appeal and responsiveness
+- Improved user interface for language selection and navigation
+- Enhanced the Exercise Manager component to use i18n translations
+
+### Fixed
+- Resolved issues with translation file loading and parsing
+- Fixed styling issues related to language selector and page links
+
+## [0.2.0] - 2024-08-15
 
 ### Added
 - Advanced filtering options for exercises (by difficulty, equipment, category, type, and muscle group)
@@ -20,7 +39,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Updated ExerciseProgrammer component to include workout plan management
 - Improved responsive design for better cross-device compatibility
 
-## [0.2.0] - 2024-03-15
+### Technical Changes
 - Initiated transition to PWA and TWA architecture
 - Converted the application to a Progressive Web App (PWA)
 - Implemented React for the user interface
@@ -29,5 +48,5 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Improved offline capabilities using advanced Service Worker strategies
 - Enhanced IndexedDB usage for robust local data management
 
-## [0.1.0] - 2023-05-30
+## [0.1.0] - 2023-07-30
 - Initial development version
