@@ -1,0 +1,54 @@
+{
+  "@context": "https://schema.org/",
+  "@type": "ExerciseAction",
+  "id": "muscle-up-advanced",
+  "name": "Muscle-Up",
+  "description": "A combination of a pull-up and a dip that requires pulling your body over a bar or rings, using strength, power, and technique.",
+  "discipline": "Calisthenics",
+  "primaryType": "Strength",
+  "secondaryTypes": ["Power", "Endurance"],
+  "primaryMuscleGroup": "Lats",
+  "secondaryMuscleGroups": ["Biceps", "Chest", "Shoulders"],
+  "requiredEquipment": ["Pull-Up Bar", "Gymnastic Rings"],
+  "difficulty": "Advanced",
+  "instructions": [
+    "Step 1: Begin by hanging from a bar or rings with a false grip.",
+    "Step 2: Pull yourself explosively upwards, transitioning by rotating your wrists and moving your chest over the bar.",
+    "Step 3: Press through the dip portion, fully extending your arms at the top."
+  ],
+  "durationInMinutes": 3,
+  "caloriesBurnedPerMinute": 13,
+  "wikiLink": "https://en.wikipedia.org/wiki/Muscle-up",
+  "videoUrl": "https://www.youtube.com/watch?v=MWmPHRstlXw",
+  "imageUrl": "https://example.com/muscle_up_image.jpg",
+  "benefits": [
+    "Builds upper body explosive strength",
+    "Improves coordination and control"
+  ],
+  "variations": [
+    {
+      "name": "Ring Muscle-Up",
+      "description": "A more challenging variation using rings, requiring more stability and coordination."
+    }
+  ],
+  "tags": ["UpperBody", "ExplosiveMovement", "Pull"],
+  "createdBy": "admin",
+  "dateCreated": "2024-10-04T12:10:00Z",
+  "dateModified": "2024-10-04T12:10:00Z",
+  "version": "1.0",
+  "references": [
+    {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/24968950/",
+      "description": "Study on the benefits of muscle-ups for upper body strength."
+    }
+  ],
+  "metrics": {
+    "popularity": 88,
+    "effectivenessRating": 4.7
+  },
+  "safetyConsiderations": [
+    "Ensure proper shoulder mobility before attempting.",
+    "Master pull-ups and dips before progressing to muscle-ups."
+  ]
+}
+

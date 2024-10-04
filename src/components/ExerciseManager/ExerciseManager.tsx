@@ -1,10 +1,14 @@
 import React, { useState, useEffect } from 'react';
-import { Exercise, NewExercise, FitnessLevel, ExerciseType, ExerciseCategory } from '../../types';
-import { getExercises, addExercise, updateExercise, deleteExercise, getFilteredExercises } from '../../services/exerciseService';
+import { Exercise, NewExercise } from '../../types';
+import { exercises as initialExercises } from '../../data/exercises';
+import { saveExercisesToLocalStorage, loadExercisesFromLocalStorage } from '../../utils/localStorage';
 import ExerciseForm from './ExerciseForm';
 import ExerciseList from './ExerciseList';
+import ExerciseView from './ExerciseView';
 import Pagination from './Pagination';
 import SearchFilter, { FilterOptions } from './SearchFilter';
+import Modal from './Modal';
+import ConfirmationDialog from './ConfirmationDialog';
 import styles from './ExerciseManager.module.css';
 
 const ExerciseManager: React.FC = () => {
@@ -17,89 +21,92 @@ const ExerciseManager: React.FC = () => {
   const [searchTerm, setSearchTerm] = useState('');
   const [filterOptions, setFilterOptions] = useState<FilterOptions>({
     difficulty: undefined,
+    discipline: undefined,
+    primaryType: undefined,
+    primaryMuscleGroup: undefined,
     equipment: [],
-    category: undefined,
-    type: undefined,
-    muscleGroup: '',
+    targetArea: undefined,
+    tag: undefined,
+    benefit: undefined,
   });
-  const [error, setError] = useState<string | null>(null);
-  const [isLoading, setIsLoading] = useState(false);
+  const [viewingExercise, setViewingExercise] = useState<Exercise | null>(null);
+  const [isViewModalOpen, setIsViewModalOpen] = useState(false);
+  const [isEditModalOpen, setIsEditModalOpen] = useState(false);
+  const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
+  const [exerciseToDelete, setExerciseToDelete] = useState<Exercise | null>(null);
 
   useEffect(() => {
-    loadExercises();
+    const storedExercises = loadExercisesFromLocalStorage();
+    if (storedExercises.length > 0) {
+      setExercises(storedExercises);
+    } else {
+      setExercises(initialExercises);
+      saveExercisesToLocalStorage(initialExercises);
+    }
   }, []);
 
   useEffect(() => {
     filterExercises();
   }, [exercises, searchTerm, filterOptions]);
 
-  const loadExercises = async () => {
-    setIsLoading(true);
-    setError(null);
-    try {
-      const loadedExercises = await getExercises();
-      setExercises(loadedExercises);
-    } catch (err) {
-      setError('Failed to load exercises. Please try again later.');
-      console.error(err);
-    } finally {
-      setIsLoading(false);
-    }
+  const filterExercises = () => {
+    const filtered = exercises.filter(exercise => 
+      (exercise.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+       exercise.description.toLowerCase().includes(searchTerm.toLowerCase())) &&
+      (!filterOptions.difficulty || exercise.difficulty === filterOptions.difficulty) &&
+      (!filterOptions.discipline || exercise.discipline === filterOptions.discipline) &&
+      (!filterOptions.primaryType || exercise.primaryType === filterOptions.primaryType) &&
+      (!filterOptions.primaryMuscleGroup || exercise.primaryMuscleGroup === filterOptions.primaryMuscleGroup) &&
+      (filterOptions.equipment.length === 0 || filterOptions.equipment.every(eq => exercise.requiredEquipment.includes(eq)))
+    );
+    setFilteredExercises(filtered);
+    setCurrentPage(1);
   };
 
-  const filterExercises = async () => {
-    setIsLoading(true);
-    setError(null);
-    try {
-      const filtered = await getFilteredExercises({
-        name: searchTerm,
-        description: searchTerm,
-        ...filterOptions,
-        equipment: filterOptions.equipment,
-        muscleGroups: filterOptions.muscleGroup ? [filterOptions.muscleGroup] : undefined,
-      });
-      setFilteredExercises(filtered);
-      setCurrentPage(1);
-    } catch (err) {
-      setError('Failed to filter exercises. Please try again.');
-      console.error(err);
-    } finally {
-      setIsLoading(false);
-    }
+  const handleAddExercise = (exercise: NewExercise) => {
+    const newExercise: Exercise = {
+      ...exercise,
+      id: Date.now().toString(), // Generate a temporary ID
+    };
+    const updatedExercises = [...exercises, newExercise];
+    setExercises(updatedExercises);
+    saveExercisesToLocalStorage(updatedExercises);
+    setIsAddingExercise(false);
   };
 
-  const handleAddExercise = async (exercise: NewExercise) => {
-    setError(null);
-    try {
-      const newExercise = await addExercise(exercise);
-      setExercises([...exercises, newExercise]);
-      setIsAddingExercise(false);
-    } catch (err) {
-      setError('Failed to add exercise. Please try again.');
-      console.error(err);
-    }
+  const handleEditExercise = (exercise: Exercise) => {
+    setSelectedExercise(exercise);
+    setIsEditModalOpen(true);
   };
 
-  const handleUpdateExercise = async (id: string, exercise: NewExercise) => {
-    setError(null);
-    try {
-      const updatedExercise = await updateExercise(id, exercise);
-      setExercises(exercises.map(e => e.id === updatedExercise.id ? updatedExercise : e));
-      setSelectedExercise(null);
-    } catch (err) {
-      setError('Failed to update exercise. Please try again.');
-      console.error(err);
-    }
+  const handleViewExercise = (exercise: Exercise) => {
+    setViewingExercise(exercise);
+    setIsViewModalOpen(true);
   };
 
-  const handleDeleteExercise = async (id: string) => {
-    setError(null);
-    try {
-      await deleteExercise(id);
-      setExercises(exercises.filter(e => e.id !== id));
-    } catch (err) {
-      setError('Failed to delete exercise. Please try again.');
-      console.error(err);
+  const handleUpdateExercise = (id: string, updatedExercise: NewExercise) => {
+    const updatedExercises = exercises.map(e => e.id === id ? { ...updatedExercise, id } : e);
+    setExercises(updatedExercises);
+    saveExercisesToLocalStorage(updatedExercises);
+    setSelectedExercise(null);
+  };
+
+  const handleDeleteExercise = (id: string) => {
+    const updatedExercises = exercises.filter(e => e.id !== id);
+    setExercises(updatedExercises);
+    saveExercisesToLocalStorage(updatedExercises);
+  };
+
+  const handleDeleteClick = (exercise: Exercise) => {
+    setExerciseToDelete(exercise);
+    setIsDeleteDialogOpen(true);
+  };
+
+  const handleConfirmDelete = async () => {
+    if (exerciseToDelete) {
+      await handleDeleteExercise(exerciseToDelete.id);
+      setIsDeleteDialogOpen(false);
+      setExerciseToDelete(null);
     }
   };
 
@@ -107,17 +114,12 @@ const ExerciseManager: React.FC = () => {
   const indexOfFirstItem = indexOfLastItem - itemsPerPage;
   const currentItems = filteredExercises.slice(indexOfFirstItem, indexOfLastItem);
 
-  if (isLoading) {
-    return <div>Loading exercises...</div>;
-  }
-
   return (
     <div className={styles.container}>
       <div className={styles.header}>
         <h2>Exercise Manager</h2>
         <button className={styles.addButton} onClick={() => setIsAddingExercise(true)}>Add New Exercise</button>
       </div>
-      {error && <div className={styles.error}>{error}</div>}
       <SearchFilter 
         searchTerm={searchTerm} 
         setSearchTerm={setSearchTerm}
@@ -125,25 +127,54 @@ const ExerciseManager: React.FC = () => {
         setFilterOptions={setFilterOptions}
         className={styles.searchFilter}
       />
-      {isAddingExercise && (
-        <ExerciseForm onSubmit={handleAddExercise} onCancel={() => setIsAddingExercise(false)} />
-      )}
-      {selectedExercise && (
-        <ExerciseForm 
-          exercise={selectedExercise} 
-          onSubmit={(updatedExercise) => handleUpdateExercise(selectedExercise.id, updatedExercise)}
-          onCancel={() => setSelectedExercise(null)} 
-        />
-      )}
+
       <ExerciseList 
         exercises={currentItems}
-        onEdit={setSelectedExercise}
+        onView={handleViewExercise}
+        onEdit={handleEditExercise}
         onDelete={handleDeleteExercise}
         className={styles.list}
         itemClassName={styles.listItem}
         editButtonClassName={styles.editButton}
         deleteButtonClassName={styles.deleteButton}
       />
+
+      <Modal isOpen={isViewModalOpen} onClose={() => setIsViewModalOpen(false)}>
+        {viewingExercise && (
+          <ExerciseView
+            exercise={viewingExercise}
+            onEdit={() => {
+              setIsViewModalOpen(false);
+              handleEditExercise(viewingExercise);
+            }}
+            onClose={() => setIsViewModalOpen(false)}
+          />
+        )}
+      </Modal>
+
+      <Modal isOpen={isEditModalOpen} onClose={() => setIsEditModalOpen(false)}>
+        {selectedExercise && (
+          <ExerciseForm
+            exercise={selectedExercise}
+            onSubmit={(updatedExercise) => {
+              handleUpdateExercise(selectedExercise.id, updatedExercise);
+              setIsEditModalOpen(false);
+            }}
+            onCancel={() => setIsEditModalOpen(false)}
+          />
+        )}
+      </Modal>
+
+      <Modal isOpen={isAddingExercise} onClose={() => setIsAddingExercise(false)}>
+        <ExerciseForm
+          onSubmit={(newExercise) => {
+            handleAddExercise(newExercise);
+            setIsAddingExercise(false);
+          }}
+          onCancel={() => setIsAddingExercise(false)}
+        />
+      </Modal>
+
       <Pagination 
         itemsPerPage={itemsPerPage}
         totalItems={filteredExercises.length}
@@ -151,6 +182,14 @@ const ExerciseManager: React.FC = () => {
         currentPage={currentPage}
         className={styles.pagination}
       />
+
+      <ConfirmationDialog
+        isOpen={isDeleteDialogOpen}
+        message={`Are you sure you want to delete the exercise "${exerciseToDelete?.name}"?`}
+        onConfirm={handleConfirmDelete}
+        onCancel={() => setIsDeleteDialogOpen(false)}
+      />
+
     </div>
   );
 };

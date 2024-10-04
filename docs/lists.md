@@ -1,0 +1,174 @@
+### 1. **Fitness Disciplines**
+   - **Strength-Based:**
+     - Powerlifting
+     - Bodybuilding
+     - Strongman
+     - Olympic Weightlifting
+     - CrossFit
+   - **Bodyweight/Functional:**
+     - Calisthenics
+     - Parkour
+     - Gymnastics
+     - TRX Suspension Training
+     - Animal Flow
+     - Barre
+   - **Endurance/Cardio:**
+     - Running
+     - Cycling
+     - Rowing
+     - Swimming
+     - Spinning
+     - Hiking
+     - HIIT (High-Intensity Interval Training)
+     - Interval training
+   - **Mind-Body/Flexibility:**
+     - Yoga
+     - Pilates
+     - Tai Chi
+     - Qigong
+   - **Martial Arts/Fighting:**
+     - Boxing
+     - Kickboxing
+     - Muay Thai
+     - Brazilian Jiu-Jitsu
+     - Wrestling
+     - Judo
+     - Taekwondo
+     - Karate
+   - **Dance-Based:**
+     - Zumba
+     - Ballet
+     - Jazzercise
+     - Hip Hop Dance
+   - **Sport-Specific:**
+     - Football (Soccer)
+     - Basketball
+     - Tennis
+     - Rugby
+     - Volleyball
+     - Rock Climbing
+     - Skiing/Snowboarding
+     - Surfing
+   - **Rehabilitation/Recovery:**
+     - Physiotherapy
+     - Functional Movement Systems (FMS)
+   - **Other:**
+     - Functional Fitness
+
+### 2. **Exercise Types**
+   - **Strength:**
+     - Resistance Training (e.g. barbell, dumbbell, kettlebell)
+     - Bodyweight Exercises
+     - Powerlifting
+     - Plyometrics
+     - Functional Strength Training
+   - **Cardio:**
+     - Steady-State Cardio (Running, Cycling)
+     - Interval Training (HIIT, Tabata)
+     - Circuit Training
+     - Aerobic Dance (Zumba, Step Aerobics)
+   - **Flexibility/Mobility:**
+     - Static Stretching
+     - Dynamic Stretching
+     - Yoga Flows
+     - Mobility Drills (e.g. hip circles, thoracic spine stretches)
+   - **Balance/Coordination:**
+     - Stability Ball Work
+     - Single-Leg Exercises
+     - Balance Board Training
+   - **Endurance:**
+     - Long-Distance Running
+     - Swimming
+     - Rowing
+   - **Power/Explosiveness:**
+     - Olympic Lifting (Snatch, Clean and Jerk)
+     - Sprinting
+     - Jump Training (Box Jumps, Broad Jumps)
+   - **Agility:**
+     - Ladder Drills
+     - Cone Drills
+     - Shuttle Runs
+   - **Rehabilitation:**
+     - Low-Impact Resistance
+     - Stretching with Bands
+     - Isometric Holds
+   - **Other:**
+     - Core Stability Work
+     - Metabolic Conditioning
+
+### 3. **Muscle Groups**
+   - **Upper Body:**
+     - Chest (Pectorals)
+     - Back (Lats, Traps, Rhomboids)
+     - Shoulders (Deltoids)
+     - Biceps
+     - Triceps
+     - Forearms
+     - Neck
+   - **Lower Body:**
+     - Quads
+     - Hamstrings
+     - Glutes
+     - Calves
+     - Hip Flexors
+     - Adductors/Abductors
+   - **Core:**
+     - Rectus Abdominis (Abs)
+     - Obliques (Internal/External)
+     - Transverse Abdominis
+     - Lower Back (Erector Spinae)
+     - Diaphragm (Breathing)
+   - **Full Body:**
+     - Compound Movements (Deadlift, Squat, Clean)
+
+### 4. **Equipment**
+   - **Free Weights:**
+     - Barbell
+     - Dumbbell
+     - Kettlebell
+     - Weight Plates
+     - Medicine Ball
+     - Sandbag
+   - **Machines:**
+     - Cable Machine
+     - Smith Machine
+     - Leg Press
+     - Lat Pulldown
+     - Pec Deck
+     - Seated Row Machine
+   - **Cardio Machines:**
+     - Treadmill
+     - Stationary Bike
+     - Elliptical
+     - Rowing Machine
+     - Stair Climber
+     - SkiErg
+   - **Bodyweight/Functional:**
+     - Pull-Up Bar
+     - Dip Bar
+     - Resistance Bands
+     - Suspension Trainers (TRX)
+     - Gymnastic Rings
+     - Parallettes
+     - Battle Ropes
+     - Plyo Box
+     - Jump Rope
+     - Agility ladder
+     - Sleds (for pushing/pulling)
+   - **Recovery Tools:**
+     - Foam Roller
+     - Massage Ball
+     - Resistance Bands (for stretching)
+     - Percussive Therapy Device (e.g. Theragun)
+   - **Stability/Balance:**
+     - Stability Ball (Swiss Ball)
+     - Balance Board
+     - BOSU Ball
+   - **Miscellaneous:**
+     - Weightlifting Belt
+     - Chalk
+     - Wrist Wraps
+     - Ankle Weights
+     - Lifting Straps
+     - Weighted Vest
+

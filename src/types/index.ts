@@ -1,10 +1,157 @@
 // src/types/index.ts
 
-export type FitnessLevel = 'beginner' | 'intermediate' | 'advanced';
-export type Gender = 'male' | 'female' | 'other';
-export type Goal = 'weight loss' | 'muscle gain' | 'endurance' | 'flexibility';
-export type ExerciseType = 'cardio' | 'strength' | 'flexibility' | 'balance';
-export type ExerciseCategory = 'calisthenics' | 'gym' | 'yoga' | 'pilates' | 'gymnastics' | 'other';
+export enum Difficulty {
+  Beginner = 'beginner',
+  Intermediate = 'intermediate',
+  Advanced = 'advanced',
+  Expert = 'expert',
+  Elite = 'elite',
+  Master = 'master'
+}
+
+export enum Gender {
+  Male = 'male',
+  Female = 'female',
+  Other = 'other'
+}
+
+export enum Goal {
+  WeightLoss = 'weight loss',
+  MuscleGain = 'muscle gain',
+  Endurance = 'endurance',
+  Flexibility = 'flexibility'
+}
+
+export enum ExerciseType {
+  Strength = 'strength',
+  Cardio = 'cardio',
+  Flexibility = 'flexibility',
+  Balance = 'balance',
+  Endurance = 'endurance',
+  Power = 'power',
+  Agility = 'agility',
+  Rehabilitation = 'rehabilitation',
+  CoreStability = 'core stability',
+  MetabolicConditioning = 'metabolic conditioning'
+}
+
+export enum Discipline {
+  Powerlifting = 'powerlifting',
+  Bodybuilding = 'bodybuilding',
+  Strongman = 'strongman',
+  OlympicWeightlifting = 'olympic weightlifting',
+  CrossFit = 'crossfit',
+  Calisthenics = 'calisthenics',
+  Parkour = 'parkour',
+  Gymnastics = 'gymnastics',
+  TRXSuspensionTraining = 'trx suspension training',
+  AnimalFlow = 'animal flow',
+  Running = 'running',
+  Cycling = 'cycling',
+  Rowing = 'rowing',
+  Swimming = 'swimming',
+  Spinning = 'spinning',
+  Hiking = 'hiking',
+  HIIT = 'hiit',
+  Yoga = 'yoga',
+  Pilates = 'pilates',
+  TaiChi = 'tai chi',
+  Qigong = 'qigong',
+  Boxing = 'boxing',
+  Kickboxing = 'kickboxing',
+  MuayThai = 'muay thai',
+  BrazilianJiuJitsu = 'brazilian jiu-jitsu',
+  Wrestling = 'wrestling',
+  Judo = 'judo',
+  Taekwondo = 'taekwondo',
+  Karate = 'karate',
+  Zumba = 'zumba',
+  Ballet = 'ballet',
+  Jazzercise = 'jazzercise',
+  HipHopDance = 'hip hop dance',
+  Football = 'football',
+  Basketball = 'basketball',
+  Tennis = 'tennis',
+  Rugby = 'rugby',
+  Volleyball = 'volleyball',
+  RockClimbing = 'rock climbing',
+  Skiing = 'skiing',
+  Snowboarding = 'snowboarding',
+  Surfing = 'surfing',
+  Physiotherapy = 'physiotherapy',
+  FunctionalMovementSystems = 'functional movement systems',
+  FunctionalFitness = 'functional fitness',
+  Barre = 'barre',
+  IntervalTraining = 'interval training'
+}
+
+export enum MuscleGroup {
+  Chest = 'chest',
+  Back = 'back',
+  Shoulders = 'shoulders',
+  Biceps = 'biceps',
+  Triceps = 'triceps',
+  Forearms = 'forearms',
+  Neck = 'neck',
+  Quads = 'quads',
+  Hamstrings = 'hamstrings',
+  Glutes = 'glutes',
+  Calves = 'calves',
+  HipFlexors = 'hip flexors',
+  Adductors = 'adductors',
+  Abductors = 'abductors',
+  Abs = 'abs',
+  Obliques = 'obliques',
+  TransverseAbdominis = 'transverse abdominis',
+  LowerBack = 'lower back',
+  Diaphragm = 'diaphragm',
+  FullBody = 'full body'
+}
+
+export enum Equipment {
+  Barbell = 'barbell',
+  Dumbbell = 'dumbbell',
+  Kettlebell = 'kettlebell',
+  WeightPlates = 'weight plates',
+  MedicineBall = 'medicine ball',
+  Sandbag = 'sandbag',
+  CableMachine = 'cable machine',
+  SmithMachine = 'smith machine',
+  LegPress = 'leg press',
+  LatPulldown = 'lat pulldown',
+  PecDeck = 'pec deck',
+  SeatedRowMachine = 'seated row machine',
+  Treadmill = 'treadmill',
+  StationaryBike = 'stationary bike',
+  Elliptical = 'elliptical',
+  RowingMachine = 'rowing machine',
+  StairClimber = 'stair climber',
+  SkiErg = 'skierg',
+  PullUpBar = 'pull-up bar',
+  DipBar = 'dip bar',
+  ResistanceBands = 'resistance bands',
+  TRX = 'trx',
+  GymnasticRings = 'gymnastic rings',
+  Parallettes = 'parallettes',
+  BattleRopes = 'battle ropes',
+  PlyoBox = 'plyo box',
+  JumpRope = 'jump rope',
+  FoamRoller = 'foam roller',
+  MassageBall = 'massage ball',
+  PercussiveTherapyDevice = 'percussive therapy device',
+  StabilityBall = 'stability ball',
+  BalanceBoard = 'balance board',
+  BosuBall = 'bosu ball',
+  WeightliftingBelt = 'weightlifting belt',
+  Chalk = 'chalk',
+  WristWraps = 'wrist wraps',
+  AnkleWeights = 'ankle weights',
+  LiftingStraps = 'lifting straps',
+  WeightedVest = 'weighted vest',
+  AgilityLadder = 'agility ladder',
+  Sleds = 'sleds',
+  None = 'none'
+}
 
 export interface UserProfile {
   id?: string;
@@ -13,7 +160,7 @@ export interface UserProfile {
   gender: Gender;
   height: number;
   weight: number;
-  fitnessLevel: FitnessLevel;
+  difficulty: Difficulty;
   goals: Goal[];
   preferredExerciseTypes: ExerciseType[];
   limitations: string[];
@@ -21,18 +168,33 @@ export interface UserProfile {
   availableEquipment: string[];
 }
 
+export interface Variation {
+  name: string;
+  description: string;
+}
+
 export interface Exercise {
   id: string;
   name: string;
   description: string;
-  muscleGroups: string[];
-  equipment: string[];
-  difficulty: FitnessLevel;
-  type: ExerciseType;
-  category: ExerciseCategory;
+  discipline: Discipline;
+  primaryType: ExerciseType;
+  secondaryTypes: ExerciseType[];
+  primaryMuscleGroup: MuscleGroup;
+  secondaryMuscleGroups: MuscleGroup[];
+  requiredEquipment: Equipment[];
+  difficulty: Difficulty;
   instructions: string[];
   durationInMinutes: number;
   caloriesBurnedPerMinute: number;
+  wikiLink?: string;
+  videoUrl?: string;
+  imageUrl?: string;
+  benefits: string[];
+  variations: Variation[];
+  tags: string[];
+  createdBy: string;
+  lastModified?: Date;
 }
 
 export interface WorkoutDay {
@@ -45,6 +207,17 @@ export interface WorkoutPlan {
   name: string;
   days: WorkoutDay[];
   week: number;
+}
+
+export interface FilterOptions {
+  difficulty?: Difficulty;
+  discipline?: Discipline;
+  primaryType?: ExerciseType;
+  primaryMuscleGroup?: MuscleGroup;
+  equipment: Equipment[];
+  targetArea?: string;
+  tag?: string;
+  benefit?: string;
 }
 
 export type NewUserProfile = Omit<UserProfile, 'id'>;

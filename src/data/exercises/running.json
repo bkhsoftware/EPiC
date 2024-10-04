@@ -1,0 +1,67 @@
+{
+  "@context": "https://schema.org/",
+  "@type": "ExerciseAction",
+  "id": "running-001",
+  "name": "Outdoor Running",
+  "description": "A cardiovascular exercise involving continuous running outdoors, typically on roads, trails, or tracks.",
+  "discipline": "Endurance",
+  "primaryType": "Cardio",
+  "secondaryTypes": ["Endurance"],
+  "primaryMuscleGroup": "Quadriceps",
+  "secondaryMuscleGroups": ["Hamstrings", "Calves", "Core"],
+  "requiredEquipment": ["RunningShoes"],
+  "difficulty": "Beginner",
+  "instructions": [
+    "Step 1: Start with a light warm-up walk or jog.",
+    "Step 2: Gradually increase your pace to a comfortable running speed.",
+    "Step 3: Maintain an upright posture with a slight forward lean.",
+    "Step 4: Land midfoot or forefoot, avoiding heel striking.",
+    "Step 5: Swing arms naturally in opposition to your legs.",
+    "Step 6: Breathe rhythmically, syncing with your steps if possible.",
+    "Step 7: Cool down with a light jog or walk at the end of your run."
+  ],
+  "durationInMinutes": 30,
+  "caloriesBurnedPerMinute": 10,
+  "wikiLink": "https://en.wikipedia.org/wiki/Running",
+  "videoUrl": "https://www.youtube.com/watch?v=_kGESn8ArrU",
+  "imageUrl": "https://example.com/outdoor_running.jpg",
+  "benefits": [
+    "Improves cardiovascular health",
+    "Builds endurance and stamina",
+    "Aids in weight management",
+    "Reduces stress and improves mood",
+    "Strengthens bones and muscles"
+  ],
+  "variations": [
+    {
+      "name": "Interval Running",
+      "description": "Alternating between high-intensity sprints and low-intensity jogging"
+    },
+    {
+      "name": "Trail Running",
+      "description": "Running on uneven terrain in natural settings"
+    }
+  ],
+  "tags": ["Cardio", "Endurance", "OutdoorExercise"],
+  "createdBy": "exercise_expert_2",
+  "dateCreated": "2023-05-21T09:15:00Z",
+  "dateModified": "2023-05-21T09:15:00Z",
+  "version": "1.0",
+  "references": [
+    {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/26178474/",
+      "description": "Study on the effects of running on cardiovascular health"
+    }
+  ],
+  "metrics": {
+    "popularity": 90,
+    "effectivenessRating": 4.5
+  },
+  "safetyConsiderations": [
+    "Start with shorter distances and gradually increase",
+    "Wear proper running shoes to prevent injury",
+    "Stay hydrated, especially in hot weather",
+    "Be aware of your surroundings when running outdoors",
+    "Listen to your body and rest if you feel pain or excessive fatigue"
+  ]
+}

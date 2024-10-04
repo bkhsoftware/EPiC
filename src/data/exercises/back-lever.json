@@ -1,0 +1,54 @@
+{
+  "@context": "https://schema.org/",
+  "@type": "ExerciseAction",
+  "id": "back-lever-elite",
+  "name": "Back Lever",
+  "description": "A gymnastic strength move where the body is held horizontally while facing downwards with arms extended behind the back on the rings or bar.",
+  "discipline": "Calisthenics",
+  "primaryType": "Strength",
+  "secondaryTypes": ["Core", "Balance"],
+  "primaryMuscleGroup": "Lats",
+  "secondaryMuscleGroups": ["Shoulders", "Core", "Forearms"],
+  "requiredEquipment": ["Gymnastic Rings", "Pull-up Bar"],
+  "difficulty": "Elite",
+  "instructions": [
+    "Step 1: Hang from rings or bar with an overhand grip, arms straight and engaged.",
+    "Step 2: Slowly lower your body into a horizontal position, keeping your legs together and body straight.",
+    "Step 3: Hold the position as long as possible while keeping your core and shoulders engaged."
+  ],
+  "durationInMinutes": 4,
+  "caloriesBurnedPerMinute": 14,
+  "wikiLink": "https://en.wikipedia.org/wiki/Back_lever",
+  "videoUrl": "https://www.youtube.com/watch?v=back_lever_video",
+  "imageUrl": "https://example.com/back_lever_image.jpg",
+  "benefits": [
+    "Strengthens the lats and shoulders significantly.",
+    "Develops balance, control, and total body tension."
+  ],
+  "variations": [
+    {
+      "name": "Tuck Back Lever",
+      "description": "An easier version where the legs are bent at the knees to decrease the difficulty."
+    }
+  ],
+  "tags": ["Bodyweight", "Strength", "UpperBody"],
+  "createdBy": "admin",
+  "dateCreated": "2024-10-04T13:30:00Z",
+  "dateModified": "2024-10-04T13:30:00Z",
+  "version": "1.0",
+  "references": [
+    {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/back_lever_strength_study",
+      "description": "Research on the strength and technique required for the back lever."
+    }
+  ],
+  "metrics": {
+    "popularity": 88,
+    "effectivenessRating": 4.7
+  },
+  "safetyConsiderations": [
+    "Ensure shoulder mobility and strength to avoid injury.",
+    "Do not overextend the lower back during the movement."
+  ]
+}
+

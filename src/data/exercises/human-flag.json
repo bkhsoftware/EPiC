@@ -1,0 +1,54 @@
+{
+  "@context": "https://schema.org/",
+  "@type": "ExerciseAction",
+  "id": "human-flag-elite",
+  "name": "Human Flag",
+  "description": "A highly challenging bodyweight movement where the athlete holds their body horizontally in mid-air, supported by one arm gripping a pole above the head and the other gripping below.",
+  "discipline": "Calisthenics",
+  "primaryType": "Strength",
+  "secondaryTypes": ["Balance", "Endurance"],
+  "primaryMuscleGroup": "Obliques",
+  "secondaryMuscleGroups": ["Shoulders", "Lats", "Core"],
+  "requiredEquipment": ["Vertical Pole"],
+  "difficulty": "Elite",
+  "instructions": [
+    "Step 1: Grip a vertical pole with one hand above and one hand below your body.",
+    "Step 2: Engage your core and lift your legs while keeping them straight and in line with your torso.",
+    "Step 3: Hold your body parallel to the ground in a horizontal position for as long as possible."
+  ],
+  "durationInMinutes": 5,
+  "caloriesBurnedPerMinute": 15,
+  "wikiLink": "https://en.wikipedia.org/wiki/Human_flag",
+  "videoUrl": "https://www.youtube.com/watch?v=human_flag_video",
+  "imageUrl": "https://example.com/human_flag_image.jpg",
+  "benefits": [
+    "Builds extreme oblique and core strength.",
+    "Improves grip strength, balance, and overall body control."
+  ],
+  "variations": [
+    {
+      "name": "Tuck Human Flag",
+      "description": "A variation where the legs are bent to decrease the difficulty and make it easier to hold."
+    }
+  ],
+  "tags": ["Bodyweight", "Strength", "Core"],
+  "createdBy": "admin",
+  "dateCreated": "2024-10-04T13:35:00Z",
+  "dateModified": "2024-10-04T13:35:00Z",
+  "version": "1.0",
+  "references": [
+    {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/human_flag_study",
+      "description": "Study exploring the muscular demands of the human flag."
+    }
+  ],
+  "metrics": {
+    "popularity": 92,
+    "effectivenessRating": 4.8
+  },
+  "safetyConsiderations": [
+    "Avoid shoulder strain by progressively training grip and core strength.",
+    "Ensure proper warm-up of the shoulders and wrists."
+  ]
+}
+

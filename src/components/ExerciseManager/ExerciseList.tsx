@@ -4,6 +4,7 @@ import styles from './ExerciseList.module.css';
 
 interface ExerciseListProps {
   exercises: Exercise[];
+  onView: (exercise: Exercise) => void;
   onEdit: (exercise: Exercise) => void;
   onDelete: (id: string) => void;
   className?: string;
@@ -14,6 +15,7 @@ interface ExerciseListProps {
 
 const ExerciseList: React.FC<ExerciseListProps> = ({ 
   exercises, 
+  onView,
   onEdit, 
   onDelete, 
   className,
@@ -25,7 +27,9 @@ const ExerciseList: React.FC<ExerciseListProps> = ({
     <ul className={className}>
       {exercises.map(exercise => (
         <li key={exercise.id} className={itemClassName}>
-          {exercise.name} - {exercise.type}
+          <span onClick={() => onView(exercise)} style={{ cursor: 'pointer' }}>
+            {exercise.name} - {exercise.primaryType}
+          </span>
           <div>
             <button className={editButtonClassName} onClick={() => onEdit(exercise)}>Edit</button>
             <button className={deleteButtonClassName} onClick={() => onDelete(exercise.id)}>Delete</button>

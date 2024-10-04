@@ -1,0 +1,54 @@
+{
+  "@context": "https://schema.org/",
+  "@type": "ExerciseAction",
+  "id": "planche-advanced",
+  "name": "Planche",
+  "description": "An advanced gymnastics skill that involves balancing your entire body parallel to the ground while supporting yourself on your hands.",
+  "discipline": "Gymnastics",
+  "primaryType": "Strength",
+  "secondaryTypes": ["Balance", "Core"],
+  "primaryMuscleGroup": "Shoulders",
+  "secondaryMuscleGroups": ["Core", "Chest", "Triceps"],
+  "requiredEquipment": ["None"],
+  "difficulty": "Elite",
+  "instructions": [
+    "Step 1: Start in a push-up position, with your hands placed slightly wider than shoulder-width apart.",
+    "Step 2: Lean forward, engaging your core, and lift your feet off the ground while balancing on your hands.",
+    "Step 3: Hold the position with your body fully extended and parallel to the ground."
+  ],
+  "durationInMinutes": 2,
+  "caloriesBurnedPerMinute": 14,
+  "wikiLink": "https://en.wikipedia.org/wiki/Planche_(exercise)",
+  "videoUrl": "https://www.youtube.com/watch?v=RZzz6L6wEY8",
+  "imageUrl": "https://example.com/planche_image.jpg",
+  "benefits": [
+    "Builds immense upper body and core strength",
+    "Develops balance and body control"
+  ],
+  "variations": [
+    {
+      "name": "Tuck Planche",
+      "description": "A beginner variation with bent knees to reduce the difficulty."
+    }
+  ],
+  "tags": ["Bodyweight", "UpperBody", "Balance"],
+  "createdBy": "admin",
+  "dateCreated": "2024-10-04T12:00:00Z",
+  "dateModified": "2024-10-04T12:00:00Z",
+  "version": "1.0",
+  "references": [
+    {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29356655/",
+      "description": "Study on the muscular and neurological demands of planche training."
+    }
+  ],
+  "metrics": {
+    "popularity": 80,
+    "effectivenessRating": 4.9
+  },
+  "safetyConsiderations": [
+    "Warm up thoroughly to avoid shoulder strain.",
+    "Progress slowly to avoid wrist and elbow injuries."
+  ]
+}
+

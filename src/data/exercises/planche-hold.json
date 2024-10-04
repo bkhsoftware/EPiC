@@ -1,0 +1,54 @@
+{
+  "@context": "https://schema.org/",
+  "@type": "ExerciseAction",
+  "id": "planche-hold-expert",
+  "name": "Planche Hold",
+  "description": "A highly advanced gymnastics and calisthenics move where the body is held parallel to the ground using arm strength, with no other points of contact.",
+  "discipline": "Calisthenics",
+  "primaryType": "Strength",
+  "secondaryTypes": ["Balance", "Core"],
+  "primaryMuscleGroup": "Shoulders",
+  "secondaryMuscleGroups": ["Core", "Triceps", "Chest"],
+  "requiredEquipment": ["None"],
+  "difficulty": "Expert",
+  "instructions": [
+    "Step 1: Begin in a push-up position with arms locked out and wrists turned outwards.",
+    "Step 2: Shift your weight forward while keeping your core and legs tight and raised off the ground.",
+    "Step 3: Hold the position parallel to the floor using your arm strength and core stability."
+  ],
+  "durationInMinutes": 3,
+  "caloriesBurnedPerMinute": 13,
+  "wikiLink": "https://en.wikipedia.org/wiki/Planche_(exercise)",
+  "videoUrl": "https://www.youtube.com/watch?v=planche_hold_video",
+  "imageUrl": "https://example.com/planche_hold_image.jpg",
+  "benefits": [
+    "Builds extreme upper body and core strength.",
+    "Improves balance and body control."
+  ],
+  "variations": [
+    {
+      "name": "Tuck Planche",
+      "description": "An easier variation where the knees are tucked to reduce the difficulty."
+    }
+  ],
+  "tags": ["Bodyweight", "Strength", "Core"],
+  "createdBy": "admin",
+  "dateCreated": "2024-10-04T14:10:00Z",
+  "dateModified": "2024-10-04T14:10:00Z",
+  "version": "1.0",
+  "references": [
+    {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/planche_hold_study",
+      "description": "Research on the strength required for the planche hold."
+    }
+  ],
+  "metrics": {
+    "popularity": 87,
+    "effectivenessRating": 4.7
+  },
+  "safetyConsiderations": [
+    "Warm up the wrists and shoulders to prevent injury.",
+    "Avoid attempting the full planche without adequate strength preparation."
+  ]
+}
+

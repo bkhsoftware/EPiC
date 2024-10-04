@@ -1,0 +1,54 @@
+{
+  "@context": "https://schema.org/",
+  "@type": "ExerciseAction",
+  "id": "bench-press-intermediate",
+  "name": "Barbell Bench Press",
+  "description": "A fundamental strength-building exercise that primarily targets the chest, shoulders, and triceps.",
+  "discipline": "Bodybuilding",
+  "primaryType": "Strength",
+  "secondaryTypes": ["Power"],
+  "primaryMuscleGroup": "Pectorals",
+  "secondaryMuscleGroups": ["Triceps", "Deltoids"],
+  "requiredEquipment": ["Barbell", "Bench"],
+  "difficulty": "Intermediate",
+  "instructions": [
+    "Step 1: Lie on a flat bench with your feet firmly on the ground and a barbell held above your chest.",
+    "Step 2: Lower the barbell to your chest by bending your elbows, keeping your wrists aligned with your elbows.",
+    "Step 3: Push the barbell back up to the starting position by extending your arms."
+  ],
+  "durationInMinutes": 4,
+  "caloriesBurnedPerMinute": 10,
+  "wikiLink": "https://en.wikipedia.org/wiki/Bench_press",
+  "videoUrl": "https://www.youtube.com/watch?v=gRVjAtPip0Y",
+  "imageUrl": "https://example.com/barbell_bench_press_image.jpg",
+  "benefits": [
+    "Builds upper body strength",
+    "Improves pushing power"
+  ],
+  "variations": [
+    {
+      "name": "Incline Bench Press",
+      "description": "Targets the upper portion of the pectoral muscles by performing the exercise on an incline bench."
+    }
+  ],
+  "tags": ["UpperBody", "CompoundMovement"],
+  "createdBy": "admin",
+  "dateCreated": "2024-10-04T11:10:00Z",
+  "dateModified": "2024-10-04T11:10:00Z",
+  "version": "1.0",
+  "references": [
+    {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/24045831/",
+      "description": "Research on bench press efficiency for upper body strength."
+    }
+  ],
+  "metrics": {
+    "popularity": 92,
+    "effectivenessRating": 4.7
+  },
+  "safetyConsiderations": [
+    "Keep your back flat against the bench to avoid strain.",
+    "Use a spotter for safety when lifting heavier weights."
+  ]
+}
+

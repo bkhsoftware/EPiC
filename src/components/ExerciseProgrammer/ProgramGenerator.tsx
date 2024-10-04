@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useUser } from '../../context/UserContext';
-import { Exercise, UserProfile, WorkoutPlan } from '../../types';
+import { Exercise, UserProfile, WorkoutPlan, Discipline, ExerciseType, MuscleGroup, Equipment, Difficulty } from '../../types';
 import { getExercises, getFilteredExercises } from '../../services/exerciseService';
 import styles from './ProgramGenerator.module.css';
 
@@ -71,18 +71,18 @@ const ProgramGenerator: React.FC<ProgramGeneratorProps> = ({ onGeneratePlan }) =
     week: number
   ): Promise<Exercise[]> => {
     const exercisesForDay: Exercise[] = [];
-    const usedMuscleGroups: string[] = [];
+    const usedMuscleGroups: MuscleGroup[] = [];
    
     // Filter exercises based on available equipment
     const availableExercises = allExercises.filter(exercise => 
-      exercise.equipment.every((eq: string) => profile.availableEquipment.includes(eq))
+      exercise.requiredEquipment.every((eq) => profile.availableEquipment.includes(eq))
     );
 
     // Select a cardio exercise
     const cardioExercise = await getFilteredExercises({ 
-      type: 'cardio', 
-      difficulty: profile.fitnessLevel,
-      equipment: profile.availableEquipment 
+      primaryType: ExerciseType.Cardio, 
+      difficulty: profile.difficulty as Difficulty,
+      requiredEquipment: profile.availableEquipment as Equipment[]
     });
     if (cardioExercise.length > 0) {
       const selected = cardioExercise[Math.floor(Math.random() * cardioExercise.length)];
@@ -91,23 +91,24 @@ const ProgramGenerator: React.FC<ProgramGeneratorProps> = ({ onGeneratePlan }) =
 
     // Select strength exercises
     const strengthExercises = await getFilteredExercises({ 
-      type: 'strength', 
-      difficulty: profile.fitnessLevel,
-      equipment: profile.availableEquipment 
+      primaryType: ExerciseType.Strength, 
+      difficulty: profile.difficulty as Difficulty,
+      requiredEquipment: profile.availableEquipment as Equipment[]
     });
     for (let i = 0; i < 3 && strengthExercises.length > 0; i++) {
       const balancedExercise = selectBalancedExercise(strengthExercises, usedMuscleGroups);
       if (balancedExercise) {
         exercisesForDay.push(progressExercise(balancedExercise, week));
-        usedMuscleGroups.push(...balancedExercise.muscleGroups);
+        usedMuscleGroups.push(balancedExercise.primaryMuscleGroup);
+        usedMuscleGroups.push(...balancedExercise.secondaryMuscleGroups);
       }
     }
 
     // Select a flexibility exercise
     const flexibilityExercise = await getFilteredExercises({ 
-      type: 'flexibility', 
-      difficulty: profile.fitnessLevel,
-      equipment: profile.availableEquipment 
+      primaryType: ExerciseType.Flexibility, 
+      difficulty: profile.difficulty as Difficulty,
+      requiredEquipment: profile.availableEquipment as Equipment[]
     });
     if (flexibilityExercise.length > 0) {
       const selected = flexibilityExercise[Math.floor(Math.random() * flexibilityExercise.length)];
@@ -117,9 +118,10 @@ const ProgramGenerator: React.FC<ProgramGeneratorProps> = ({ onGeneratePlan }) =
     return exercisesForDay;
   };
 
-  const selectBalancedExercise = (exercises: Exercise[], usedMuscleGroups: string[]): Exercise | null => {
+  const selectBalancedExercise = (exercises: Exercise[], usedMuscleGroups: MuscleGroup[]): Exercise | null => {
     const unusedExercises = exercises.filter(exercise => 
-      !exercise.muscleGroups.some((group: string) => usedMuscleGroups.includes(group))
+      !usedMuscleGroups.includes(exercise.primaryMuscleGroup) &&
+      !exercise.secondaryMuscleGroups.some(group => usedMuscleGroups.includes(group))
     );
     
     if (unusedExercises.length > 0) {
@@ -142,29 +144,31 @@ const ProgramGenerator: React.FC<ProgramGeneratorProps> = ({ onGeneratePlan }) =
   return (
     <div>
       <h2>Program Generator</h2>
-      {error && <div className="error">{error}</div>}
+      {error && <div className={styles.error}>{error}</div>}
       {isLoading ? (
         <p>Loading...</p>
       ) : userProfile ? (
         <>
           <p>Generate a workout plan based on your profile:</p>
-          <button onClick={generateProgram} disabled={isLoading}>
+          <button onClick={generateProgram} disabled={isLoading} className={styles.generateButton}>
             {isLoading ? 'Generating...' : 'Generate Workout Plan'}
           </button>
           {workoutPlan && (
-            <div>
+            <div className={styles.workoutPlan}>
               <h3>Your Workout Plan - Week {workoutPlan.week}</h3>
               {workoutPlan.days.map((day, index) => (
-                <div key={index}>
+                <div key={index} className={styles.workoutDay}>
                   <h4>{day.dayOfWeek}</h4>
                   <ul>
                     {day.exercises.map((exercise, eIndex) => (
-                      <li key={eIndex}>
+                      <li key={eIndex} className={styles.exerciseItem}>
                         <strong>{exercise.name}</strong> - {exercise.description}
                         <br />
-                        Muscle Groups: {exercise.muscleGroups.join(', ')}
+                        Primary Muscle Group: {exercise.primaryMuscleGroup}
                         <br />
-                        Equipment: {exercise.equipment.join(', ') || 'None'}
+                        Secondary Muscle Groups: {exercise.secondaryMuscleGroups.join(', ')}
+                        <br />
+                        Equipment: {exercise.requiredEquipment.join(', ') || 'None'}
                         <br />
                         Duration: {exercise.durationInMinutes} minutes
                         <br />

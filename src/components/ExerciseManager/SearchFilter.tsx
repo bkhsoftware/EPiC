@@ -1,13 +1,16 @@
 import React from 'react';
-import { FitnessLevel, ExerciseType, ExerciseCategory } from '../../types';
+import { Discipline, ExerciseType, MuscleGroup, Equipment, Difficulty } from '../../types';
 import styles from './SearchFilter.module.css';
 
 export interface FilterOptions {
-  difficulty?: FitnessLevel;
-  equipment: string[];
-  category?: ExerciseCategory;
-  type?: ExerciseType;
-  muscleGroup: string;
+  difficulty?: Difficulty;
+  discipline?: Discipline;
+  primaryType?: ExerciseType;
+  primaryMuscleGroup?: MuscleGroup;
+  equipment: Equipment[];
+  targetArea?: string;
+  tag?: string;
+  benefit?: string;
 }
 
 interface SearchFilterProps {
@@ -28,7 +31,7 @@ const SearchFilter: React.FC<SearchFilterProps> = ({
   const handleFilterChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
     const { name, value } = e.target;
     if (name === 'equipment') {
-      setFilterOptions({ ...filterOptions, [name]: value ? [value] : [] });
+      setFilterOptions({ ...filterOptions, [name]: value ? [value as Equipment] : [] });
     } else {
       setFilterOptions({ ...filterOptions, [name]: value || undefined });
     }
@@ -38,10 +41,13 @@ const SearchFilter: React.FC<SearchFilterProps> = ({
     setSearchTerm('');
     setFilterOptions({
       difficulty: undefined,
+      discipline: undefined,
+      primaryType: undefined,
+      primaryMuscleGroup: undefined,
       equipment: [],
-      category: undefined,
-      type: undefined,
-      muscleGroup: '',
+      targetArea: undefined,
+      tag: undefined,
+      benefit: undefined,
     });
   };
 
@@ -52,7 +58,7 @@ const SearchFilter: React.FC<SearchFilterProps> = ({
     return filterOptions[filterName] !== undefined && filterOptions[filterName] !== '';
   };
 
-  const renderSelect = (name: keyof FilterOptions, options: { value: string; label: string }[]) => (
+  const renderSelect = (name: keyof FilterOptions, options: string[]) => (
     <div className={`${styles.filterWrapper} ${isFilterActive(name) ? styles.activeFilter : ''}`}>
       <select
         name={name}
@@ -60,9 +66,11 @@ const SearchFilter: React.FC<SearchFilterProps> = ({
         onChange={handleFilterChange}
         className={styles.filterSelect}
       >
-        <option value="">All {name.charAt(0).toUpperCase() + name.slice(1)}s</option>
+        <option value="">All {name.charAt(0).toUpperCase() + name.slice(1).replace(/([A-Z])/g, ' $1')}s</option>
         {options.map(option => (
-          <option key={option.value} value={option.value}>{option.label}</option>
+          <option key={option} value={option}>
+            {option.charAt(0).toUpperCase() + option.slice(1).replace(/([A-Z])/g, ' $1')}
+          </option>
         ))}
       </select>
       {isFilterActive(name) && <span className={styles.activeFilterIndicator}></span>}
@@ -78,40 +86,41 @@ const SearchFilter: React.FC<SearchFilterProps> = ({
         onChange={(e) => setSearchTerm(e.target.value)}
         className={styles.searchInput}
       />
-      {renderSelect('difficulty', [
-        { value: 'beginner', label: 'Beginner' },
-        { value: 'intermediate', label: 'Intermediate' },
-        { value: 'advanced', label: 'Advanced' },
+      {renderSelect('difficulty', Object.values(Difficulty))}
+      {renderSelect('discipline', Object.values(Discipline))}
+      {renderSelect('primaryType', Object.values(ExerciseType))}
+      {renderSelect('primaryMuscleGroup', Object.values(MuscleGroup))}
+      {renderSelect('equipment', Object.values(Equipment))}
+      {renderSelect('targetArea', [
+        'upperBody',
+        'lowerBody',
+        'fullBody',
+        'core',
       ])}
-      {renderSelect('equipment', [
-        { value: 'none', label: 'No Equipment' },
-        { value: 'dumbbell', label: 'Dumbbell' },
-        { value: 'barbell', label: 'Barbell' },
-        { value: 'resistance band', label: 'Resistance Band' },
-        { value: 'yoga mat', label: 'Yoga Mat' },
+      {renderSelect('tag', [
+        'weightLoss',
+        'muscleBuilding',
+        'endurance',
+        'mobility',
+        'strength',
+        'flexibility',
+        'balance',
+        'powerlifting',
+        'bodyweight',
+        'functionalFitness',
+        'rehabilitation',
       ])}
-      {renderSelect('category', [
-        { value: 'calisthenics', label: 'Calisthenics' },
-        { value: 'gym', label: 'Gym' },
-        { value: 'yoga', label: 'Yoga' },
-        { value: 'pilates', label: 'Pilates' },
-        { value: 'gymnastics', label: 'Gymnastics' },
-        { value: 'other', label: 'Other' },
-      ])}
-      {renderSelect('type', [
-        { value: 'strength', label: 'Strength' },
-        { value: 'cardio', label: 'Cardio' },
-        { value: 'flexibility', label: 'Flexibility' },
-        { value: 'balance', label: 'Balance' },
-      ])}
-      {renderSelect('muscleGroup', [
-        { value: 'chest', label: 'Chest' },
-        { value: 'back', label: 'Back' },
-        { value: 'shoulders', label: 'Shoulders' },
-        { value: 'biceps', label: 'Biceps' },
-        { value: 'triceps', label: 'Triceps' },
-        { value: 'legs', label: 'Legs' },
-        { value: 'core', label: 'Core' },
+      {renderSelect('benefit', [
+        'cardiovascularHealth',
+        'strengthGain',
+        'flexibilityImprovement',
+        'balanceEnhancement',
+        'muscleHypertrophy',
+        'fatLoss',
+        'stressReduction',
+        'posturalImprovement',
+        'boneHealthEnhancement',
+        'metabolicBoost',
       ])}
       <button onClick={clearFilters} className={styles.clearFiltersButton}>Clear Filters</button>
     </div>

@@ -1,0 +1,54 @@
+{
+  "@context": "https://schema.org/",
+  "@type": "ExerciseAction",
+  "id": "pushup-beginner",
+  "name": "Modified Push-Up",
+  "description": "A beginner-friendly push-up variation performed on the knees to build upper body strength.",
+  "discipline": "Calisthenics",
+  "primaryType": "Strength",
+  "secondaryTypes": ["Endurance"],
+  "primaryMuscleGroup": "Pectorals",
+  "secondaryMuscleGroups": ["Triceps", "Deltoids"],
+  "requiredEquipment": ["None"],
+  "difficulty": "Beginner",
+  "instructions": [
+    "Step 1: Start in a plank position on your knees with hands shoulder-width apart.",
+    "Step 2: Lower your chest towards the ground by bending your elbows, keeping your core engaged.",
+    "Step 3: Push through your palms to return to the starting position."
+  ],
+  "durationInMinutes": 5,
+  "caloriesBurnedPerMinute": 7,
+  "wikiLink": "https://en.wikipedia.org/wiki/Push-up",
+  "videoUrl": "https://www.youtube.com/watch?v=7KTTwCVxKv8",
+  "imageUrl": "https://example.com/modified_pushup_image.jpg",
+  "benefits": [
+    "Builds upper body strength",
+    "Improves core stability"
+  ],
+  "variations": [
+    {
+      "name": "Full Push-Up",
+      "description": "Standard push-up performed on the toes for increased difficulty."
+    }
+  ],
+  "tags": ["UpperBody", "CompoundMovement"],
+  "createdBy": "admin",
+  "dateCreated": "2024-10-04T10:10:00Z",
+  "dateModified": "2024-10-04T10:10:00Z",
+  "version": "1.0",
+  "references": [
+    {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/24345855/",
+      "description": "Study on push-up variations and upper body strength."
+    }
+  ],
+  "metrics": {
+    "popularity": 85,
+    "effectivenessRating": 4.4
+  },
+  "safetyConsiderations": [
+    "Avoid flaring elbows to prevent shoulder strain.",
+    "Keep the core engaged to protect the lower back."
+  ]
+}
+

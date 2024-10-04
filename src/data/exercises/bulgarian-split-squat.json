@@ -1,0 +1,54 @@
+{
+  "@context": "https://schema.org/",
+  "@type": "ExerciseAction",
+  "id": "bulgarian-split-squat-intermediate",
+  "name": "Bulgarian Split Squat",
+  "description": "A single-leg exercise that focuses on improving lower body strength and balance.",
+  "discipline": "Bodybuilding",
+  "primaryType": "Strength",
+  "secondaryTypes": ["Balance"],
+  "primaryMuscleGroup": "Quadriceps",
+  "secondaryMuscleGroups": ["Hamstrings", "Glutes"],
+  "requiredEquipment": ["Bench", "Dumbbells"],
+  "difficulty": "Intermediate",
+  "instructions": [
+    "Step 1: Stand a few feet in front of a bench, resting one foot on the bench behind you.",
+    "Step 2: Hold a dumbbell in each hand, then lower your body into a squat position by bending your front knee.",
+    "Step 3: Push through the heel of your front foot to return to the starting position."
+  ],
+  "durationInMinutes": 5,
+  "caloriesBurnedPerMinute": 9,
+  "wikiLink": "https://en.wikipedia.org/wiki/Squat_(exercise)",
+  "videoUrl": "https://www.youtube.com/watch?v=2C-uNgKwPLE",
+  "imageUrl": "https://example.com/bulgarian_split_squat_image.jpg",
+  "benefits": [
+    "Improves single-leg strength and balance",
+    "Increases lower body muscle activation"
+  ],
+  "variations": [
+    {
+      "name": "Bodyweight Split Squat",
+      "description": "Perform the exercise without weights for a lower intensity option."
+    }
+  ],
+  "tags": ["LowerBody", "UnilateralMovement"],
+  "createdBy": "admin",
+  "dateCreated": "2024-10-04T11:20:00Z",
+  "dateModified": "2024-10-04T11:20:00Z",
+  "version": "1.0",
+  "references": [
+    {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23945893/",
+      "description": "Study on unilateral leg exercises and their benefits for balance."
+    }
+  ],
+  "metrics": {
+    "popularity": 87,
+    "effectivenessRating": 4.6
+  },
+  "safetyConsiderations": [
+    "Ensure your front knee does not extend past your toes to avoid strain.",
+    "Maintain balance by focusing on core engagement."
+  ]
+}
+

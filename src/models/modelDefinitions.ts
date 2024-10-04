@@ -1,5 +1,5 @@
 // src/models/modelDefinitions.ts
-import { UserProfile, Exercise, FitnessLevel, Gender, Goal, ExerciseType, ExerciseCategory } from '../types';
+import { UserProfile, Exercise, Difficulty, Gender, Goal, ExerciseType, Discipline, MuscleGroup, Equipment } from '../types';
 
 export const userProfileModel = {
   name: 'UserProfile',
@@ -7,15 +7,15 @@ export const userProfileModel = {
     { name: 'id', type: 'string' },
     { name: 'name', type: 'string', required: true },
     { name: 'age', type: 'number', required: true },
-    { name: 'gender', type: 'string', enum: ['male', 'female', 'other'] as Gender[], required: true },
+    { name: 'gender', type: 'string', enum: Object.values(Gender), required: true },
     { name: 'height', type: 'number', required: true },
     { name: 'weight', type: 'number', required: true },
-    { name: 'fitnessLevel', type: 'string', enum: ['beginner', 'intermediate', 'advanced'] as FitnessLevel[], required: true },
-    { name: 'goals', type: 'array', items: { type: 'string', enum: ['weight loss', 'muscle gain', 'endurance', 'flexibility'] as Goal[] } },
-    { name: 'preferredExerciseTypes', type: 'array', items: { type: 'string', enum: ['cardio', 'strength', 'flexibility', 'balance'] as ExerciseType[] } },
+    { name: 'difficulty', type: 'string', enum: Object.values(Difficulty), required: true },
+    { name: 'goals', type: 'array', items: { type: 'string', enum: Object.values(Goal) } },
+    { name: 'preferredExerciseTypes', type: 'array', items: { type: 'string', enum: Object.values(ExerciseType) } },
     { name: 'limitations', type: 'array', items: { type: 'string' } },
     { name: 'workoutDaysPerWeek', type: 'number', required: true },
-    { name: 'availableEquipment', type: 'array', items: { type: 'string' } }
+    { name: 'availableEquipment', type: 'array', items: { type: 'string', enum: Object.values(Equipment) } }
   ]
 };
 
@@ -25,14 +25,24 @@ export const exerciseModel = {
     { name: 'id', type: 'string', required: true },
     { name: 'name', type: 'string', required: true },
     { name: 'description', type: 'string', required: true },
-    { name: 'muscleGroups', type: 'array', items: { type: 'string' } },
-    { name: 'equipment', type: 'array', items: { type: 'string' } },
-    { name: 'difficulty', type: 'string', enum: ['beginner', 'intermediate', 'advanced'] as FitnessLevel[], required: true },
-    { name: 'type', type: 'string', enum: ['strength', 'cardio', 'flexibility', 'balance'] as ExerciseType[], required: true },
-    { name: 'category', type: 'string', enum: ['calisthenics', 'gym', 'yoga', 'pilates', 'gymnastics', 'other'] as ExerciseCategory[], required: true },
+    { name: 'primaryMuscleGroup', type: 'string', enum: Object.values(MuscleGroup), required: true },
+    { name: 'secondaryMuscleGroups', type: 'array', items: { type: 'string', enum: Object.values(MuscleGroup) } },
+    { name: 'requiredEquipment', type: 'array', items: { type: 'string', enum: Object.values(Equipment) } },
+    { name: 'difficulty', type: 'string', enum: Object.values(Difficulty), required: true },
+    { name: 'primaryType', type: 'string', enum: Object.values(ExerciseType), required: true },
+    { name: 'secondaryTypes', type: 'array', items: { type: 'string', enum: Object.values(ExerciseType) } },
+    { name: 'discipline', type: 'string', enum: Object.values(Discipline), required: true },
     { name: 'instructions', type: 'array', items: { type: 'string' } },
     { name: 'durationInMinutes', type: 'number', required: true },
-    { name: 'caloriesBurnedPerMinute', type: 'number', required: true }
+    { name: 'caloriesBurnedPerMinute', type: 'number', required: true },
+    { name: 'wikiLink', type: 'string' },
+    { name: 'videoUrl', type: 'string' },
+    { name: 'imageUrl', type: 'string' },
+    { name: 'benefits', type: 'array', items: { type: 'string' } },
+    { name: 'variations', type: 'array', items: { type: 'string' } },
+    { name: 'tags', type: 'array', items: { type: 'string' } },
+    { name: 'createdBy', type: 'string' },
+    { name: 'lastModified', type: 'date' }
   ]
 };
 

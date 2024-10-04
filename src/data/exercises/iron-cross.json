@@ -1,0 +1,54 @@
+{
+  "@context": "https://schema.org/",
+  "@type": "ExerciseAction",
+  "id": "iron-cross-master",
+  "name": "Iron Cross",
+  "description": "A gymnastic rings movement where the body is held in a straight horizontal position with arms extended perpendicular to the torso, requiring immense shoulder and core strength.",
+  "discipline": "Gymnastics",
+  "primaryType": "Strength",
+  "secondaryTypes": ["Endurance", "Core"],
+  "primaryMuscleGroup": "Shoulders",
+  "secondaryMuscleGroups": ["Lats", "Biceps", "Core"],
+  "requiredEquipment": ["Gymnastic Rings"],
+  "difficulty": "Master",
+  "instructions": [
+    "Step 1: Hang from the rings with arms extended and engage your shoulders and core.",
+    "Step 2: Slowly lower your body down, keeping your arms fully extended outwards, until your arms form a cross with your body horizontal.",
+    "Step 3: Hold the position for as long as possible, then slowly return to the starting position."
+  ],
+  "durationInMinutes": 5,
+  "caloriesBurnedPerMinute": 14,
+  "wikiLink": "https://en.wikipedia.org/wiki/Iron_cross_(gymnastics)",
+  "videoUrl": "https://www.youtube.com/watch?v=iron_cross_video",
+  "imageUrl": "https://example.com/iron_cross_image.jpg",
+  "benefits": [
+    "Builds extreme shoulder, core, and bicep strength",
+    "Develops control and endurance under intense physical load"
+  ],
+  "variations": [
+    {
+      "name": "Tuck Iron Cross",
+      "description": "A variation where the knees are bent to reduce the load and difficulty."
+    }
+  ],
+  "tags": ["Gymnastics", "Bodyweight", "UpperBody"],
+  "createdBy": "admin",
+  "dateCreated": "2024-10-04T13:10:00Z",
+  "dateModified": "2024-10-04T13:10:00Z",
+  "version": "1.0",
+  "references": [
+    {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/iron_cross_strength",
+      "description": "Study on the strength requirements for elite gymnastic movements."
+    }
+  ],
+  "metrics": {
+    "popularity": 95,
+    "effectivenessRating": 5.0
+  },
+  "safetyConsiderations": [
+    "Requires significant shoulder and joint strength to prevent injury.",
+    "Train progressively with rings before attempting the full movement."
+  ]
+}
+

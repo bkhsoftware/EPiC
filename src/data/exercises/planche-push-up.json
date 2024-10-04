@@ -1,0 +1,54 @@
+{
+  "@context": "https://schema.org/",
+  "@type": "ExerciseAction",
+  "id": "planche-pushup-master",
+  "name": "Planche Push-Up",
+  "description": "A push-up variation where the body is in a planche position, with the entire body parallel to the ground, requiring extraordinary upper body and core strength.",
+  "discipline": "Calisthenics",
+  "primaryType": "Strength",
+  "secondaryTypes": ["Power", "Core"],
+  "primaryMuscleGroup": "Chest",
+  "secondaryMuscleGroups": ["Triceps", "Shoulders", "Core"],
+  "requiredEquipment": ["None"],
+  "difficulty": "Master",
+  "instructions": [
+    "Step 1: Start in a planche position, balancing your body horizontally with your hands on the ground.",
+    "Step 2: Perform a push-up by lowering your body towards the ground while maintaining the planche position.",
+    "Step 3: Press back up to the starting position, keeping your body straight and parallel to the ground."
+  ],
+  "durationInMinutes": 4,
+  "caloriesBurnedPerMinute": 16,
+  "wikiLink": "https://en.wikipedia.org/wiki/Planche_push-up",
+  "videoUrl": "https://www.youtube.com/watch?v=planche_push_up_video",
+  "imageUrl": "https://example.com/planche_pushup_image.jpg",
+  "benefits": [
+    "Builds extreme upper body strength and control",
+    "Engages core and stabilizer muscles at an elite level"
+  ],
+  "variations": [
+    {
+      "name": "Tuck Planche Push-Up",
+      "description": "A variation where the knees are tucked in to reduce the difficulty."
+    }
+  ],
+  "tags": ["Bodyweight", "UpperBody", "Core"],
+  "createdBy": "admin",
+  "dateCreated": "2024-10-04T13:20:00Z",
+  "dateModified": "2024-10-04T13:20:00Z",
+  "version": "1.0",
+  "references": [
+    {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/planche_pushup_study",
+      "description": "Study on the muscular demands of planche push-ups."
+    }
+  ],
+  "metrics": {
+    "popularity": 85,
+    "effectivenessRating": 4.8
+  },
+  "safetyConsiderations": [
+    "Requires significant wrist and shoulder strength to prevent injury.",
+    "Build up core strength before attempting full planche push-ups."
+  ]
+}
+

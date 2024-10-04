@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Exercise, NewExercise } from '../../types';
+import { Exercise, NewExercise, Discipline, ExerciseType, MuscleGroup, Equipment, Difficulty } from '../../types';
 import styles from './ExerciseForm.module.css';
 
 interface ExerciseFormProps {
@@ -12,21 +12,31 @@ const ExerciseForm: React.FC<ExerciseFormProps> = ({ exercise, onSubmit, onCance
   const [formData, setFormData] = useState<NewExercise>({
     name: exercise?.name || '',
     description: exercise?.description || '',
-    muscleGroups: exercise?.muscleGroups || [],
-    equipment: exercise?.equipment || [],
-    difficulty: exercise?.difficulty || 'beginner',
-    type: exercise?.type || 'strength',
-    category: exercise?.category || 'other',
+    discipline: exercise?.discipline || Discipline.Powerlifting,
+    primaryType: exercise?.primaryType || ExerciseType.Strength,
+    secondaryTypes: exercise?.secondaryTypes || [],
+    primaryMuscleGroup: exercise?.primaryMuscleGroup || MuscleGroup.Chest,
+    secondaryMuscleGroups: exercise?.secondaryMuscleGroups || [],
+    requiredEquipment: exercise?.requiredEquipment || [],
+    difficulty: exercise?.difficulty || Difficulty.Beginner,
     instructions: exercise?.instructions || [],
     durationInMinutes: exercise?.durationInMinutes || 0,
     caloriesBurnedPerMinute: exercise?.caloriesBurnedPerMinute || 0,
+    wikiLink: exercise?.wikiLink || '',
+    videoUrl: exercise?.videoUrl || '',
+    imageUrl: exercise?.imageUrl || '',
+    benefits: exercise?.benefits || [],
+    variations: exercise?.variations || [],
+    tags: exercise?.tags || [],
+    createdBy: exercise?.createdBy || '',
+    lastModified: exercise?.lastModified || new Date(),
   });
 
-  const [errors, setErrors] = useState<Partial<Record<keyof Omit<Exercise, 'id'>, string>>>({});
-
+  const [errors, setErrors] = useState<Partial<Record<keyof NewExercise, string>>>({});
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
-
+  const [activeTab, setActiveTab] = useState('basic');
+  const [hasUnsavedChanges, setHasUnsavedChanges] = useState(false);
 
   useEffect(() => {
     if (exercise) {
@@ -38,20 +48,27 @@ const ExerciseForm: React.FC<ExerciseFormProps> = ({ exercise, onSubmit, onCance
     const { name, value } = e.target;
     setFormData({ ...formData, [name]: value });
     setErrors({ ...errors, [name]: '' });
+    setHasUnsavedChanges(true);
   };
 
-  const handleArrayChange = (e: React.ChangeEvent<HTMLInputElement>, field: 'muscleGroups' | 'equipment' | 'instructions') => {
+  const handleArrayChange = (e: React.ChangeEvent<HTMLInputElement>, field: keyof NewExercise) => {
     const values = e.target.value.split(',').map(item => item.trim());
     setFormData({ ...formData, [field]: values });
     setErrors({ ...errors, [field]: '' });
   };
 
+  const handleMultiSelect = (e: React.ChangeEvent<HTMLSelectElement>, field: keyof NewExercise) => {
+    const values = Array.from(e.target.selectedOptions, option => option.value);
+    setFormData({ ...formData, [field]: values });
+    setErrors({ ...errors, [field]: '' });
+  };
+
   const validateForm = (): boolean => {
-    const newErrors: Partial<Record<keyof Omit<Exercise, 'id'>, string>> = {};
+    const newErrors: Partial<Record<keyof NewExercise, string>> = {};
 
     if (!formData.name) newErrors.name = 'Name is required';
     if (!formData.description) newErrors.description = 'Description is required';
-    if (formData.muscleGroups.length === 0) newErrors.muscleGroups = 'At least one muscle group is required';
+    if (!formData.primaryMuscleGroup) newErrors.primaryMuscleGroup = 'Primary muscle group is required';
     if (formData.instructions.length === 0) newErrors.instructions = 'At least one instruction is required';
     if (formData.durationInMinutes <= 0) newErrors.durationInMinutes = 'Duration must be greater than 0';
     if (formData.caloriesBurnedPerMinute < 0) newErrors.caloriesBurnedPerMinute = 'Calories burned must be 0 or greater';
@@ -67,6 +84,7 @@ const ExerciseForm: React.FC<ExerciseFormProps> = ({ exercise, onSubmit, onCance
       setSubmitError(null);
       try {
         await onSubmit(formData);
+        setHasUnsavedChanges(false);
       } catch (error) {
         setSubmitError('Failed to submit exercise. Please try again.');
       } finally {
@@ -75,8 +93,51 @@ const ExerciseForm: React.FC<ExerciseFormProps> = ({ exercise, onSubmit, onCance
     }
   };
 
-  return (
-    <form onSubmit={handleSubmit} className={styles.form}>
+  const ClickableCopyableLink: React.FC<{ url: string }> = ({ url }) => {
+    const copyToClipboard = () => {
+      navigator.clipboard.writeText(url);
+      alert('Link copied to clipboard!');
+    };
+
+    return (
+      <div className={styles.linkContainer}>
+        <a href={url} target="_blank" rel="noopener noreferrer">{url}</a>
+        <button onClick={copyToClipboard} className={styles.copyButton}>Copy</button>
+      </div>
+    );
+  };
+
+  const formatLabel = (str: string) => {
+    return str
+      .replace(/([A-Z])/g, ' $1') // Insert a space before all capital letters
+      .replace(/^./, (str) => str.toUpperCase()) // Capitalize the first letter
+      .trim(); // Remove any leading or trailing spaces
+  };
+
+  const renderSelect = (name: keyof NewExercise, options: string[], multiple: boolean = false) => (
+    <div className={styles.formGroup}>
+      <label htmlFor={name}>{formatLabel(name)}:</label>
+      <select
+        id={name}
+        name={name}
+        value={multiple ? (formData[name] as string[]) : (formData[name] as string)}
+        onChange={multiple ? (e) => handleMultiSelect(e, name) : handleChange}
+        multiple={multiple}
+        required={!multiple}
+      >
+        {!multiple && <option value="">Select {formatLabel(name)}</option>}
+        {options.map((option) => (
+          <option key={option} value={option}>
+            {formatLabel(option)}
+          </option>
+        ))}
+      </select>
+      {errors[name] && <span className={styles.error}>{errors[name]}</span>}
+    </div>
+  );
+
+  const renderBasicInfo = () => (
+    <>
       <div className={styles.formGroup}>
         <label htmlFor="name">Name:</label>
         <input type="text" id="name" name="name" value={formData.name} onChange={handleChange} required />
@@ -89,67 +150,30 @@ const ExerciseForm: React.FC<ExerciseFormProps> = ({ exercise, onSubmit, onCance
         {errors.description && <span className={styles.error}>{errors.description}</span>}
       </div>
 
-      <div className={styles.formGroup}>
-        <label htmlFor="muscleGroups">Muscle Groups (comma-separated):</label>
-        <input 
-          type="text" 
-          id="muscleGroups" 
-          name="muscleGroups" 
-          value={formData.muscleGroups.join(', ')} 
-          onChange={(e) => handleArrayChange(e, 'muscleGroups')} 
-        />
-        {errors.muscleGroups && <span className={styles.error}>{errors.muscleGroups}</span>}
-      </div>
+      {renderSelect('discipline', Object.values(Discipline))}
+      {renderSelect('primaryType', Object.values(ExerciseType))}
+      {renderSelect('difficulty', Object.values(Difficulty))}
+    </>
+  );
 
-      <div className={styles.formGroup}>
-        <label htmlFor="equipment">Equipment (comma-separated):</label>
-        <input 
-          type="text" 
-          id="equipment" 
-          name="equipment" 
-          value={formData.equipment.join(', ')} 
-          onChange={(e) => handleArrayChange(e, 'equipment')} 
-        />
-      </div>
+  const renderMusclesAndEquipment = () => (
+    <>
+      {renderSelect('primaryMuscleGroup', Object.values(MuscleGroup))}
+      {renderSelect('secondaryMuscleGroups', Object.values(MuscleGroup), true)}
+      {renderSelect('requiredEquipment', Object.values(Equipment), true)}
+    </>
+  );
 
+  const renderInstructionsAndDetails = () => (
+    <>
       <div className={styles.formGroup}>
-        <label htmlFor="difficulty">Difficulty:</label>
-        <select id="difficulty" name="difficulty" value={formData.difficulty} onChange={handleChange}>
-          <option value="beginner">Beginner</option>
-          <option value="intermediate">Intermediate</option>
-          <option value="advanced">Advanced</option>
-        </select>
-      </div>
-
-      <div className={styles.formGroup}>
-        <label htmlFor="type">Type:</label>
-        <select id="type" name="type" value={formData.type} onChange={handleChange}>
-          <option value="strength">Strength</option>
-          <option value="cardio">Cardio</option>
-          <option value="flexibility">Flexibility</option>
-          <option value="balance">Balance</option>
-        </select>
-      </div>
-
-      <div className={styles.formGroup}>
-        <label htmlFor="category">Category:</label>
-        <select id="category" name="category" value={formData.category} onChange={handleChange}>
-          <option value="calisthenics">Calisthenics</option>
-          <option value="gym">Gym</option>
-          <option value="yoga">Yoga</option>
-          <option value="pilates">Pilates</option>
-          <option value="other">Other</option>
-        </select>
-      </div>
-
-      <div className={styles.formGroup}>
-        <label htmlFor="instructions">Instructions (comma-separated):</label>
-        <input 
-          type="text" 
+        <label htmlFor="instructions">Instructions:</label>
+        <textarea 
           id="instructions" 
           name="instructions" 
-          value={formData.instructions.join(', ')} 
-          onChange={(e) => handleArrayChange(e, 'instructions')} 
+          value={formData.instructions.join('\n')} 
+          onChange={(e) => setFormData({...formData, instructions: e.target.value.split('\n')})}
+          className={styles.instructionsTextarea}
         />
         {errors.instructions && <span className={styles.error}>{errors.instructions}</span>}
       </div>
@@ -178,6 +202,46 @@ const ExerciseForm: React.FC<ExerciseFormProps> = ({ exercise, onSubmit, onCance
           required 
         />
         {errors.caloriesBurnedPerMinute && <span className={styles.error}>{errors.caloriesBurnedPerMinute}</span>}
+      </div>
+    </>
+  );
+
+  const renderLinks = () => (
+    <>
+      <div className={styles.formGroup}>
+        <label htmlFor="wikiLink">Wiki Link:</label>
+        <input type="url" id="wikiLink" name="wikiLink" value={formData.wikiLink} onChange={handleChange} />
+      </div>
+
+      <div className={styles.formGroup}>
+        <label htmlFor="videoUrl">Video URL:</label>
+        <input type="url" id="videoUrl" name="videoUrl" value={formData.videoUrl} onChange={handleChange} />
+      </div>
+
+      <div className={styles.formGroup}>
+        <label htmlFor="imageUrl">Image URL:</label>
+        <input type="url" id="imageUrl" name="imageUrl" value={formData.imageUrl} onChange={handleChange} />
+      </div>
+    </>
+  );
+
+  return (
+    <form onSubmit={handleSubmit} className={styles.form}>
+      {hasUnsavedChanges && (
+        <div className={styles.unsavedChanges}>You have unsaved changes</div>
+      )}
+      <div className={styles.tabs}>
+        <button type="button" onClick={() => setActiveTab('basic')} className={activeTab === 'basic' ? styles.activeTab : ''}>Basic Info</button>
+        <button type="button" onClick={() => setActiveTab('muscles')} className={activeTab === 'muscles' ? styles.activeTab : ''}>Muscles & Equipment</button>
+        <button type="button" onClick={() => setActiveTab('instructions')} className={activeTab === 'instructions' ? styles.activeTab : ''}>Instructions & Details</button>
+        <button type="button" onClick={() => setActiveTab('links')} className={activeTab === 'links' ? styles.activeTab : ''}>Links</button>
+      </div>
+
+      <div className={styles.tabContent}>
+        {activeTab === 'basic' && renderBasicInfo()}
+        {activeTab === 'muscles' && renderMusclesAndEquipment()}
+        {activeTab === 'instructions' && renderInstructionsAndDetails()}
+        {activeTab === 'links' && renderLinks()}
       </div>
 
       <div className={styles.formActions}>
