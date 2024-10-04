@@ -10,26 +10,26 @@ interface ExerciseFormProps {
 
 const ExerciseForm: React.FC<ExerciseFormProps> = ({ exercise, onSubmit, onCancel }) => {
   const [formData, setFormData] = useState<NewExercise>({
-    name: exercise?.name || '',
-    description: exercise?.description || '',
-    discipline: exercise?.discipline || Discipline.Powerlifting,
-    primaryType: exercise?.primaryType || ExerciseType.Strength,
-    secondaryTypes: exercise?.secondaryTypes || [],
-    primaryMuscleGroup: exercise?.primaryMuscleGroup || MuscleGroup.Chest,
-    secondaryMuscleGroups: exercise?.secondaryMuscleGroups || [],
-    requiredEquipment: exercise?.requiredEquipment || [],
-    difficulty: exercise?.difficulty || Difficulty.Beginner,
-    instructions: exercise?.instructions || [],
-    durationInMinutes: exercise?.durationInMinutes || 0,
-    caloriesBurnedPerMinute: exercise?.caloriesBurnedPerMinute || 0,
-    wikiLink: exercise?.wikiLink || '',
-    videoUrl: exercise?.videoUrl || '',
-    imageUrl: exercise?.imageUrl || '',
-    benefits: exercise?.benefits || [],
-    variations: exercise?.variations || [],
-    tags: exercise?.tags || [],
-    createdBy: exercise?.createdBy || '',
-    lastModified: exercise?.lastModified || new Date(),
+    name: '',
+    description: '',
+    discipline: Discipline.Powerlifting,
+    primaryType: ExerciseType.Strength,
+    secondaryTypes: [],
+    primaryMuscleGroup: MuscleGroup.Chest,
+    secondaryMuscleGroups: [],
+    requiredEquipment: [],
+    difficulty: Difficulty.Beginner,
+    instructions: [],
+    durationInMinutes: 0,
+    caloriesBurnedPerMinute: 0,
+    wikiLink: '',
+    videoUrl: '',
+    imageUrl: '',
+    benefits: [],
+    variations: [],
+    tags: [],
+    createdBy: '',
+    lastModified: new Date(),
   });
 
   const [errors, setErrors] = useState<Partial<Record<keyof NewExercise, string>>>({});
@@ -38,9 +38,22 @@ const ExerciseForm: React.FC<ExerciseFormProps> = ({ exercise, onSubmit, onCance
   const [activeTab, setActiveTab] = useState('basic');
   const [hasUnsavedChanges, setHasUnsavedChanges] = useState(false);
 
+  const stringToEnum = <T extends Record<string, string>>(enumObj: T, value: string): T[keyof T] => {
+    const key = Object.keys(enumObj).find(k => enumObj[k].toLowerCase() === value.toLowerCase());
+    return key ? enumObj[key] as T[keyof T] : Object.values(enumObj)[0] as T[keyof T];
+  };
+
   useEffect(() => {
     if (exercise) {
-      setFormData(exercise);
+      setFormData({
+        ...exercise,
+        discipline: stringToEnum(Discipline, exercise.discipline),
+        primaryType: stringToEnum(ExerciseType, exercise.primaryType),
+        primaryMuscleGroup: stringToEnum(MuscleGroup, exercise.primaryMuscleGroup),
+        secondaryMuscleGroups: exercise.secondaryMuscleGroups.map(mg => stringToEnum(MuscleGroup, mg)),
+        requiredEquipment: exercise.requiredEquipment.map(eq => stringToEnum(Equipment, eq)),
+        difficulty: stringToEnum(Difficulty, exercise.difficulty),
+      });
     }
   }, [exercise]);
 
@@ -61,6 +74,7 @@ const ExerciseForm: React.FC<ExerciseFormProps> = ({ exercise, onSubmit, onCance
     const values = Array.from(e.target.selectedOptions, option => option.value);
     setFormData({ ...formData, [field]: values });
     setErrors({ ...errors, [field]: '' });
+    setHasUnsavedChanges(true);
   };
 
   const validateForm = (): boolean => {
