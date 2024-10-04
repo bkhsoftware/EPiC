@@ -1,14 +1,18 @@
 import React, { useState, useEffect } from 'react';
 import { Exercise, NewExercise, Discipline, ExerciseType, MuscleGroup, Equipment, Difficulty } from '../../types';
+import ImagePreview from './ImagePreview';
+import VideoPreview from './VideoPreview';
+import TagInput from './TagInput';
 import styles from './ExerciseForm.module.css';
 
 interface ExerciseFormProps {
   exercise?: Exercise;
   onSubmit: (exercise: NewExercise) => void;
   onCancel: () => void;
+  showPreviews: boolean;
 }
 
-const ExerciseForm: React.FC<ExerciseFormProps> = ({ exercise, onSubmit, onCancel }) => {
+const ExerciseForm: React.FC<ExerciseFormProps> = ({ exercise, onSubmit, onCancel, showPreviews }) => {
   const [formData, setFormData] = useState<NewExercise>({
     name: '',
     description: '',
@@ -230,13 +234,31 @@ const ExerciseForm: React.FC<ExerciseFormProps> = ({ exercise, onSubmit, onCance
       <div className={styles.formGroup}>
         <label htmlFor="videoUrl">Video URL:</label>
         <input type="url" id="videoUrl" name="videoUrl" value={formData.videoUrl} onChange={handleChange} />
+        {showPreviews && formData.videoUrl && <VideoPreview url={formData.videoUrl} />}
       </div>
 
       <div className={styles.formGroup}>
         <label htmlFor="imageUrl">Image URL:</label>
         <input type="url" id="imageUrl" name="imageUrl" value={formData.imageUrl} onChange={handleChange} />
+        {showPreviews && formData.imageUrl && <ImagePreview url={formData.imageUrl} />}
       </div>
     </>
+  );
+
+  const handleTagChange = (newTags: string[]) => {
+    setFormData({ ...formData, tags: newTags });
+    setHasUnsavedChanges(true);
+  };
+
+  const renderTags = () => (
+    <div className={styles.formGroup}>
+      <label htmlFor="tags">Tags:</label>
+      <TagInput
+        tags={formData.tags}
+        onChange={handleTagChange}
+        suggestions={['strength', 'cardio', 'flexibility', 'balance', 'core', 'upperBody', 'lowerBody', 'fullBody']}
+      />
+    </div>
   );
 
   return (
@@ -256,6 +278,7 @@ const ExerciseForm: React.FC<ExerciseFormProps> = ({ exercise, onSubmit, onCance
         {activeTab === 'muscles' && renderMusclesAndEquipment()}
         {activeTab === 'instructions' && renderInstructionsAndDetails()}
         {activeTab === 'links' && renderLinks()}
+        {activeTab === 'tags' && renderTags()}
       </div>
 
       <div className={styles.formActions}>

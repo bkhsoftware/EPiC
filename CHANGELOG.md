@@ -5,6 +5,24 @@ All notable changes to the EPiC (Exercise Programmer in Code) project will be do
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.4.0] - 2024-10-11
+
+### Added
+- Implemented dark mode with a terminal-like theme
+- Added a Settings component for user preferences
+- Created a theme context for managing app-wide theme state
+- Implemented image and video preview toggle functionality
+- Added CSS variables for consistent theming across components
+
+### Changed
+- Updated the app's color scheme to use CSS variables for easy theming
+- Improved contrast and readability in both light and dark modes
+- Enhanced the Settings component with better styling and functionality
+
+### Fixed
+- Resolved styling issues in the Settings component
+- Fixed contrast issues in various components for better accessibility
+
 ## [0.3.0] - 2024-09-27
 
 ### Added

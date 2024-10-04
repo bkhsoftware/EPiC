@@ -11,7 +11,11 @@ import Modal from './Modal';
 import ConfirmationDialog from './ConfirmationDialog';
 import styles from './ExerciseManager.module.css';
 
-const ExerciseManager: React.FC = () => {
+interface ExerciseManagerProps {
+  showPreviews: boolean;
+}
+
+const ExerciseManager: React.FC<ExerciseManagerProps> = ({ showPreviews }) => {
   const [exercises, setExercises] = useState<Exercise[]>([]);
   const [filteredExercises, setFilteredExercises] = useState<Exercise[]>([]);
   const [selectedExercise, setSelectedExercise] = useState<Exercise | null>(null);
@@ -161,6 +165,7 @@ const ExerciseManager: React.FC = () => {
               setIsEditModalOpen(false);
             }}
             onCancel={() => setIsEditModalOpen(false)}
+            showPreviews={showPreviews}
           />
         )}
       </Modal>
@@ -172,6 +177,7 @@ const ExerciseManager: React.FC = () => {
             setIsAddingExercise(false);
           }}
           onCancel={() => setIsAddingExercise(false)}
+          showPreviews={showPreviews}
         />
       </Modal>
 

@@ -17,15 +17,18 @@ EPiC is evolving to prepare for potential integration with CosmicSyncCore, a P2P
 - Multi-language support (currently English, Spanish, and Swedish)
 - Responsive design for use on various devices
 - Pagination for better navigation through exercise list
+- Dark mode with a terminal-like theme
+- Customizable settings for user preferences
 - Installable as a PWA on supported devices
 - Available on Google Play Store as a Trusted Web Activity (TWA)
 
-## Latest Updates (v0.3.0)
+## Latest Updates (v0.4.0)
 
-- Implemented internationalization (i18n) support
-- Added language selection feature with search functionality
-- Improved user interface and styling, especially for the front page
-- Enhanced error handling and user feedback
+- Implemented dark mode with a terminal-like theme
+- Added a Settings component for user preferences
+- Created a theme context for managing app-wide theme state
+- Implemented image and video preview toggle functionality
+- Enhanced overall UI with improved contrast and readability
 
 ## Technologies Used
 
@@ -33,6 +36,7 @@ EPiC is evolving to prepare for potential integration with CosmicSyncCore, a P2P
 - TypeScript for type-safe code
 - i18next for internationalization
 - HTML5, CSS3, and JavaScript (ES6+)
+- CSS variables for theming
 - IndexedDB for client-side storage
 - Service Workers for offline functionality
 - Web App Manifest for PWA support

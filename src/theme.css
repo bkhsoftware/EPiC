@@ -1,0 +1,33 @@
+:root {
+  --background-color: #282c34;
+  --text-color: white;
+  --primary-color: #4CAF50;
+  --secondary-color: #61dafb;
+  --accent-color: #4fa3d1;
+  --error-color: #ff6b6b;
+  --input-background: #3a3f4b;
+  --border-color: #4fa3d1;
+}
+
+body.dark {
+  --background-color: #000000;
+  --text-color: #33ff00;
+  --primary-color: #00ff00;
+  --secondary-color: #00ffff;
+  --accent-color: #008080;
+  --error-color: #ff0000;
+  --input-background: #1a1a1a;
+  --border-color: #008080;
+}
+
+body {
+  background-color: var(--background-color);
+  color: var(--text-color);
+}
+
+/* Add more global styles using the CSS variables as needed */
+.App {
+  background-color: var(--background-color);
+  color: var(--text-color);
+}
+

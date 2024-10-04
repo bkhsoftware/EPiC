@@ -1,0 +1,21 @@
+.settings {
+  padding: 20px;
+  background-color: var(--input-background);
+  border-radius: 8px;
+  color: var(--text-color);
+}
+
+.settingItem {
+  margin-bottom: 15px;
+}
+
+.settingItem label {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  color: var(--text-color);
+}
+
+.settingItem input[type="checkbox"] {
+  margin-right: 10px;
+}
