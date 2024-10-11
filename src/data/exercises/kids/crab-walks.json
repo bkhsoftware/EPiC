@@ -1,0 +1,50 @@
+{
+  "@context": "https://schema.org/",
+  "@type": "ExerciseAction",
+  "id": "exercise-crab-walks",
+  "name": "Crab Walks",
+  "description": "An engaging exercise that helps improve upper body strength, core stability, and coordination by mimicking a crab's movement.",
+  "discipline": "Kids Fitness",
+  "primaryType": "Strength",
+  "secondaryTypes": ["Coordination", "Agility"],
+  "primaryMuscleGroup": "Shoulders",
+  "secondaryMuscleGroups": ["Core", "Legs"],
+  "requiredEquipment": [],
+  "difficulty": "Beginner",
+  "instructions": [
+    "Step 1: Sit on the ground with your knees bent and feet flat, hands behind you with fingers facing your feet.",
+    "Step 2: Lift your hips off the ground, creating a bridge position.",
+    "Step 3: Move your right hand and left foot forward simultaneously, then switch to your left hand and right foot.",
+    "Step 4: Continue moving forward for a set distance or time."
+  ],
+  "durationInMinutes": 5,
+  "caloriesBurnedPerMinute": 5,
+  "wikiLink": "https://en.wikipedia.org/wiki/Crab_walk",
+  "videoUrl": "https://www.youtube.com/watch?v=crab_walks_video_id",
+  "imageUrl": "https://example.com/crab_walks_image.jpg",
+  "benefits": [
+    "Improved upper body strength",
+    "Enhanced coordination and flexibility"
+  ],
+  "variations": [
+    {
+      "name": "Crab Walk with Shoulder Taps",
+      "description": "Tap each shoulder while in the crab position to increase difficulty."
+    }
+  ],
+  "tags": ["Kids", "Strength"],
+  "createdBy": "username_or_id",
+  "dateCreated": "2023-05-20T10:30:00Z",
+  "dateModified": "2023-05-20T10:30:00Z",
+  "version": "1.0",
+  "references": [],
+  "metrics": {
+    "popularity": 80,
+    "effectivenessRating": 4.5
+  },
+  "safetyConsiderations": [
+    "Perform on a soft surface to avoid discomfort.",
+    "Ensure enough space to move safely."
+  ]
+}
+

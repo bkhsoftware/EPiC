@@ -1,0 +1,50 @@
+{
+  "@context": "https://schema.org/",
+  "@type": "ExerciseAction",
+  "id": "exercise-kettlebell-swing",
+  "name": "Kettlebell Swing",
+  "description": "A dynamic exercise that targets the posterior chain, improving strength, power, and coordination.",
+  "discipline": "Kettlebell",
+  "primaryType": "Strength",
+  "secondaryTypes": ["Power", "Endurance"],
+  "primaryMuscleGroup": "Glutes",
+  "secondaryMuscleGroups": ["Hamstrings", "Back", "Core"],
+  "requiredEquipment": ["Kettlebell"],
+  "difficulty": "Intermediate",
+  "instructions": [
+    "Step 1: Stand with your feet shoulder-width apart and hold the kettlebell with both hands.",
+    "Step 2: Hinge at your hips and swing the kettlebell back between your legs.",
+    "Step 3: Thrust your hips forward, swinging the kettlebell up to shoulder height.",
+    "Step 4: Allow the kettlebell to swing back down and repeat."
+  ],
+  "durationInMinutes": 10,
+  "caloriesBurnedPerMinute": 12,
+  "wikiLink": "https://en.wikipedia.org/wiki/Kettlebell_swings",
+  "videoUrl": "https://www.youtube.com/watch?v=kettlebell_swing_video_id",
+  "imageUrl": "https://example.com/kettlebell_swing_image.jpg",
+  "benefits": [
+    "Enhanced posterior chain strength",
+    "Improved cardiovascular endurance"
+  ],
+  "variations": [
+    {
+      "name": "Single-Arm Kettlebell Swing",
+      "description": "Perform the swing with one arm for added challenge."
+    }
+  ],
+  "tags": ["Kettlebell", "Strength"],
+  "createdBy": "username_or_id",
+  "dateCreated": "2023-05-20T10:30:00Z",
+  "dateModified": "2023-05-20T10:30:00Z",
+  "version": "1.0",
+  "references": [],
+  "metrics": {
+    "popularity": 85,
+    "effectivenessRating": 4.6
+  },
+  "safetyConsiderations": [
+    "Focus on hip hinge movement to prevent back strain.",
+    "Start with lighter weights to master the form."
+  ]
+}
+

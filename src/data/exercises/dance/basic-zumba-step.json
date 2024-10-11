@@ -1,0 +1,50 @@
+{
+  "@context": "https://schema.org/",
+  "@type": "ExerciseAction",
+  "id": "exercise-basic-zumba-step",
+  "name": "Basic Zumba Step",
+  "description": "A foundational Zumba move that incorporates basic footwork and rhythm to promote cardiovascular fitness and coordination.",
+  "discipline": "Dance",
+  "primaryType": "Cardio",
+  "secondaryTypes": ["Dance Fitness", "Coordination"],
+  "primaryMuscleGroup": "Legs",
+  "secondaryMuscleGroups": ["Core", "Arms"],
+  "requiredEquipment": [],
+  "difficulty": "Beginner",
+  "instructions": [
+    "Step 1: Stand with your feet shoulder-width apart and engage your core.",
+    "Step 2: Step to the right with your right foot, then bring your left foot to meet it.",
+    "Step 3: Step to the left with your left foot, bringing your right foot to meet it.",
+    "Step 4: Repeat the side-to-side movement to the rhythm of the music."
+  ],
+  "durationInMinutes": 10,
+  "caloriesBurnedPerMinute": 5,
+  "wikiLink": "https://en.wikipedia.org/wiki/Zumba",
+  "videoUrl": "https://www.youtube.com/watch?v=basic_zumba_step_video_id",
+  "imageUrl": "https://example.com/basic_zumba_step_image.jpg",
+  "benefits": [
+    "Improved cardiovascular endurance",
+    "Enhanced coordination and rhythm"
+  ],
+  "variations": [
+    {
+      "name": "Basic Zumba Turn",
+      "description": "Incorporate a turn with each step for added movement."
+    }
+  ],
+  "tags": ["Dance", "Cardio"],
+  "createdBy": "username_or_id",
+  "dateCreated": "2023-05-20T10:30:00Z",
+  "dateModified": "2023-05-20T10:30:00Z",
+  "version": "1.0",
+  "references": [],
+  "metrics": {
+    "popularity": 90,
+    "effectivenessRating": 4.5
+  },
+  "safetyConsiderations": [
+    "Wear comfortable shoes to avoid slipping.",
+    "Ensure enough space to move safely."
+  ]
+}
+

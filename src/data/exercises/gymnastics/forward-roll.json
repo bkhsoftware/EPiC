@@ -1,0 +1,50 @@
+{
+  "@context": "https://schema.org/",
+  "@type": "ExerciseAction",
+  "id": "exercise-forward-roll",
+  "name": "Forward Roll",
+  "description": "A basic gymnastics move that involves rolling forward on the ground to improve body coordination and control.",
+  "discipline": "Gymnastics",
+  "primaryType": "Skill",
+  "secondaryTypes": ["Balance", "Coordination"],
+  "primaryMuscleGroup": "Core",
+  "secondaryMuscleGroups": ["Shoulders", "Legs"],
+  "requiredEquipment": ["Mat (optional)"],
+  "difficulty": "Beginner",
+  "instructions": [
+    "Step 1: Start in a standing position with feet shoulder-width apart.",
+    "Step 2: Bend your knees and crouch down, placing your hands on the ground.",
+    "Step 3: Tuck your chin to your chest and roll forward, pushing off with your feet.",
+    "Step 4: Land on your feet, standing up to complete the roll."
+  ],
+  "durationInMinutes": 5,
+  "caloriesBurnedPerMinute": 4,
+  "wikiLink": "https://en.wikipedia.org/wiki/Forward_roll",
+  "videoUrl": "https://www.youtube.com/watch?v=forward_roll_video_id",
+  "imageUrl": "https://example.com/forward_roll_image.jpg",
+  "benefits": [
+    "Improved coordination and body control",
+    "Enhanced core strength"
+  ],
+  "variations": [
+    {
+      "name": "Backward Roll",
+      "description": "Rolling backward instead of forward."
+    }
+  ],
+  "tags": ["Gymnastics", "Core"],
+  "createdBy": "username_or_id",
+  "dateCreated": "2023-05-20T10:30:00Z",
+  "dateModified": "2023-05-20T10:30:00Z",
+  "version": "1.0",
+  "references": [],
+  "metrics": {
+    "popularity": 80,
+    "effectivenessRating": 4.6
+  },
+  "safetyConsiderations": [
+    "Perform on a soft surface to prevent injury.",
+    "Ensure there is enough space to roll without obstacles."
+  ]
+}
+

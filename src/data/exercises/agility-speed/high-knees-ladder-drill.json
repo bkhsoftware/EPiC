@@ -1,0 +1,55 @@
+{
+  "@context": "https://schema.org/",
+  "@type": "ExerciseAction",
+  "id": "exercise-high-knees-ladder-drill",
+  "name": "High Knees Ladder Drill",
+  "description": "An agility drill that improves speed, coordination, and leg strength by performing high knees through a ladder.",
+  "discipline": "Agility",
+  "primaryType": "Speed",
+  "secondaryTypes": ["Agility", "Coordination"],
+  "primaryMuscleGroup": "Legs",
+  "secondaryMuscleGroups": ["Core", "Hip Flexors"],
+  "requiredEquipment": ["Agility Ladder"],
+  "difficulty": "Intermediate",
+  "instructions": [
+    "Step 1: Place the agility ladder flat on the ground.",
+    "Step 2: Stand at one end of the ladder and perform high knees, driving your knees up towards your chest as you step through the ladder.",
+    "Step 3: Move quickly through the ladder, ensuring each foot lands in each square.",
+    "Step 4: Repeat for 30-60 seconds."
+  ],
+  "durationInMinutes": 5,
+  "caloriesBurnedPerMinute": 8,
+  "wikiLink": "https://en.wikipedia.org/wiki/Agility_ladder_drills",
+  "videoUrl": "https://www.youtube.com/watch?v=high_knees_ladder_video_id",
+  "imageUrl": "https://example.com/high_knees_ladder_image.jpg",
+  "benefits": [
+    "Improved agility and coordination",
+    "Increased cardiovascular fitness"
+  ],
+  "variations": [
+    {
+      "name": "Lateral High Knees",
+      "description": "Perform the drill moving sideways instead of forward."
+    }
+  ],
+  "tags": ["Agility", "Speed"],
+  "createdBy": "username_or_id",
+  "dateCreated": "2023-05-20T10:30:00Z",
+  "dateModified": "2023-05-20T10:30:00Z",
+  "version": "1.0",
+  "references": [
+    {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/high_knees_ladder_study_id",
+      "description": "Scientific study on agility ladder drills."
+    }
+  ],
+  "metrics": {
+    "popularity": 85,
+    "effectivenessRating": 4.8
+  },
+  "safetyConsiderations": [
+    "Warm up before starting to prevent injury.",
+    "Ensure proper foot placement to avoid tripping."
+  ]
+}
+

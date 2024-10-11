@@ -1,30 +1,73 @@
 import { Exercise } from '../../types';
 
-// Import exercise files
-import backLever from './back-lever.json';
-import running from './running.json';
-
-// Add more imports for other exercise files as needed
+// Helper function to convert file names to camelCase
+const toCamelCase = (str: string): string => {
+  return str.replace(/([-_][a-z])/gi, (group) =>
+    group.toUpperCase().replace('-', '').replace('_', '')
+  );
+};
 
 // Function to parse dates
 const parseExercise = (exercise: any): Exercise => ({
   ...exercise,
-  lastModified: exercise.lastModified ? new Date(exercise.lastModified) : new Date()
+  lastModified: exercise.lastModified ? new Date(exercise.lastModified) : new Date(),
 });
 
-// Combine all exercises into an array
-export const exercises: Exercise[] = [
-  parseExercise(backLever),
-  parseExercise(running),
-  // Add more exercises here
-];
+// Type definition for exercise categories
+type ExerciseCategory = 'agility-speed' | 'balance-stability' | 'bodyweights-calisthenics' | 'boxing-kickboxing' | 'cardio' | 'climbing' | 'dance' | 'endurance' | 'gymnastics' | 'hiit' | 'kettlebell' | 'kids' | 'martial-arts' | 'weightlifting';
+
+const exerciseFiles: Record<ExerciseCategory, string[]> = {
+  'agility-speed': ['high-knees-ladder-drill'],
+  'balance-stability': ['bosu-ball-squats'],
+  'bodyweights-calisthenics': ['planche', 'one-arm-handstand', 'plank', 'pistol-squat', 'back-lever', 'modified-push-up', 'planche-push-up', 'muscle-up', 'handstand-push-up', 'human-flag', 'planche-hold', 'bodyweight-squat'],
+  'boxing-kickboxing': ['jab'],
+  cardio: ['running', 'sprint-intervals'],
+  climbing: ['wrist-rotations'],
+  dance: ['basic-zumba-step'],
+  endurance: ['butterfly-stroke'],
+  gymnastics: ['forward-roll', 'iron-cross'],
+  hiit: ['burpees'],
+  kettlebell: ['kettlebell-swing'],
+  kids: ['bear-crawls', 'crab-walks', 'jumping-jacks'],
+  'martial-arts': ['capoeira-au'],
+  weightlifting: ['barbell-back-squat', 'bulgarian-split-squat', 'barbell-deadlift', 'barbell-bench-press']
+};
+
+const loadExercises = (): Exercise[] => {
+  return Object.entries(exerciseFiles).flatMap(([folder, files]) =>
+    files.map((file) => {
+      const variableName = toCamelCase(file);
+      let exerciseData;
+      try {
+        exerciseData = require(`./${folder}/${file}.json`);
+      } catch (error) {
+        console.error(`Error loading exercise: ${folder}/${file}`, error);
+        return null;
+      }
+      
+      if (!exerciseData) {
+        console.error(`Exercise data not found: ${folder}/${file}`);
+        return null;
+      }
+
+      return parseExercise(exerciseData);
+    }).filter((exercise): exercise is Exercise => exercise !== null)
+  );
+};
+
+let exercises: Exercise[] = [];
+
+export const getAllExercises = (): Exercise[] => {
+  if (exercises.length === 0) {
+    exercises = loadExercises();
+  }
+  return exercises;
+};
 
 export const getExerciseById = (id: string): Exercise | undefined => 
-  exercises.find(exercise => exercise.id === id);
-
-export const getAllExercises = (): Exercise[] => exercises;
+  getAllExercises().find(exercise => exercise.id === id);
 
 export const getExercisesByType = (type: string): Exercise[] =>
-  exercises.filter(exercise => exercise.primaryType === type);
+  getAllExercises().filter(exercise => exercise.primaryType === type);
 
-export default exercises;
+export default getAllExercises;

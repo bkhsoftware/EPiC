@@ -1,0 +1,50 @@
+{
+  "@context": "https://schema.org/",
+  "@type": "ExerciseAction",
+  "id": "exercise-jumping-jacks",
+  "name": "Jumping Jacks",
+  "description": "A simple and fun aerobic exercise that involves jumping while spreading the arms and legs, promoting cardiovascular fitness and coordination.",
+  "discipline": "Kids Fitness",
+  "primaryType": "Cardio",
+  "secondaryTypes": ["Coordination", "Endurance"],
+  "primaryMuscleGroup": "Legs",
+  "secondaryMuscleGroups": ["Arms", "Core"],
+  "requiredEquipment": [],
+  "difficulty": "Beginner",
+  "instructions": [
+    "Step 1: Stand with your feet together and arms at your sides.",
+    "Step 2: Jump up while spreading your legs shoulder-width apart and raising your arms overhead.",
+    "Step 3: Jump again to return to the starting position.",
+    "Step 4: Repeat for the desired number of repetitions."
+  ],
+  "durationInMinutes": 5,
+  "caloriesBurnedPerMinute": 4,
+  "wikiLink": "https://en.wikipedia.org/wiki/Jumping_jack",
+  "videoUrl": "https://www.youtube.com/watch?v=jumping_jacks_video_id",
+  "imageUrl": "https://example.com/jumping_jacks_image.jpg",
+  "benefits": [
+    "Improved cardiovascular endurance",
+    "Enhanced coordination and agility"
+  ],
+  "variations": [
+    {
+      "name": "Modified Jumping Jacks",
+      "description": "Step side to side instead of jumping for a lower-impact version."
+    }
+  ],
+  "tags": ["Kids", "Cardio"],
+  "createdBy": "username_or_id",
+  "dateCreated": "2023-05-20T10:30:00Z",
+  "dateModified": "2023-05-20T10:30:00Z",
+  "version": "1.0",
+  "references": [],
+  "metrics": {
+    "popularity": 88,
+    "effectivenessRating": 4.4
+  },
+  "safetyConsiderations": [
+    "Ensure enough space to perform the exercise safely.",
+    "Wear comfortable footwear to prevent slipping."
+  ]
+}
+

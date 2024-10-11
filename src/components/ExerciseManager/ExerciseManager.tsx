@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Exercise, NewExercise } from '../../types';
-import { exercises as initialExercises } from '../../data/exercises';
+import { getAllExercises } from '../../data/exercises';
 import { saveExercisesToLocalStorage, loadExercisesFromLocalStorage } from '../../utils/localStorage';
 import ExerciseForm from './ExerciseForm';
 import ExerciseList from './ExerciseList';
@@ -40,13 +40,9 @@ const ExerciseManager: React.FC<ExerciseManagerProps> = ({ showPreviews }) => {
   const [exerciseToDelete, setExerciseToDelete] = useState<Exercise | null>(null);
 
   useEffect(() => {
-    const storedExercises = loadExercisesFromLocalStorage();
-    if (storedExercises.length > 0) {
-      setExercises(storedExercises);
-    } else {
-      setExercises(initialExercises);
-      saveExercisesToLocalStorage(initialExercises);
-    }
+    const loadedExercises = getAllExercises();
+    setExercises(loadedExercises);
+    saveExercisesToLocalStorage(loadedExercises);
   }, []);
 
   useEffect(() => {

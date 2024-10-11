@@ -1,0 +1,50 @@
+{
+  "@context": "https://schema.org/",
+  "@type": "ExerciseAction",
+  "id": "exercise-bear-crawls",
+  "name": "Bear Crawls",
+  "description": "A fun and engaging crawling exercise that helps build strength, coordination, and balance while mimicking a bear's movement.",
+  "discipline": "Kids Fitness",
+  "primaryType": "Strength",
+  "secondaryTypes": ["Coordination", "Agility"],
+  "primaryMuscleGroup": "Shoulders",
+  "secondaryMuscleGroups": ["Core", "Legs"],
+  "requiredEquipment": [],
+  "difficulty": "Beginner",
+  "instructions": [
+    "Step 1: Start on all fours with your hands under your shoulders and knees under your hips.",
+    "Step 2: Lift your knees off the ground, keeping your back flat.",
+    "Step 3: Move your right hand and left foot forward at the same time, then switch to your left hand and right foot.",
+    "Step 4: Continue crawling forward for a set distance or time."
+  ],
+  "durationInMinutes": 5,
+  "caloriesBurnedPerMinute": 5,
+  "wikiLink": "https://en.wikipedia.org/wiki/Bear_crawl",
+  "videoUrl": "https://www.youtube.com/watch?v=bear_crawls_video_id",
+  "imageUrl": "https://example.com/bear_crawls_image.jpg",
+  "benefits": [
+    "Enhanced core stability and strength",
+    "Improved coordination and balance"
+  ],
+  "variations": [
+    {
+      "name": "Bear Crawl Backwards",
+      "description": "Crawl backward using the same movement pattern."
+    }
+  ],
+  "tags": ["Kids", "Strength"],
+  "createdBy": "username_or_id",
+  "dateCreated": "2023-05-20T10:30:00Z",
+  "dateModified": "2023-05-20T10:30:00Z",
+  "version": "1.0",
+  "references": [],
+  "metrics": {
+    "popularity": 85,
+    "effectivenessRating": 4.6
+  },
+  "safetyConsiderations": [
+    "Perform on a soft surface to prevent discomfort.",
+    "Ensure enough space to crawl safely."
+  ]
+}
+

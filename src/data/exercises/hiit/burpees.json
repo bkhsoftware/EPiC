@@ -1,0 +1,51 @@
+{
+  "@context": "https://schema.org/",
+  "@type": "ExerciseAction",
+  "id": "exercise-burpees",
+  "name": "Burpees",
+  "description": "A full-body exercise that combines a squat, push-up, and jump, enhancing strength, endurance, and coordination.",
+  "discipline": "HIIT",
+  "primaryType": "Cardio",
+  "secondaryTypes": ["Strength", "Endurance"],
+  "primaryMuscleGroup": "Legs",
+  "secondaryMuscleGroups": ["Chest", "Arms", "Core"],
+  "requiredEquipment": [],
+  "difficulty": "Intermediate",
+  "instructions": [
+    "Step 1: Stand with your feet shoulder-width apart.",
+    "Step 2: Lower into a squat and place your hands on the ground.",
+    "Step 3: Jump your feet back into a push-up position.",
+    "Step 4: Perform a push-up (optional).",
+    "Step 5: Jump your feet back to the squat position and explode upwards into a jump."
+  ],
+  "durationInMinutes": 10,
+  "caloriesBurnedPerMinute": 10,
+  "wikiLink": "https://en.wikipedia.org/wiki/Burpee",
+  "videoUrl": "https://www.youtube.com/watch?v=burpees_video_id",
+  "imageUrl": "https://example.com/burpees_image.jpg",
+  "benefits": [
+    "Increased cardiovascular fitness",
+    "Enhanced full-body strength and coordination"
+  ],
+  "variations": [
+    {
+      "name": "Burpee with Push-Up",
+      "description": "Include a push-up at the bottom of the burpee."
+    }
+  ],
+  "tags": ["HIIT", "Cardio"],
+  "createdBy": "username_or_id",
+  "dateCreated": "2023-05-20T10:30:00Z",
+  "dateModified": "2023-05-20T10:30:00Z",
+  "version": "1.0",
+  "references": [],
+  "metrics": {
+    "popularity": 95,
+    "effectivenessRating": 4.7
+  },
+  "safetyConsiderations": [
+    "Maintain proper form to avoid injury.",
+    "Start slow to build endurance."
+  ]
+}
+

@@ -1,0 +1,44 @@
+{
+  "@context": "https://schema.org/",
+  "@type": "ExerciseAction",
+  "id": "exercise-wrist-rotations",
+  "name": "Wrist Rotations",
+  "description": "A mobility exercise that helps to warm up the wrist joints and improve flexibility.",
+  "discipline": "Climbing",
+  "primaryType": "Mobility",
+  "secondaryTypes": ["Warmup"],
+  "primaryMuscleGroup": "Forearms",
+  "secondaryMuscleGroups": ["Wrists"],
+  "requiredEquipment": ["None"],
+  "difficulty": "Beginner",
+  "instructions": [
+    "Step 1: Stand or sit comfortably with your arms extended in front.",
+    "Step 2: Rotate your wrists clockwise for 15-20 seconds.",
+    "Step 3: Rotate your wrists counterclockwise for 15-20 seconds."
+  ],
+  "durationInMinutes": 5,
+  "caloriesBurnedPerMinute": 1,
+  "wikiLink": "https://en.wikipedia.org/wiki/Wrist_rotation",
+  "videoUrl": "https://www.youtube.com/watch?v=wrist_rotations_video_id",
+  "imageUrl": "https://example.com/wrist_rotations_image.jpg",
+  "benefits": [
+    "Improved wrist flexibility",
+    "Reduced risk of wrist injuries"
+  ],
+  "variations": [],
+  "tags": ["Mobility", "Warmup"],
+  "createdBy": "username_or_id",
+  "dateCreated": "2023-05-20T10:30:00Z",
+  "dateModified": "2023-05-20T10:30:00Z",
+  "version": "1.0",
+  "references": [],
+  "metrics": {
+    "popularity": 75,
+    "effectivenessRating": 4.0
+  },
+  "safetyConsiderations": [
+    "Perform movements slowly to avoid strain.",
+    "Stop if you feel pain during the exercise."
+  ]
+}
+
