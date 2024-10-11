@@ -97,63 +97,71 @@ const UserProfileForm: React.FC<UserProfileFormProps> = ({ onSubmit, initialProf
   );
 
   return (
-    <form onSubmit={handleSubmit} className={styles.form}>
-      <div className={styles.formGroup}>
-        <label htmlFor="name" className={styles.label}>Name:</label>
-        <input type="text" id="name" name="name" value={profile.name} onChange={handleChange} required className={styles.input} />
-        {errors.name && <span className={styles.error}>{errors.name}</span>}
-      </div>
-      <div className={styles.formGroup}>
-        <label htmlFor="age" className={styles.label}>Age:</label>
-        <input type="number" id="age" name="age" value={profile.age} onChange={handleChange} required min="1" max="120" className={styles.input} />
-        {errors.age && <span className={styles.error}>{errors.age}</span>}
-      </div>
-      {renderSelect('gender', Object.values(Gender))}
-      <div className={styles.formGroup}>
-        <label htmlFor="height" className={styles.label}>Height (cm):</label>
-        <input type="number" id="height" name="height" value={profile.height} onChange={handleChange} required min="1" max="300" className={styles.input} />
-        {errors.height && <span className={styles.error}>{errors.height}</span>}
-      </div>
-      <div className={styles.formGroup}>
-        <label htmlFor="weight" className={styles.label}>Weight (kg):</label>
-        <input type="number" id="weight" name="weight" value={profile.weight} onChange={handleChange} required min="1" max="500" className={styles.input} />
-        {errors.weight && <span className={styles.error}>{errors.weight}</span>}
-      </div>
-      {renderSelect('difficulty', Object.values(Difficulty))}
-      {renderSelect('goals', Object.values(Goal), true)}
-      {renderSelect('preferredExerciseTypes', Object.values(ExerciseType), true)}
-      <div className={styles.formGroup}>
-        <label htmlFor="limitations" className={styles.label}>Limitations (comma-separated):</label>
-        <input 
-          type="text" 
-          id="limitations" 
-          name="limitations" 
-          value={profile.limitations.join(', ')} 
-          onChange={handleArrayInput}
-          placeholder="e.g., knee pain, back injury"
-          className={styles.input}
-        />
-      </div>
-      {renderSelect('workoutDaysPerWeek', ['2', '3', '4', '5', '6', '7'])}
-      
-      <div className={styles.formGroup}>
-        <label className={styles.label}>Available Equipment:</label>
-        {Object.values(Equipment).map(equipment => (
-          <div key={equipment} className={styles.checkbox}>
-            <input
-              type="checkbox"
-              id={`equipment-${equipment}`}
-              name="availableEquipment"
-              value={equipment}
-              checked={profile.availableEquipment.includes(equipment)}
-              onChange={handleEquipmentChange}
-            />
-            <label htmlFor={`equipment-${equipment}`}>{equipment.replace(/([A-Z])/g, ' $1').trim()}</label>
+    <div className={styles.container} style={{maxWidth: '900px', margin: '0 auto'}}>
+      <form onSubmit={handleSubmit} className={styles.form} style={{display: 'flex', gap: '20px'}}>
+        <div className={styles.column} style={{flex: 1}}>
+          <div className={styles.formGroup}>
+            <label htmlFor="name" className={styles.label}>Name:</label>
+            <input type="text" id="name" name="name" value={profile.name} onChange={handleChange} required className={styles.input} />
+            {errors.name && <span className={styles.error}>{errors.name}</span>}
           </div>
-        ))}
-      </div>
+          <div className={styles.formGroup}>
+            <label htmlFor="age" className={styles.label}>Age:</label>
+            <input type="number" id="age" name="age" value={profile.age} onChange={handleChange} required min="1" max="120" className={styles.input} />
+            {errors.age && <span className={styles.error}>{errors.age}</span>}
+          </div>
+          {renderSelect('gender', Object.values(Gender))}
+          <div className={styles.formGroup}>
+            <label htmlFor="height" className={styles.label}>Height (cm):</label>
+            <input type="number" id="height" name="height" value={profile.height} onChange={handleChange} required min="1" max="300" className={styles.input} />
+            {errors.height && <span className={styles.error}>{errors.height}</span>}
+          </div>
+          <div className={styles.formGroup}>
+            <label htmlFor="weight" className={styles.label}>Weight (kg):</label>
+            <input type="number" id="weight" name="weight" value={profile.weight} onChange={handleChange} required min="1" max="500" className={styles.input} />
+            {errors.weight && <span className={styles.error}>{errors.weight}</span>}
+          </div>
+          {renderSelect('difficulty', Object.values(Difficulty))}
+          {renderSelect('goals', Object.values(Goal), true)}
+          {renderSelect('preferredExerciseTypes', Object.values(ExerciseType), true)}
+          <div className={styles.formGroup}>
+            <label htmlFor="limitations" className={styles.label}>Limitations (comma-separated):</label>
+            <input 
+              type="text" 
+              id="limitations" 
+              name="limitations" 
+              value={profile.limitations.join(', ')} 
+              onChange={handleArrayInput}
+              placeholder="e.g., knee pain, back injury"
+              className={styles.input}
+            />
+          </div>
+          {renderSelect('workoutDaysPerWeek', ['2', '3', '4', '5', '6', '7'])}
+        </div>
+        
+        <div className={styles.column} style={{flex: 1}}>
+          <div className={styles.formGroup}>
+            <label className={styles.label}>Available Equipment:</label>
+            <div className={styles.checkboxGroup}>
+              {Object.values(Equipment).map(equipment => (
+                <div key={equipment} className={styles.checkbox}>
+                  <input
+                    type="checkbox"
+                    id={`equipment-${equipment}`}
+                    name="availableEquipment"
+                    value={equipment}
+                    checked={profile.availableEquipment.includes(equipment)}
+                    onChange={handleEquipmentChange}
+                  />
+                  <label htmlFor={`equipment-${equipment}`}>{equipment.replace(/([A-Z])/g, ' $1').trim()}</label>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </form>
       <button type="submit" className={styles.button}>Save Profile</button>
-    </form>
+    </div>
   );
 };
 
