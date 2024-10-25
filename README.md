@@ -22,13 +22,13 @@ EPiC is evolving to prepare for potential integration with CosmicSyncCore, a P2P
 - Installable as a PWA on supported devices
 - Available on Google Play Store as a Trusted Web Activity (TWA)
 
-## Latest Updates (v0.4.0)
+## Latest Updates (v0.4.1)
 
-- Implemented dark mode with a terminal-like theme
-- Added a Settings component for user preferences
-- Created a theme context for managing app-wide theme state
-- Implemented image and video preview toggle functionality
-- Enhanced overall UI with improved contrast and readability
+- Unified exercise data management system
+- Improved dark mode implementation with better contrast
+- Enhanced exercise loading and filtering capabilities
+- Better error handling and debugging support
+- Consolidated exercise service layer
 
 ## Technologies Used
 

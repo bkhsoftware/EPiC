@@ -1,19 +1,34 @@
 import React, { useState, useEffect } from 'react';
 import { useUser } from '../../context/UserContext';
-import { Exercise, UserProfile, WorkoutPlan, Discipline, ExerciseType, MuscleGroup, Equipment, Difficulty } from '../../types';
+import { Exercise, UserProfile, WorkoutPlan, Discipline, ExerciseType, MuscleGroup, Equipment, Difficulty, Goal } from '../../types';
+import { MuscleGroupCategory, muscleCategories, isInCategory, getMusclesInCategory } from '../../types/workout';
 import { getExercises, getFilteredExercises } from '../../services/exerciseService';
+import { calculateExerciseIntensity, getMuscleGroupBalance, isBalancedWorkout, calculateRecoveryTime, getOptimizedWorkoutDays, calculateIntensity, filterExercisesByEquipment, getTargetMuscleGroups, calculateWorkoutDuration, optimizeWorkout, BaseWorkoutPlan, EnhancedWorkoutPlan, EnhancedWorkoutDay } from '../../utils/workoutUtils';
+
 import styles from './ProgramGenerator.module.css';
 
+console.log('ProgramGenerator file loaded');
+
 interface ProgramGeneratorProps {
-  onGeneratePlan: (plan: WorkoutPlan) => void;
+  onGeneratePlan: (plan: EnhancedWorkoutPlan) => void;
 }
 
 const ProgramGenerator: React.FC<ProgramGeneratorProps> = ({ onGeneratePlan }) => {
   const { userProfile } = useUser();
-  const [workoutPlan, setWorkoutPlan] = useState<WorkoutPlan | null>(null);
+  const [workoutPlan, setWorkoutPlan] = useState<EnhancedWorkoutPlan | null>(null);
   const [exercises, setExercises] = useState<Exercise[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    console.log('ProgramGenerator mounted');
+    console.log('Initial state:', {
+      exercises: exercises.length,
+      hasUserProfile: !!userProfile,
+      isLoading,
+      hasError: !!error
+    });
+  }, []);
 
   useEffect(() => {
     const fetchExercises = async () => {
@@ -32,8 +47,127 @@ const ProgramGenerator: React.FC<ProgramGeneratorProps> = ({ onGeneratePlan }) =
     fetchExercises();
   }, []);
 
+  // Define exercise distributions based on goals
+  const goalDistributions: Record<Goal, Partial<Record<ExerciseType, number>>> = {
+    [Goal.WeightLoss]: {
+      [ExerciseType.Cardio]: 0.4,
+      [ExerciseType.Strength]: 0.3,
+      [ExerciseType.MetabolicConditioning]: 0.2,
+      [ExerciseType.Flexibility]: 0.1
+    },
+    [Goal.MuscleGain]: {
+      [ExerciseType.Strength]: 0.7,
+      [ExerciseType.Power]: 0.1,
+      [ExerciseType.Cardio]: 0.1,
+      [ExerciseType.Flexibility]: 0.1
+    },
+    [Goal.Endurance]: {
+      [ExerciseType.Cardio]: 0.5,
+      [ExerciseType.Strength]: 0.2,
+      [ExerciseType.Endurance]: 0.2,
+      [ExerciseType.Flexibility]: 0.1
+    },
+    [Goal.Flexibility]: {
+      [ExerciseType.Flexibility]: 0.4,
+      [ExerciseType.Balance]: 0.3,
+      [ExerciseType.CoreStability]: 0.2,
+      [ExerciseType.Strength]: 0.1
+    }
+  };
+
+  const muscleGroupSplits: Record<number, MuscleGroup[][]> = {
+    2: [
+      [
+        MuscleGroup.Chest,
+        MuscleGroup.Triceps,
+        MuscleGroup.Shoulders,
+        MuscleGroup.TransverseAbdominis
+      ],
+      [
+        MuscleGroup.Back,
+        MuscleGroup.Biceps,
+        MuscleGroup.Quads,
+        MuscleGroup.Abs
+      ]
+    ],
+    3: [
+      [
+        MuscleGroup.Chest,
+        MuscleGroup.Triceps,
+        MuscleGroup.Shoulders
+      ],
+      [
+        MuscleGroup.Back,
+        MuscleGroup.Biceps
+      ],
+      [
+        MuscleGroup.Quads,
+        MuscleGroup.Hamstrings,
+        MuscleGroup.Abs
+      ]
+    ],
+    4: [
+      [
+        MuscleGroup.Chest,
+        MuscleGroup.Triceps
+      ],
+      [
+        MuscleGroup.Back,
+        MuscleGroup.Biceps
+      ],
+      [
+        MuscleGroup.Shoulders,
+        MuscleGroup.Abs,
+        MuscleGroup.Obliques
+      ],
+      [
+        MuscleGroup.Quads,
+        MuscleGroup.Hamstrings,
+        MuscleGroup.Glutes
+      ]
+    ],
+    5: [
+      [
+        MuscleGroup.Chest,
+        MuscleGroup.Triceps
+      ],
+      [
+        MuscleGroup.Back,
+        MuscleGroup.Biceps
+      ],
+      [
+        MuscleGroup.Quads,
+        MuscleGroup.Hamstrings,
+        MuscleGroup.Glutes
+      ],
+      [
+        MuscleGroup.Shoulders,
+        MuscleGroup.Forearms
+      ],
+      [
+        MuscleGroup.Abs,
+        MuscleGroup.Obliques,
+        MuscleGroup.TransverseAbdominis
+      ]
+    ]
+  };
+
+  const getEffectiveTargetMuscles = (profile: UserProfile, defaultMuscles: MuscleGroup[]): MuscleGroup[] => {
+    console.log('Getting target muscles:', {
+      userSelected: profile.targetedMuscleGroups,
+      defaultMuscles
+    });
+    
+    // Use user-selected muscles if available, otherwise use defaults
+    return profile.targetedMuscleGroups && profile.targetedMuscleGroups.length > 0
+      ? profile.targetedMuscleGroups
+      : defaultMuscles;
+  };
+
   const generateProgram = async () => {
+    console.log('Generate button clicked'); // Basic verification
     if (!userProfile) {
+      console.log('No user profile found');
       setError('Please complete your user profile first');
       return;
     }
@@ -42,107 +176,252 @@ const ProgramGenerator: React.FC<ProgramGeneratorProps> = ({ onGeneratePlan }) =
     setError(null);
 
     try {
-      const workoutDays = getWorkoutDays(userProfile.workoutDaysPerWeek);
-      const plan: WorkoutPlan = { name: `Week ${1} Plan`, days: [], week: 1 };
+      const workoutDays = getOptimizedWorkoutDays(userProfile);
+      const baseIntensity = calculateIntensity(userProfile);
+      console.log('User Profile:', userProfile);
+      console.log('Available Equipment:', userProfile.availableEquipment);
+      console.log('Difficulty Level:', userProfile.difficulty);
+      console.log('Goals:', userProfile.goals);
+      
 
-      for (const day of workoutDays) {
-        const dayExercises = await selectExercisesForDay(userProfile, exercises, plan.week);
-        plan.days.push({ dayOfWeek: day, exercises: dayExercises });
+      const plan: EnhancedWorkoutPlan = { 
+        name: `Week ${1} Plan`, 
+        days: [], 
+        week: 1,
+        intensity: baseIntensity,
+        targetMuscleGroups: getEffectiveTargetMuscles(
+          userProfile,
+          getTargetMuscleGroups(userProfile)
+        )
+      };
+
+      const availableExercises = filterExercisesByEquipment(exercises, userProfile.availableEquipment);
+      console.log('Total exercises in database:', exercises.length);
+      console.log('Available exercises after equipment filter:', availableExercises.length);
+
+      const split = muscleGroupSplits[userProfile.workoutDaysPerWeek] || muscleGroupSplits[3];
+      console.log('Selected muscle group split:', split);
+
+      // Generate workout days
+      for (const [dayIndex, day] of workoutDays.entries()) {
+        const targetMuscles = split[dayIndex % split.length];
+        console.log(`\nGenerating workout for ${day}:`);
+        console.log('Target muscles:', targetMuscles);
+
+        const dayExercises = await generateDayWorkout(
+          userProfile,
+          availableExercises,
+          targetMuscles,
+          baseIntensity,
+          plan.week,
+          dayIndex
+        );
+        
+        console.log(`Exercises selected for ${day}:`, dayExercises);
+
+        plan.days.push({ 
+          dayOfWeek: day, 
+          exercises: dayExercises,
+          targetMuscleGroups: targetMuscles,
+          totalVolume: calculateDayVolume(dayExercises)
+        });
       }
 
+      console.log('Final workout plan:', plan);
       setWorkoutPlan(plan);
       onGeneratePlan(plan);
     } catch (err) {
       setError('Failed to generate workout plan. Please try again.');
-      console.error(err);
+      console.error('Error generating workout plan:', err);
     } finally {
       setIsLoading(false);
     }
   };
 
-  const getWorkoutDays = (daysPerWeek: number): string[] => {
-    const allDays = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
-    return allDays.slice(0, daysPerWeek);
-  };
-
-  const selectExercisesForDay = async (
-    profile: UserProfile, 
-    allExercises: Exercise[], 
-    week: number
+  const generateDayWorkout = async (
+    profile: UserProfile,
+    availableExercises: Exercise[],
+    targetMuscles: MuscleGroup[],
+    baseIntensity: number,
+    week: number,
+    dayIndex: number
   ): Promise<Exercise[]> => {
-    const exercisesForDay: Exercise[] = [];
-    const usedMuscleGroups: MuscleGroup[] = [];
-   
-    // Filter exercises based on available equipment
-    const availableExercises = allExercises.filter(exercise => 
-      exercise.requiredEquipment.every((eq) => profile.availableEquipment.includes(eq))
+    console.group(`Generating workout for day ${dayIndex + 1}`);
+    console.log('Available exercises:', availableExercises.length);
+    console.log('Target muscles:', targetMuscles);
+    console.log('User difficulty:', profile.difficulty);
+    const dayExercises: Exercise[] = [];
+    const distribution = goalDistributions[profile.goals[0]];
+    const totalDuration = calculateWorkoutDuration(profile);
+    
+    // Log exercise difficulties distribution
+    const difficultyCount = availableExercises.reduce((acc, ex) => {
+      acc[ex.difficulty] = (acc[ex.difficulty] || 0) + 1;
+      return acc;
+    }, {} as Record<string, number>);
+    
+    console.log('Exercise difficulties:', difficultyCount);
+    console.groupEnd();
+
+    // Start with compound exercises for target muscles
+    const compoundExercises = selectCompoundExercises(
+      availableExercises,
+      targetMuscles,
+      profile.difficulty
     );
 
-    // Select a cardio exercise
-    const cardioExercise = await getFilteredExercises({ 
-      primaryType: ExerciseType.Cardio, 
-      difficulty: profile.difficulty as Difficulty,
-      requiredEquipment: profile.availableEquipment as Equipment[]
-    });
-    if (cardioExercise.length > 0) {
-      const selected = cardioExercise[Math.floor(Math.random() * cardioExercise.length)];
-      exercisesForDay.push(progressExercise(selected, week));
-    }
-
-    // Select strength exercises
-    const strengthExercises = await getFilteredExercises({ 
-      primaryType: ExerciseType.Strength, 
-      difficulty: profile.difficulty as Difficulty,
-      requiredEquipment: profile.availableEquipment as Equipment[]
-    });
-    for (let i = 0; i < 3 && strengthExercises.length > 0; i++) {
-      const balancedExercise = selectBalancedExercise(strengthExercises, usedMuscleGroups);
-      if (balancedExercise) {
-        exercisesForDay.push(progressExercise(balancedExercise, week));
-        usedMuscleGroups.push(balancedExercise.primaryMuscleGroup);
-        usedMuscleGroups.push(...balancedExercise.secondaryMuscleGroups);
+    // Add compound movements first
+    for (const exercise of compoundExercises) {
+      if (isBalancedWorkout(dayExercises, exercise)) {
+        const progressedExercise = calculateExerciseIntensity(
+          exercise,
+          baseIntensity,
+          week,
+          dayIndex
+        );
+        dayExercises.push(progressedExercise);
       }
     }
 
-    // Select a flexibility exercise
-    const flexibilityExercise = await getFilteredExercises({ 
-      primaryType: ExerciseType.Flexibility, 
-      difficulty: profile.difficulty as Difficulty,
-      requiredEquipment: profile.availableEquipment as Equipment[]
-    });
-    if (flexibilityExercise.length > 0) {
-      const selected = flexibilityExercise[Math.floor(Math.random() * flexibilityExercise.length)];
-      exercisesForDay.push(progressExercise(selected, week));
-    }
-
-    return exercisesForDay;
-  };
-
-  const selectBalancedExercise = (exercises: Exercise[], usedMuscleGroups: MuscleGroup[]): Exercise | null => {
-    const unusedExercises = exercises.filter(exercise => 
-      !usedMuscleGroups.includes(exercise.primaryMuscleGroup) &&
-      !exercise.secondaryMuscleGroups.some(group => usedMuscleGroups.includes(group))
+    // Add isolation exercises for remaining volume
+    const isolationExercises = selectIsolationExercises(
+      availableExercises,
+      targetMuscles,
+      profile.difficulty
     );
-    
-    if (unusedExercises.length > 0) {
-      return unusedExercises[Math.floor(Math.random() * unusedExercises.length)];
+
+    for (const exercise of isolationExercises) {
+      if (getTotalWorkoutDuration(dayExercises) >= totalDuration) break;
+      
+      if (isBalancedWorkout(dayExercises, exercise)) {
+        const progressedExercise = calculateExerciseIntensity(
+          exercise,
+          baseIntensity,
+          week,
+          dayIndex
+        );
+        dayExercises.push(progressedExercise);
+      }
     }
-    
-    return exercises[Math.floor(Math.random() * exercises.length)];
+
+    // Add cardio based on goals
+    const cardioRatio = distribution[ExerciseType.Cardio];
+    if (cardioRatio && cardioRatio > 0) {
+      const cardioExercise = await selectCardioExercise(
+        availableExercises,
+        profile,
+        cardioRatio * totalDuration
+      );
+      if (cardioExercise) {
+        dayExercises.push(cardioExercise);
+      }
+    }
+
+    // Add flexibility/mobility work
+    const mobilityExercise = selectMobilityExercise(availableExercises, targetMuscles);
+    if (mobilityExercise) {
+      dayExercises.push(mobilityExercise);
+    }
+
+    return optimizeWorkout(dayExercises, profile);
   };
 
-  const progressExercise = (exercise: Exercise, week: number): Exercise => {
-    const progressionRate = 0.05; // 5% increase per week
-    const progressedExercise = { ...exercise };
-    
-    progressedExercise.durationInMinutes = Math.round(exercise.durationInMinutes * (1 + progressionRate * (week - 1)));
-    progressedExercise.caloriesBurnedPerMinute = Math.round(exercise.caloriesBurnedPerMinute * (1 + progressionRate * (week - 1)));
-    
-    return progressedExercise;
+  const selectCompoundExercises = (
+    exercises: Exercise[],
+    targetMuscles: MuscleGroup[],
+    difficulty: Difficulty
+  ): Exercise[] => {
+    const filtered = exercises.filter(exercise => 
+      exercise.secondaryMuscleGroups.length >= 2 &&
+      (targetMuscles.includes(exercise.primaryMuscleGroup) ||
+       exercise.secondaryMuscleGroups.some(mg => targetMuscles.includes(mg))) &&
+      exercise.difficulty === difficulty
+    );
+
+    console.log('Compound exercises filter results:', {
+      total: exercises.length,
+      afterFilter: filtered.length,
+      difficulty: difficulty,
+      targetMuscles: targetMuscles
+    });
+
+    return filtered
+      .sort((a, b) => b.secondaryMuscleGroups.length - a.secondaryMuscleGroups.length)
+      .slice(0, 2);
   };
 
-  return (
-    <div>
+  const selectIsolationExercises = (
+    exercises: Exercise[],
+    targetMuscles: MuscleGroup[],
+    difficulty: Difficulty
+  ): Exercise[] => {
+    const filtered = exercises.filter(exercise => 
+      exercise.secondaryMuscleGroups.length < 2 &&
+      targetMuscles.includes(exercise.primaryMuscleGroup) &&
+      exercise.difficulty === difficulty
+    );
+
+    console.log('Isolation exercises filter results:', {
+      total: exercises.length,
+      afterFilter: filtered.length,
+      difficulty: difficulty,
+      targetMuscles: targetMuscles
+    });
+
+    return filtered
+      .sort(() => Math.random() - 0.5)
+      .slice(0, 3);
+  };
+
+  const selectCardioExercise = async (
+    exercises: Exercise[],
+    profile: UserProfile,
+    duration: number
+  ): Promise<Exercise | null> => {
+    const cardioExercises = exercises.filter(ex => 
+      ex.primaryType === ExerciseType.Cardio &&
+      ex.difficulty === profile.difficulty
+    );
+
+    if (cardioExercises.length === 0) return null;
+
+    const selected = cardioExercises[Math.floor(Math.random() * cardioExercises.length)];
+    selected.durationInMinutes = Math.round(duration);
+    return selected;
+  };
+
+  const selectMobilityExercise = (
+    exercises: Exercise[],
+    targetMuscles: MuscleGroup[]
+  ): Exercise | null => {
+    const mobilityExercises = exercises.filter(ex => 
+      ex.primaryType === ExerciseType.Flexibility &&
+      targetMuscles.includes(ex.primaryMuscleGroup)
+    );
+
+    return mobilityExercises.length > 0 
+      ? mobilityExercises[Math.floor(Math.random() * mobilityExercises.length)]
+      : null;
+  };
+
+  const getTotalWorkoutDuration = (exercises: Exercise[]): number => {
+    return exercises.reduce((total, ex) => total + ex.durationInMinutes, 0);
+  };
+
+  const calculateDayVolume = (exercises: Exercise[]): number => {
+    return exercises.reduce((total, ex) => 
+      total + (ex.durationInMinutes * ex.caloriesBurnedPerMinute), 0
+    );
+  };
+
+return (
+  <div>
+    <div id="debug" style={{ padding: '10px', margin: '10px', border: '1px solid red' }}>
+      User Profile: {userProfile ? 'Yes' : 'No'}<br />
+      Exercises Loaded: {exercises.length}<br />
+      Is Loading: {isLoading ? 'Yes' : 'No'}<br />
+      Has Error: {error ? 'Yes' : 'No'}<br />
+    </div>
       <h2>Program Generator</h2>
       {error && <div className={styles.error}>{error}</div>}
       {isLoading ? (

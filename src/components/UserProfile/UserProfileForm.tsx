@@ -5,9 +5,14 @@ import styles from './UserProfileForm.module.css';
 interface UserProfileFormProps {
   onSubmit: (profile: NewUserProfile) => void;
   initialProfile?: UserProfile;
+  isSaving?: boolean;
 }
 
-const UserProfileForm: React.FC<UserProfileFormProps> = ({ onSubmit, initialProfile }) => {
+const UserProfileForm: React.FC<UserProfileFormProps> = ({ 
+  onSubmit, 
+  initialProfile,
+  isSaving = false
+}) => {
   const [profile, setProfile] = useState<NewUserProfile>(initialProfile || {
     name: '',
     age: 0,
@@ -69,16 +74,27 @@ const UserProfileForm: React.FC<UserProfileFormProps> = ({ onSubmit, initialProf
     return Object.keys(newErrors).length === 0;
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    console.log('Form submission attempted');
     if (validateForm()) {
-      onSubmit(profile);
+      console.log('Form validation passed, submitting profile:', profile);
+      try {
+        await onSubmit(profile);
+        console.log('Profile saved successfully');
+      } catch (error) {
+        console.error('Error saving profile:', error);
+      }
+    } else {
+      console.log('Form validation failed', errors);
     }
   };
 
   const renderSelect = (name: keyof NewUserProfile, options: string[], multiple = false) => (
     <div className={styles.formGroup}>
-      <label htmlFor={name} className={styles.label}>{name.charAt(0).toUpperCase() + name.slice(1).replace(/([A-Z])/g, ' $1')}:</label>
+      <label htmlFor={name} className={styles.label}>
+        {name.charAt(0).toUpperCase() + name.slice(1).replace(/([A-Z])/g, ' $1')}:
+      </label>
       <select
         id={name}
         name={name}
@@ -89,7 +105,9 @@ const UserProfileForm: React.FC<UserProfileFormProps> = ({ onSubmit, initialProf
         className={styles.select}
       >
         {options.map(option => (
-          <option key={option} value={option}>{option.replace(/([A-Z])/g, ' $1').trim()}</option>
+          <option key={option} value={option}>
+            {option.replace(/([A-Z])/g, ' $1').trim()}
+          </option>
         ))}
       </select>
       {errors[name] && <span className={styles.error}>{errors[name]}</span>}
@@ -153,14 +171,29 @@ const UserProfileForm: React.FC<UserProfileFormProps> = ({ onSubmit, initialProf
                     checked={profile.availableEquipment.includes(equipment)}
                     onChange={handleEquipmentChange}
                   />
-                  <label htmlFor={`equipment-${equipment}`}>{equipment.replace(/([A-Z])/g, ' $1').trim()}</label>
+                  <label htmlFor={`equipment-${equipment}`}>
+                    {equipment.replace(/([A-Z])/g, ' $1').trim()}
+                  </label>
                 </div>
               ))}
             </div>
           </div>
+          <div className={styles.buttonContainer}>
+            <button 
+              type="submit"
+              className={`${styles.button} ${isSaving ? styles.loading : ''}`}
+              disabled={isSaving}
+            >
+              <span className={isSaving ? 'opacity-0' : ''}>
+                {isSaving ? 'Saving...' : 'Save Profile'}
+              </span>
+              {isSaving && (
+                <div className={styles.spinner}></div>
+              )}
+            </button>
+          </div>
         </div>
       </form>
-      <button type="submit" className={styles.button}>Save Profile</button>
     </div>
   );
 };

@@ -7,6 +7,7 @@
   --error-color: #ff6b6b;
   --input-background: #3a3f4b;
   --border-color: #4fa3d1;
+  --button-text-color: white;
 }
 
 body.dark {
@@ -18,6 +19,7 @@ body.dark {
   --error-color: #ff0000;
   --input-background: #1a1a1a;
   --border-color: #008080;
+  --button-text-color: black;
 }
 
 body {

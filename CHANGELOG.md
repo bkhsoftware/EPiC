@@ -5,6 +5,32 @@ All notable changes to the EPiC (Exercise Programmer in Code) project will be do
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.4.1] - 2024-10-25
+
+### Added
+- Unified exercise service layer for consistent data handling
+- Centralized exercise management functionality
+- Dark mode support for Exercise Programmer components
+- Debug panel for development troubleshooting
+
+### Changed
+- Refactored exercise data loading to use a single consistent approach
+- Updated exercise service to handle both local storage and data layer
+- Improved exercise manager to use the unified service layer
+- Enhanced dark mode theming with better contrast ratios
+
+### Fixed
+- Exercise loading inconsistencies between components
+- Button contrast issues in dark mode
+- Data layer initialization issues
+- Exercise filtering and loading edge cases
+
+### Technical Changes
+- Consolidated exercise loading logic into unified service
+- Implemented proper TypeScript types for exercise management
+- Added proper error handling for exercise operations
+- Enhanced data layer initialization process
+
 ## [0.4.0] - 2024-10-11
 
 ### Added

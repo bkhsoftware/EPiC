@@ -1,20 +1,49 @@
 // src/context/UserContext.tsx
 
-import React, { createContext, useContext, ReactNode } from 'react';
+import React, { createContext, useContext, useState, useEffect } from 'react';
 import { UserProfile } from '../types';
-import { useUserProfile } from '../hooks/useUserProfile';
+import { dbService } from '../services/IndexedDBService';
 
 interface UserContextType {
   userProfile: UserProfile | null;
-  saveUserProfile: (profile: UserProfile) => Promise<UserProfile>;
+  saveUserProfile: (profile: UserProfile) => Promise<void>;
   isLoading: boolean;
   error: Error | null;
 }
 
-export const UserContext = createContext<UserContextType | undefined>(undefined);
+const UserContext = createContext<UserContextType | undefined>(undefined);
 
-export const UserProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
-  const { user: userProfile, loading: isLoading, error, updateUser: saveUserProfile } = useUserProfile();
+export const UserProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const [userProfile, setUserProfile] = useState<UserProfile | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState<Error | null>(null);
+
+  useEffect(() => {
+    const initializeDB = async () => {
+      try {
+        await dbService.initialize();
+        const savedProfile = await dbService.get<UserProfile>('userProfile', 'current');
+        if (savedProfile) {
+          setUserProfile(savedProfile);
+        }
+      } catch (err) {
+        setError(err instanceof Error ? err : new Error('Failed to load user profile'));
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
+    initializeDB();
+  }, []);
+
+  const saveUserProfile = async (profile: UserProfile) => {
+    try {
+      await dbService.put('userProfile', profile, 'current');
+      setUserProfile(profile);
+    } catch (err) {
+      throw err instanceof Error ? err : new Error('Failed to save user profile');
+    }
+  };
 
   return (
     <UserContext.Provider value={{ userProfile, saveUserProfile, isLoading, error }}>

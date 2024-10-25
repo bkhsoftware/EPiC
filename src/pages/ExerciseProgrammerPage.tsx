@@ -4,6 +4,7 @@ import ProgramGenerator from '../components/ExerciseProgrammer/ProgramGenerator'
 import WorkoutPlanManager from '../components/ExerciseProgrammer/WorkoutPlanManager';
 import { WorkoutPlan } from '../types';
 import styles from './ExerciseProgrammerPage.module.css';
+import ErrorBoundary from '../components/common/ErrorBoundary';
 
 const ExerciseProgrammerPage: React.FC = () => {
   const { userProfile, isLoading, error } = useUser();
@@ -13,49 +14,17 @@ const ExerciseProgrammerPage: React.FC = () => {
     setWorkoutPlan(plan);
   };
 
-  const handleLoadPlan = (plan: WorkoutPlan) => {
-    setWorkoutPlan(plan);
-  };
-
-  if (isLoading) {
-    return <div>Loading user profile...</div>;
-  }
-
-  if (error) {
-    return <div>Error: {error.message}</div>;
-  }
-
   return (
     <div className={styles.container}>
-      <h2>Exercise Programmer</h2>
       {userProfile ? (
         <>
-          <ProgramGenerator onGeneratePlan={handleGeneratePlan} />
-          {workoutPlan && (
-            <div className={styles.workoutPlan}>
-              <h3>Your Workout Plan - Week {workoutPlan.week}</h3>
-              {workoutPlan.days.map((day, index) => (
-                <div key={index} className={styles.workoutDay}>
-                  <h4>{day.dayOfWeek}</h4>
-                  <ul>
-                    {day.exercises.map((exercise, eIndex) => (
-                      <li key={eIndex} className={styles.exercise}>
-                        <strong>{exercise.name}</strong> - {exercise.description}
-                        <br />
-                        Duration: {exercise.durationInMinutes} minutes
-                        <br />
-                        Calories Burned: {exercise.caloriesBurnedPerMinute * exercise.durationInMinutes}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
-          )}
-          <WorkoutPlanManager 
-            currentPlan={workoutPlan}
-            onLoadPlan={handleLoadPlan} 
-          />
+          <ErrorBoundary>
+            <ProgramGenerator onGeneratePlan={handleGeneratePlan} />
+            <WorkoutPlanManager 
+              currentPlan={workoutPlan}
+              onLoadPlan={handleGeneratePlan} 
+            />
+          </ErrorBoundary>
         </>
       ) : (
         <p>Please complete your user profile to generate a workout plan.</p>

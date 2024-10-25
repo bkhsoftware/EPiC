@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Exercise, NewExercise } from '../../types';
-import { getAllExercises } from '../../data/exercises';
-import { saveExercisesToLocalStorage, loadExercisesFromLocalStorage } from '../../utils/localStorage';
+import { getExercises, addExercise, updateExercise, deleteExercise } from '../../services/exerciseService';
 import ExerciseForm from './ExerciseForm';
 import ExerciseList from './ExerciseList';
 import ExerciseView from './ExerciseView';
@@ -40,9 +39,17 @@ const ExerciseManager: React.FC<ExerciseManagerProps> = ({ showPreviews }) => {
   const [exerciseToDelete, setExerciseToDelete] = useState<Exercise | null>(null);
 
   useEffect(() => {
-    const loadedExercises = getAllExercises();
-    setExercises(loadedExercises);
-    saveExercisesToLocalStorage(loadedExercises);
+    const loadExercises = async () => {
+      try {
+        const loadedExercises = await getExercises();
+        console.log('Loaded exercises:', loadedExercises.length); // Debug log
+        setExercises(loadedExercises);
+      } catch (error) {
+        console.error('Failed to load exercises:', error);
+      }
+    };
+    
+    loadExercises();
   }, []);
 
   useEffect(() => {
@@ -63,15 +70,13 @@ const ExerciseManager: React.FC<ExerciseManagerProps> = ({ showPreviews }) => {
     setCurrentPage(1);
   };
 
-  const handleAddExercise = (exercise: NewExercise) => {
-    const newExercise: Exercise = {
-      ...exercise,
-      id: Date.now().toString(), // Generate a temporary ID
-    };
-    const updatedExercises = [...exercises, newExercise];
-    setExercises(updatedExercises);
-    saveExercisesToLocalStorage(updatedExercises);
-    setIsAddingExercise(false);
+  const handleAddExercise = async (exercise: NewExercise) => {
+    try {
+      const newExercise = await addExercise(exercise as Exercise);
+      setExercises(prev => [...prev, newExercise]);
+    } catch (error) {
+      console.error('Failed to add exercise:', error);
+    }
   };
 
   const handleEditExercise = (exercise: Exercise) => {
@@ -84,17 +89,22 @@ const ExerciseManager: React.FC<ExerciseManagerProps> = ({ showPreviews }) => {
     setIsViewModalOpen(true);
   };
 
-  const handleUpdateExercise = (id: string, updatedExercise: NewExercise) => {
-    const updatedExercises = exercises.map(e => e.id === id ? { ...updatedExercise, id } : e);
-    setExercises(updatedExercises);
-    saveExercisesToLocalStorage(updatedExercises);
-    setSelectedExercise(null);
+  const handleUpdateExercise = async (id: string, updatedExercise: NewExercise) => {
+    try {
+      const updated = await updateExercise(id, updatedExercise);
+      setExercises(prev => prev.map(e => e.id === id ? updated : e));
+    } catch (error) {
+      console.error('Failed to update exercise:', error);
+    }
   };
 
-  const handleDeleteExercise = (id: string) => {
-    const updatedExercises = exercises.filter(e => e.id !== id);
-    setExercises(updatedExercises);
-    saveExercisesToLocalStorage(updatedExercises);
+  const handleDeleteExercise = async (id: string) => {
+    try {
+      await deleteExercise(id);
+      setExercises(prev => prev.filter(e => e.id !== id));
+    } catch (error) {
+      console.error('Failed to delete exercise:', error);
+    }
   };
 
   const handleDeleteClick = (exercise: Exercise) => {

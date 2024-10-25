@@ -166,6 +166,11 @@ export interface UserProfile {
   limitations: string[];
   workoutDaysPerWeek: number;
   availableEquipment: string[];
+  targetedMuscleGroups?: MuscleGroup[];
+}
+
+export interface UserProfileFormState extends UserProfile {
+  targetedMuscleGroups: MuscleGroup[]; // Make it required in form
 }
 
 export interface Variation {
@@ -200,6 +205,8 @@ export interface Exercise {
 export interface WorkoutDay {
   dayOfWeek: string;
   exercises: Exercise[];
+  targetMuscleGroups: MuscleGroup[];
+  totalVolume: number;
 }
 
 export interface WorkoutPlan {
@@ -207,6 +214,8 @@ export interface WorkoutPlan {
   name: string;
   days: WorkoutDay[];
   week: number;
+  intensity: number;
+  targetMuscleGroups: MuscleGroup[];
 }
 
 export interface FilterOptions {
