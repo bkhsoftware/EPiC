@@ -1,0 +1,34 @@
+{
+  "@context": "https://schema.org/",
+  "@type": "ExerciseAction",
+  "id": "pull-up-bodyweights",
+  "name": "Pull-Up",
+  "description": "An upper body exercise targeting the back and biceps, involving pulling oneself up to a bar.",
+  "discipline": "Bodyweights-Calisthenics",
+  "primaryType": "Strength",
+  "secondaryTypes": ["Endurance"],
+  "primaryMuscleGroup": "Latissimus Dorsi",
+  "secondaryMuscleGroups": ["Biceps", "Forearms"],
+  "requiredEquipment": ["Pull-Up Bar"],
+  "difficulty": "Intermediate",
+  "instructions": [
+    "Step 1: Grip the pull-up bar with palms facing away, hands shoulder-width apart.",
+    "Step 2: Hang with arms fully extended, engage core, and pull yourself up until chin is above the bar.",
+    "Step 3: Lower yourself back to the starting position and repeat."
+  ],
+  "durationInMinutes": 1,
+  "caloriesBurnedPerMinute": 10,
+  "wikiLink": "https://en.wikipedia.org/wiki/Pull-up_(exercise)",
+  "videoUrl": "https://www.youtube.com/watch?v=eGo4IYlbE5g",
+  "imageUrl": "https://example.com/pull_up.jpg",
+  "benefits": [
+    "Builds upper body strength",
+    "Engages core and improves grip strength"
+  ],
+  "tags": ["UpperBody", "Strength", "Back"],
+  "safetyConsiderations": [
+    "Avoid jerking motions to reduce shoulder strain.",
+    "Engage core to stabilize during the movement."
+  ]
+}
+

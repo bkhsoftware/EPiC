@@ -1,0 +1,89 @@
+/* src/components/ExerciseProgrammer/WorkoutDisplay.module.css */
+
+.workoutDisplay {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  color: var(--text-color);
+}
+
+.title {
+  color: #61dafb;
+  margin-bottom: 24px;
+  font-size: 1.5rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.grid {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+
+.dayCard {
+  background-color: #282c34;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 16px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.dayTitle {
+  color: #61dafb;
+  font-size: 1.2rem;
+  font-weight: 600;
+  padding-bottom: 8px;
+  margin-bottom: 16px;
+  border-bottom: 2px solid var(--border-color);
+}
+
+.exerciseList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  space-y: 12px;
+}
+
+.exerciseItem {
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  padding: 12px;
+  margin-bottom: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.exerciseItem:hover {
+  background-color: rgba(97, 218, 251, 0.1);
+  transform: translateY(-2px);
+}
+
+.exerciseName {
+  color: #e0e0e0;
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+
+.exerciseDetails {
+  color: #a0a0a0;
+  font-size: 0.9rem;
+}
+
+.targetMuscles {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-color);
+  color: #a0a0a0;
+  font-size: 0.9rem;
+}
+
+.intensity {
+  text-align: center;
+  margin-top: 24px;
+  padding: 12px;
+  background-color: rgba(97, 218, 251, 0.1);
+  border-radius: 6px;
+  color: #61dafb;
+}

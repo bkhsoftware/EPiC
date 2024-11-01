@@ -6,13 +6,94 @@ import ExerciseList from './ExerciseList';
 import ExerciseView from './ExerciseView';
 import Pagination from './Pagination';
 import SearchFilter, { FilterOptions } from './SearchFilter';
-import Modal from './Modal';
+import Modal from '../common/Modal';
 import ConfirmationDialog from './ConfirmationDialog';
 import styles from './ExerciseManager.module.css';
 
 interface ExerciseManagerProps {
   showPreviews: boolean;
 }
+
+export const filterExercises = (exercises: Exercise[], filters: FilterOptions, searchTerm: string = ''): Exercise[] => {
+  console.log('Filtering exercises:', { 
+    totalExercises: exercises.length,
+    filters,
+    searchTerm,
+    sampleExercise: exercises[0] // Log first exercise for reference
+  });
+
+  const filtered = exercises.filter(exercise => {
+    // Log matching process for first few exercises
+    const shouldLog = exercises.indexOf(exercise) < 3;
+    if (shouldLog) {
+      console.log('Checking exercise:', {
+        name: exercise.name,
+        difficulty: exercise.difficulty,
+        discipline: exercise.discipline,
+        primaryType: exercise.primaryType,
+        primaryMuscleGroup: exercise.primaryMuscleGroup,
+        equipment: exercise.requiredEquipment
+      });
+    }
+
+    // Search term filter
+    if (searchTerm) {
+      const searchLower = searchTerm.toLowerCase();
+      const matchesSearch = 
+        exercise.name.toLowerCase().includes(searchLower) ||
+        exercise.description.toLowerCase().includes(searchLower);
+      
+      if (!matchesSearch) {
+        if (shouldLog) console.log('Failed search term match');
+        return false;
+      }
+    }
+
+    // Check each filter
+    if (filters.difficulty && exercise.difficulty.toLowerCase() !== filters.difficulty.toLowerCase()) {
+      if (shouldLog) console.log('Failed difficulty match');
+      return false;
+    }
+
+    if (filters.discipline && exercise.discipline.toLowerCase() !== filters.discipline.toLowerCase()) {
+      if (shouldLog) console.log('Failed discipline match');
+      return false;
+    }
+
+    if (filters.primaryType && exercise.primaryType.toLowerCase() !== filters.primaryType.toLowerCase()) {
+      if (shouldLog) console.log('Failed primaryType match');
+      return false;
+    }
+
+    if (filters.primaryMuscleGroup && 
+        exercise.primaryMuscleGroup.toLowerCase() !== filters.primaryMuscleGroup.toLowerCase()) {
+      if (shouldLog) console.log('Failed primaryMuscleGroup match');
+      return false;
+    }
+
+    if (filters.equipment && filters.equipment.length > 0) {
+      const hasAllEquipment = filters.equipment.every(eq =>
+        exercise.requiredEquipment.some(exerciseEq => 
+          exerciseEq.toLowerCase() === eq.toLowerCase()
+        )
+      );
+      if (!hasAllEquipment) {
+        if (shouldLog) console.log('Failed equipment match');
+        return false;
+      }
+    }
+
+    if (shouldLog) console.log('Exercise passed all filters');
+    return true;
+  });
+
+  console.log('Filter results:', {
+    matchingExercises: filtered.length,
+    firstMatch: filtered[0]
+  });
+
+  return filtered;
+};
 
 const ExerciseManager: React.FC<ExerciseManagerProps> = ({ showPreviews }) => {
   const [exercises, setExercises] = useState<Exercise[]>([]);
@@ -53,22 +134,9 @@ const ExerciseManager: React.FC<ExerciseManagerProps> = ({ showPreviews }) => {
   }, []);
 
   useEffect(() => {
-    filterExercises();
-  }, [exercises, searchTerm, filterOptions]);
-
-  const filterExercises = () => {
-    const filtered = exercises.filter(exercise => 
-      (exercise.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-       exercise.description.toLowerCase().includes(searchTerm.toLowerCase())) &&
-      (!filterOptions.difficulty || exercise.difficulty === filterOptions.difficulty) &&
-      (!filterOptions.discipline || exercise.discipline === filterOptions.discipline) &&
-      (!filterOptions.primaryType || exercise.primaryType === filterOptions.primaryType) &&
-      (!filterOptions.primaryMuscleGroup || exercise.primaryMuscleGroup === filterOptions.primaryMuscleGroup) &&
-      (filterOptions.equipment.length === 0 || filterOptions.equipment.every(eq => exercise.requiredEquipment.includes(eq)))
-    );
+    const filtered = filterExercises(exercises, filterOptions, searchTerm);
     setFilteredExercises(filtered);
-    setCurrentPage(1);
-  };
+  }, [exercises, searchTerm, filterOptions]);
 
   const handleAddExercise = async (exercise: NewExercise) => {
     try {

@@ -1,0 +1,34 @@
+{
+  "@context": "https://schema.org/",
+  "@type": "ExerciseAction",
+  "id": "jump-rope-beginner",
+  "name": "Jump Rope",
+  "description": "A classic cardiovascular exercise involving rhythmic jumping over a rope for endurance and coordination.",
+  "discipline": "Cardio",
+  "primaryType": "Cardio",
+  "secondaryTypes": ["Agility", "Coordination"],
+  "primaryMuscleGroup": "FullBody",
+  "secondaryMuscleGroups": ["Calves", "Shoulders", "Core"],
+  "requiredEquipment": ["Jump Rope"],
+  "difficulty": "Beginner",
+  "instructions": [
+    "Step 1: Hold the rope handles and stand with feet together.",
+    "Step 2: Swing the rope over your head and jump as it passes under your feet.",
+    "Step 3: Maintain a steady rhythm for the desired duration."
+  ],
+  "durationInMinutes": 5,
+  "caloriesBurnedPerMinute": 12,
+  "wikiLink": "https://en.wikipedia.org/wiki/Skipping_rope",
+  "videoUrl": "https://www.youtube.com/watch?v=4zxbZTJ_Y2g",
+  "imageUrl": "https://example.com/jump_rope.jpg",
+  "benefits": [
+    "Boosts cardiovascular endurance",
+    "Enhances agility and coordination"
+  ],
+  "tags": ["Cardio", "Coordination", "FullBody"],
+  "safetyConsiderations": [
+    "Jump on a soft surface to avoid joint strain.",
+    "Maintain a light bounce to reduce impact."
+  ]
+}
+

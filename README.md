@@ -72,6 +72,158 @@ EPiC is evolving to prepare for potential integration with CosmicSyncCore, a P2P
    ```
 2. Open your web browser and navigate to `http://localhost:3000`.
 
+### File and folder tree
+.
+├── CHANGELOG.md
+├── docs
+├── LICENSE.md
+├── package.json
+├── package-lock.json
+├── public
+│   ├── app-icons
+│   ├── index.html
+│   ├── locales
+│   │   ├── en
+│   │   │   └── translation.json
+│   │   ├── es
+│   │   │   └── translation.json
+│   │   └── sv
+│   │       └── translation.json
+│   ├── manifest.json
+│   └── robots.txt
+├── README.md
+├── service-worker.js
+├── src
+│   ├── App.css
+│   ├── App.tsx
+│   ├── assets
+│   │   └── favicon.ico
+│   ├── components
+│   │   ├── common
+│   │   │   ├── ErrorBoundary.tsx
+│   │   │   └── Toast
+│   │   │       └── Toast.tsx
+│   │   ├── ExerciseManager
+│   │   │   ├── ConfirmationDialog.module.css
+│   │   │   ├── ConfirmationDialog.tsx
+│   │   │   ├── ExerciseForm.module.css
+│   │   │   ├── ExerciseForm.tsx
+│   │   │   ├── ExerciseList.module.css
+│   │   │   ├── ExerciseList.tsx
+│   │   │   ├── ExerciseManager.module.css
+│   │   │   ├── ExerciseManager.tsx
+│   │   │   ├── ExerciseView.module.css
+│   │   │   ├── ExerciseView.tsx
+│   │   │   ├── ImagePreview.module.css
+│   │   │   ├── ImagePreview.tsx
+│   │   │   ├── Modal.module.css
+│   │   │   ├── Modal.tsx
+│   │   │   ├── Pagination.module.css
+│   │   │   ├── Pagination.tsx
+│   │   │   ├── SearchFilter.module.css
+│   │   │   ├── SearchFilter.tsx
+│   │   │   ├── TagInput.module.css
+│   │   │   ├── TagInput.tsx
+│   │   │   ├── VideoPreview.module.css
+│   │   │   └── VideoPreview.tsx
+│   │   ├── ExerciseProgrammer
+│   │   │   ├── ProgramGenerator.module.css
+│   │   │   ├── ProgramGenerator.tsx
+│   │   │   ├── WorkoutPlanManager.module.css
+│   │   │   └── WorkoutPlanManager.tsx
+│   │   ├── Settings
+│   │   │   ├── Settings.module.css
+│   │   │   └── Settings.tsx
+│   │   └── UserProfile
+│   │       ├── UserProfileForm.module.css
+│   │       └── UserProfileForm.tsx
+│   ├── context
+│   │   ├── ThemeContext.tsx
+│   │   └── UserContext.tsx
+│   ├── css
+│   │   ├── cssdesktop.css
+│   │   ├── cssmobile.css
+│   │   ├── csstablet.css
+│   │   ├── old styles.css
+│   │   └── styles.css
+│   ├── data
+│   │   ├── exercises
+│   │   │   ├── ...
+│   │   │   ...
+│   │   └── generate_imports.py
+│   ├── hooks
+│   │   └── useUserProfile.ts
+│   ├── html
+│   │   ├── exercise-manager.html
+│   │   ├── index.html
+│   │   └── offline.html
+│   ├── i18n.ts
+│   ├── index.css
+│   ├── index.tsx
+│   ├── js
+│   │   ├── app.js
+│   │   ├── cache.js
+│   │   ├── database.js
+│   │   ├── databaseOperations.js
+│   │   ├── dataManagement.js
+│   │   ├── exercise-manager.js
+│   │   ├── exerciseOperations.js
+│   │   ├── filters.js
+│   │   ├── i18n.js
+│   │   ├── serviceWorkerManager.js
+│   │   ├── state.js
+│   │   ├── ui.js
+│   │   └── utils.js
+│   ├── models
+│   │   └── modelDefinitions.ts
+│   ├── pages
+│   │   ├── ExerciseManagerPage.module.css
+│   │   ├── ExerciseManagerPage.tsx
+│   │   ├── ExerciseProgrammerPage.module.css
+│   │   ├── ExerciseProgrammerPage.tsx
+│   │   ├── UserProfile.module.css
+│   │   └── UserProfilePage.tsx
+│   ├── react-app-env.d.ts
+│   ├── reportWebVitals.ts
+│   ├── services
+│   │   ├── dataLayer.ts
+│   │   ├── exerciseService.ts
+│   │   ├── IndexedDBService.ts
+│   │   └── userService.ts
+│   ├── serviceWorkerRegistration.ts
+│   ├── service-worker.ts
+│   ├── setupTests.ts
+│   ├── __tests__
+│   │   ├── components
+│   │   │   ├── ExerciseManager
+│   │   │   │   ├── ExerciseForm.test.tsx
+│   │   │   │   ├── ExerciseList.test.tsx
+│   │   │   │   ├── ExerciseManager.test.tsx
+│   │   │   │   ├── Pagination.test.tsx
+│   │   │   │   └── SearchFilter.test.tsx
+│   │   │   ├── ExerciseProgrammer
+│   │   │   │   ├── ProgramGenerator.test.tsx
+│   │   │   │   └── WorkoutPlanManager.test.tsx
+│   │   │   └── UserProfile
+│   │   │       └── UserProfileForm.test.tsx
+│   │   ├── context
+│   │   │   └── UserContext.test.tsx
+│   │   ├── hooks
+│   │   │   └── useUserProfile.test.ts
+│   │   └── integration
+│   │       └── ExerciseManager.test.tsx
+│   ├── theme.css
+│   ├── types
+│   │   ├── index.ts
+│   │   └── workout.ts
+│   └── utils
+│       ├── localStorage.ts
+│       └── workoutUtils.ts
+├── temp
+├── tsconfig.json
+└── updated-readme.md
+
+
 ## Usage
 
 1. Open the app in your web browser or install it as a PWA.

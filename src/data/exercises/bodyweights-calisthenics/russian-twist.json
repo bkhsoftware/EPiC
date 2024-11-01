@@ -1,0 +1,34 @@
+{
+  "@context": "https://schema.org/",
+  "@type": "ExerciseAction",
+  "id": "russian-twist-intermediate",
+  "name": "Russian Twist",
+  "description": "A core exercise targeting the obliques by twisting the torso from side to side while seated.",
+  "discipline": "Bodyweights-Calisthenics",
+  "primaryType": "Core",
+  "secondaryTypes": ["Strength"],
+  "primaryMuscleGroup": "Obliques",
+  "secondaryMuscleGroups": ["Core", "LowerBack"],
+  "requiredEquipment": ["None"],
+  "difficulty": "Intermediate",
+  "instructions": [
+    "Step 1: Sit on the floor with knees bent and feet slightly elevated.",
+    "Step 2: Lean back slightly and rotate your torso from side to side, touching the floor beside your hip with each rotation.",
+    "Step 3: Repeat while keeping core engaged."
+  ],
+  "durationInMinutes": 2,
+  "caloriesBurnedPerMinute": 6,
+  "wikiLink": "https://en.wikipedia.org/wiki/Russian_twist",
+  "videoUrl": "https://www.youtube.com/watch?v=NeAtimSCxsM",
+  "imageUrl": "https://example.com/russian_twist.jpg",
+  "benefits": [
+    "Strengthens obliques",
+    "Improves core stability"
+  ],
+  "tags": ["Core", "Bodyweight", "Obliques"],
+  "safetyConsiderations": [
+    "Keep spine neutral to avoid lower back strain.",
+    "Avoid excessive twisting if you have back issues."
+  ]
+}
+

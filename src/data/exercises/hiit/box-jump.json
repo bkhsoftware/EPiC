@@ -1,0 +1,34 @@
+{
+  "@context": "https://schema.org/",
+  "@type": "ExerciseAction",
+  "id": "box-jump-hiit",
+  "name": "Box Jump",
+  "description": "A plyometric exercise involving jumping onto a raised platform to build explosive power and agility.",
+  "discipline": "HIIT",
+  "primaryType": "Power",
+  "secondaryTypes": ["Agility"],
+  "primaryMuscleGroup": "Quadriceps",
+  "secondaryMuscleGroups": ["Glutes", "Calves"],
+  "requiredEquipment": ["Box or Platform"],
+  "difficulty": "Intermediate",
+  "instructions": [
+    "Step 1: Stand facing a box with feet shoulder-width apart.",
+    "Step 2: Bend knees slightly, swing arms back, and jump onto the box, landing softly with both feet.",
+    "Step 3: Stand fully on the box, then step down carefully."
+  ],
+  "durationInMinutes": 1,
+  "caloriesBurnedPerMinute": 12,
+  "wikiLink": "https://en.wikipedia.org/wiki/Box_jump",
+  "videoUrl": "https://www.youtube.com/watch?v=NBY9z6XmYyk",
+  "imageUrl": "https://example.com/box_jump.jpg",
+  "benefits": [
+    "Improves explosive power and speed",
+    "Increases agility and balance"
+  ],
+  "tags": ["Power", "LowerBody", "Agility"],
+  "safetyConsiderations": [
+    "Ensure a stable platform to jump on.",
+    "Land softly to reduce impact on joints."
+  ]
+}
+

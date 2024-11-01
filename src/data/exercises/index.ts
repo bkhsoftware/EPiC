@@ -17,20 +17,20 @@ const parseExercise = (exercise: any): Exercise => ({
 type ExerciseCategory = 'agility-speed' | 'balance-stability' | 'bodyweights-calisthenics' | 'boxing-kickboxing' | 'cardio' | 'climbing' | 'dance' | 'endurance' | 'gymnastics' | 'hiit' | 'kettlebell' | 'kids' | 'martial-arts' | 'weightlifting';
 
 const exerciseFiles: Record<ExerciseCategory, string[]> = {
-  'agility-speed': ['high-knees-ladder-drill'],
-  'balance-stability': ['bosu-ball-squats'],
-  'bodyweights-calisthenics': ['planche', 'one-arm-handstand', 'plank', 'pistol-squat', 'back-lever', 'modified-push-up', 'planche-push-up', 'muscle-up', 'handstand-push-up', 'human-flag', 'planche-hold', 'bodyweight-squat'],
-  'boxing-kickboxing': ['jab'],
-  cardio: ['running', 'sprint-intervals'],
+  'agility-speed': ['high-knees-ladder-drill', 'box-jumps'],
+  'balance-stability': ['bosu-ball-squats', 'single-leg-romanian-deadlift'],
+  'bodyweights-calisthenics': ['planche', 'one-arm-handstand', 'plank', 'pistol-squat', 'back-lever', 'modified-push-up', 'planche-push-up', 'muscle-up', 'handstand-push-up', 'human-flag', 'planche-hold', 'bodyweight-squat', 'plank-to-pushup', 'russian-twist', 'bicycle-crunches', 'pull-up', 'dead-bug'],
+  'boxing-kickboxing': ['jab', 'hook-punch'],
+  cardio: ['running', 'sprint-intervals','battle-rope-slam','jump-rope'],
   climbing: ['wrist-rotations'],
   dance: ['basic-zumba-step'],
   endurance: ['butterfly-stroke'],
   gymnastics: ['forward-roll', 'iron-cross'],
-  hiit: ['burpees'],
+  hiit: ['burpees','mountain-climbers','box-jump'],
   kettlebell: ['kettlebell-swing'],
   kids: ['bear-crawls', 'crab-walks', 'jumping-jacks'],
   'martial-arts': ['capoeira-au'],
-  weightlifting: ['barbell-back-squat', 'bulgarian-split-squat', 'barbell-deadlift', 'barbell-bench-press']
+  weightlifting: ['barbell-back-squat', 'bulgarian-split-squat', 'barbell-deadlift', 'barbell-bench-press','dumbbell-overhead-press','goblet-squat','farmers-carry','overhead-tricep-extension']
 };
 
 const loadExercises = (): Exercise[] => {

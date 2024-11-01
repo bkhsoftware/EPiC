@@ -107,17 +107,6 @@ export const calculateRecoveryTime = (
   return Math.round(baseRecoveryHours * muscleGroupModifier * intensity);
 };
 
-export const filterExercisesByEquipment = (
-  exercises: Exercise[],
-  availableEquipment: string[]
-): Exercise[] => {
-  return exercises.filter(exercise => 
-    exercise.requiredEquipment.every(eq => 
-      availableEquipment.includes(eq) || eq === Equipment.None
-    )
-  );
-};
-
 export const getMuscleGroupBalance = (exercises: Exercise[]): Record<MuscleGroup, number> => {
   const balance: Record<MuscleGroup, number> = Object.values(MuscleGroup).reduce(
     (acc, group) => ({ ...acc, [group]: 0 }),
@@ -132,6 +121,33 @@ export const getMuscleGroupBalance = (exercises: Exercise[]): Record<MuscleGroup
   });
 
   return balance;
+};
+
+export const filterExercisesByEquipment = (exercises: Exercise[], availableEquipment: string[]): Exercise[] => {
+  // Convert string equipment to Equipment enum values
+  const equipmentEnumValues = availableEquipment.map(eq => {
+    // Try to find matching enum value (case-insensitive)
+    const enumValue = Object.values(Equipment).find(
+      enumEq => enumEq.toLowerCase() === eq.toLowerCase()
+    );
+    return enumValue || Equipment.None;
+  });
+
+  if (!equipmentEnumValues.length || equipmentEnumValues.includes(Equipment.None)) {
+    return exercises; // Return all exercises if no equipment specified or 'none' is included
+  }
+  
+  return exercises.filter(exercise => {
+    // Convert exercise equipment to enum values as well
+    const exerciseEquipment = exercise.requiredEquipment.map(eq => {
+      const enumValue = Object.values(Equipment).find(
+        enumEq => enumEq.toLowerCase() === eq.toLowerCase()
+      );
+      return enumValue || Equipment.None;
+    });
+
+    return exerciseEquipment.every(eq => equipmentEnumValues.includes(eq));
+  });
 };
 
 export const isBalancedWorkout = (

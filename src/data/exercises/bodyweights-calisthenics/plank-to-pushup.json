@@ -1,0 +1,54 @@
+{
+  "@context": "https://schema.org/",
+  "@type": "ExerciseAction",
+  "id": "plank-to-push-up-beginner",
+  "name": "Plank to Push-Up",
+  "description": "A core and upper body exercise that transitions between a plank and a push-up position, building strength and stability.",
+  "discipline": "Bodyweights-Calisthenics",
+  "primaryType": "Strength",
+  "secondaryTypes": ["Endurance", "CoreStability"],
+  "primaryMuscleGroup": "Core",
+  "secondaryMuscleGroups": ["Shoulders", "Triceps", "Chest"],
+  "requiredEquipment": ["None"],
+  "difficulty": "Beginner",
+  "instructions": [
+    "Step 1: Start in a forearm plank position with elbows directly under shoulders.",
+    "Step 2: Push up one arm at a time into a high plank position.",
+    "Step 3: Lower back down one arm at a time to the forearm plank position and repeat."
+  ],
+  "durationInMinutes": 2,
+  "caloriesBurnedPerMinute": 7,
+  "wikiLink": "https://en.wikipedia.org/wiki/Plank_(exercise)",
+  "videoUrl": "https://www.youtube.com/watch?v=kQ_Y2T7tfmY",
+  "imageUrl": "https://example.com/plank_to_pushup.jpg",
+  "benefits": [
+    "Strengthens core stability",
+    "Improves shoulder endurance"
+  ],
+  "variations": [
+    {
+      "name": "Knee Plank to Push-Up",
+      "description": "An easier variation on the knees for beginners."
+    }
+  ],
+  "tags": ["Core", "UpperBody", "Stability"],
+  "createdBy": "admin",
+  "dateCreated": "2024-10-27T08:30:00Z",
+  "dateModified": "2024-10-27T08:30:00Z",
+  "version": "1.0",
+  "references": [
+    {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/25874426/",
+      "description": "Study on plank variations and core engagement."
+    }
+  ],
+  "metrics": {
+    "popularity": 90,
+    "effectivenessRating": 4.8
+  },
+  "safetyConsiderations": [
+    "Keep core tight to avoid hip sagging.",
+    "Avoid locking elbows fully to protect joints."
+  ]
+}
+

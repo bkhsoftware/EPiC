@@ -1,0 +1,54 @@
+{
+  "@context": "https://schema.org/",
+  "@type": "ExerciseAction",
+  "id": "battle-rope-slam-beginner",
+  "name": "Battle Rope Slam",
+  "description": "A dynamic, full-body exercise using heavy ropes to improve cardiovascular endurance, power, and core stability.",
+  "discipline": "Cardio",
+  "primaryType": "Cardio",
+  "secondaryTypes": ["Power", "Endurance"],
+  "primaryMuscleGroup": "FullBody",
+  "secondaryMuscleGroups": ["Shoulders", "Core", "Forearms"],
+  "requiredEquipment": ["Battle Ropes"],
+  "difficulty": "Beginner",
+  "instructions": [
+    "Step 1: Stand with feet shoulder-width apart and hold the battle ropes with both hands.",
+    "Step 2: Lift the ropes overhead, then slam them down powerfully onto the ground.",
+    "Step 3: Repeat in quick succession for the desired duration."
+  ],
+  "durationInMinutes": 1,
+  "caloriesBurnedPerMinute": 12,
+  "wikiLink": "https://en.wikipedia.org/wiki/Battle_rope_training",
+  "videoUrl": "https://www.youtube.com/watch?v=3zZk0nq2spQ",
+  "imageUrl": "https://example.com/battle_rope_slam.jpg",
+  "benefits": [
+    "Increases cardiovascular fitness",
+    "Builds upper body power"
+  ],
+  "variations": [
+    {
+      "name": "Double Rope Wave",
+      "description": "A less explosive variation where each arm alternates creating a wave with the rope."
+    }
+  ],
+  "tags": ["UpperBody", "ExplosiveMovement", "Endurance"],
+  "createdBy": "admin",
+  "dateCreated": "2024-10-27T08:15:00Z",
+  "dateModified": "2024-10-27T08:15:00Z",
+  "version": "1.0",
+  "references": [
+    {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30167590/",
+      "description": "Study on the metabolic effects of battle rope training."
+    }
+  ],
+  "metrics": {
+    "popularity": 82,
+    "effectivenessRating": 4.6
+  },
+  "safetyConsiderations": [
+    "Avoid slamming with full extension to protect shoulder joints.",
+    "Ensure proper stance to prevent lower back strain."
+  ]
+}
+

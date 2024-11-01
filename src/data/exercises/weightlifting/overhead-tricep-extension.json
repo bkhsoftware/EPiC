@@ -1,0 +1,34 @@
+{
+  "@context": "https://schema.org/",
+  "@type": "ExerciseAction",
+  "id": "overhead-tricep-extension-weightlifting",
+  "name": "Overhead Tricep Extension",
+  "description": "An isolation exercise that targets the triceps by lifting a weight overhead and extending the arms upward.",
+  "discipline": "Weightlifting",
+  "primaryType": "Strength",
+  "secondaryTypes": ["Endurance"],
+  "primaryMuscleGroup": "Triceps",
+  "secondaryMuscleGroups": ["Shoulders"],
+  "requiredEquipment": ["Dumbbell"],
+  "difficulty": "Beginner",
+  "instructions": [
+    "Step 1: Stand or sit with a dumbbell held overhead, both hands gripping the weight.",
+    "Step 2: Lower the weight behind your head by bending elbows.",
+    "Step 3: Extend arms to bring the dumbbell back overhead and repeat."
+  ],
+  "durationInMinutes": 2,
+  "caloriesBurnedPerMinute": 6,
+  "wikiLink": "https://en.wikipedia.org/wiki/Triceps_extension",
+  "videoUrl": "https://www.youtube.com/watch?v=5qL0wLO8bgI",
+  "imageUrl": "https://example.com/tricep_extension.jpg",
+  "benefits": [
+    "Isolates and strengthens triceps",
+    "Enhances arm endurance and stability"
+  ],
+  "tags": ["UpperBody", "Strength", "Arms"],
+  "safetyConsiderations": [
+    "Avoid excessive weight to prevent elbow strain.",
+    "Maintain control during the lowering phase."
+  ]
+}
+

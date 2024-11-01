@@ -1,0 +1,49 @@
+/* src/components/ExerciseProgrammer/MuscleGroupSelector.module.css */
+
+.container {
+  max-width: 600px;
+  margin: 0 auto 24px;
+  padding: 0 16px;
+}
+
+.label {
+  display: block;
+  color: #61dafb;
+  font-size: 1.1rem;
+  font-weight: 500;
+  margin-bottom: 12px;
+  text-align: center;
+}
+
+.select {
+  width: 100%;
+  background-color: #282c34;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  color: #e0e0e0;
+  padding: 8px;
+  margin-bottom: 8px;
+}
+
+.select optgroup {
+  background-color: #1a1e24;
+  color: #61dafb;
+  font-weight: 600;
+}
+
+.select option {
+  background-color: #282c34;
+  color: #e0e0e0;
+  padding: 8px;
+}
+
+.select option:hover {
+  background-color: rgba(97, 218, 251, 0.1);
+}
+
+.helpText {
+  text-align: center;
+  color: #a0a0a0;
+  font-size: 0.9rem;
+  margin-top: 8px;
+}

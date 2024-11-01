@@ -150,6 +150,7 @@ export enum Equipment {
   WeightedVest = 'weighted vest',
   AgilityLadder = 'agility ladder',
   Sleds = 'sleds',
+  SquatRack = 'squat rack',
   None = 'none'
 }
 
