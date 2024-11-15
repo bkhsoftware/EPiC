@@ -30,6 +30,7 @@ export enum ExerciseType {
   Endurance = 'endurance',
   Power = 'power',
   Agility = 'agility',
+  HIIT = 'hiit',
   Rehabilitation = 'rehabilitation',
   CoreStability = 'core stability',
   MetabolicConditioning = 'metabolic conditioning'
@@ -179,6 +180,14 @@ export interface Variation {
   description: string;
 }
 
+export interface ExerciseParameters {
+  sets?: number;
+  repsPerSet?: number;
+  restBetweenSets?: number; // in seconds
+  duration?: number; // in minutes
+  intensity: number; // 0 to 1
+}
+
 export interface Exercise {
   id: string;
   name: string;
@@ -201,6 +210,7 @@ export interface Exercise {
   tags: string[];
   createdBy: string;
   lastModified?: Date;
+  parameters?: ExerciseParameters;
 }
 
 export interface WorkoutDay {

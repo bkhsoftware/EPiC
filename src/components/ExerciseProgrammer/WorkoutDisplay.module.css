@@ -4,86 +4,153 @@
   max-width: 1200px;
   margin: 0 auto;
   padding: 20px;
-  color: var(--text-color);
 }
 
 .title {
-  color: #61dafb;
-  margin-bottom: 24px;
-  font-size: 1.5rem;
-  font-weight: 600;
+  font-size: 2rem;
+  font-weight: bold;
   text-align: center;
+  margin-bottom: 2rem;
+  color: var(--text-color);
 }
 
 .grid {
   display: grid;
-  gap: 20px;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
 }
 
 .dayCard {
-  background-color: #282c34;
+  background-color: var(--background-color);
   border: 1px solid var(--border-color);
-  border-radius: 8px;
-  padding: 16px;
+  border-radius: 0.5rem;
+  padding: 1.5rem;
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
 }
 
 .dayTitle {
-  color: #61dafb;
-  font-size: 1.2rem;
+  font-size: 1.25rem;
   font-weight: 600;
-  padding-bottom: 8px;
-  margin-bottom: 16px;
+  color: var(--primary-color);
+  padding-bottom: 0.5rem;
+  margin-bottom: 1rem;
   border-bottom: 2px solid var(--border-color);
 }
 
 .exerciseList {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  space-y: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
 }
 
 .exerciseItem {
-  background-color: rgba(255, 255, 255, 0.05);
+  background-color: var(--input-background);
   border: 1px solid var(--border-color);
-  border-radius: 6px;
-  padding: 12px;
-  margin-bottom: 12px;
+  border-radius: 0.5rem;
+  padding: 1rem;
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: all 0.2s ease;
 }
 
 .exerciseItem:hover {
-  background-color: rgba(97, 218, 251, 0.1);
   transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  border-color: var(--primary-color);
 }
 
 .exerciseName {
-  color: #e0e0e0;
-  font-weight: 500;
-  margin-bottom: 4px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-color);
+  margin-bottom: 0.5rem;
+}
+
+.exerciseType {
+  background-color: var(--primary-color);
+  color: var(--background-color);
+  font-size: 0.875rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
 }
 
 .exerciseDetails {
-  color: #a0a0a0;
+  color: var(--text-color);
+  opacity: 0.9;
   font-size: 0.9rem;
 }
 
+.equipment {
+  margin-top: 0.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.equipmentTag {
+  background-color: var(--secondary-color);
+  color: var(--background-color);
+  font-size: 0.75rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  opacity: 0.8;
+}
+
 .targetMuscles {
-  margin-top: 16px;
-  padding-top: 12px;
+  margin-top: 1.5rem;
+  padding-top: 1rem;
   border-top: 1px solid var(--border-color);
-  color: #a0a0a0;
-  font-size: 0.9rem;
+}
+
+.targetTitle {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-color);
+  margin-bottom: 0.5rem;
+}
+
+.muscleTagContainer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.muscleTag {
+  background-color: var(--accent-color);
+  color: var(--background-color);
+  font-size: 0.75rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
 }
 
 .intensity {
   text-align: center;
-  margin-top: 24px;
-  padding: 12px;
-  background-color: rgba(97, 218, 251, 0.1);
-  border-radius: 6px;
-  color: #61dafb;
+  margin-top: 2rem;
+  padding: 1rem;
+  background-color: var(--input-background);
+  border: 1px solid var(--border-color);
+  border-radius: 0.5rem;
+  font-size: 1.25rem;
+  color: var(--primary-color);
+}
+
+.exerciseWrapper {
+  transition: transform 0.2s ease;
+}
+
+.exerciseWrapper:hover {
+  transform: scale(1.02);
+}
+
+/* Dark mode specific styles */
+:global(.dark) .dayCard {
+  background-color: var(--background-color);
+}
+
+:global(.dark) .exerciseItem {
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+:global(.dark) .exerciseType {
+  background-color: var(--primary-color);
+  color: var(--background-color);
 }
