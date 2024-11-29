@@ -240,5 +240,90 @@ export interface FilterOptions {
   benefit?: string;
 }
 
+export interface ProgramGenerationControls {
+  exercisesPerSession: number;     // How many exercises per workout session
+  varietyPreference: number;       // 0-1, how much variety between sessions
+  intensityPreference: number;     // 0-1, preferred workout intensity
+  strengthFocus: number;           // 0-1, preference for strength vs cardio
+  sessionDuration: number;         // Desired session duration in minutes
+  restPeriods: number;            // Preferred rest period between sets
+  setsPreference: {
+    min: number;
+    max: number;
+  };
+  repsPreference: {
+    min: number;
+    max: number;
+  };
+}
+
+export interface WorkoutGenerationParams {
+  userProfile: UserProfile;
+  selectedMuscleGroups: MuscleGroup[];
+  availableExercises: Exercise[];
+  exercisesPerSession: number;
+  varietyPreference: number;
+  intensityPreference: number;
+  strengthFocus: number;
+  sessionDuration: number;
+  restPeriods: number;
+  setsPreference: {
+    min: number;
+    max: number;
+  };
+  repsPreference: {
+    min: number;
+    max: number;
+  };
+}
+
+export interface ExerciseParameters {
+  sets?: number;
+  repsPerSet?: number;
+  restBetweenSets?: number;
+  duration?: number;
+  intensity: number;
+}
+
+export interface DayWorkoutParams {
+  userProfile: UserProfile;
+  availableExercises: Exercise[];
+  dayTargets: MuscleGroup[];
+  baseIntensity: number;
+  dayIndex: number;
+  strengthExerciseCount: number;
+  cardioExerciseCount: number;
+  strengthTime: number;
+  cardioTime: number;
+  setsPreference: {
+    min: number;
+    max: number;
+  };
+  repsPreference: {
+    min: number;
+    max: number;
+  };
+  varietyPreference: number;
+}
+
+export interface ProgramControlsProps {
+  defaultValues: ProgramGenerationControls;
+  onControlsChange: (values: ProgramGenerationControls) => void;
+}
+
+export interface GeneratorResult {
+  plan: WorkoutPlan;
+  debug: {
+    params: WorkoutGenerationParams;
+    workoutDays: string[];
+    baseIntensity: number;
+    generatedDays: Array<{
+      dayOfWeek: string;
+      targets: MuscleGroup[];
+      exercises: string[];
+    }>;
+  };
+}
+
 export type NewUserProfile = Omit<UserProfile, 'id'>;
 export type NewExercise = Omit<Exercise, 'id'>;

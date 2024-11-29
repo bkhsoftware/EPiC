@@ -12,23 +12,43 @@ EPiC is evolving to prepare for potential integration with CosmicSyncCore, a P2P
 - Advanced filtering of exercises by category, difficulty, type, equipment, and muscle group
 - Add, edit, and delete exercises
 - Generate personalized workout plans based on user preferences
+- Fine-grained control over workout program generation:
+  - Exercise variety level
+  - Workout intensity
+  - Strength vs cardio focus
+  - Set and rep ranges
+  - Session duration
 - Save and load custom workout plans
 - Offline functionality for use without internet connection
 - Multi-language support (currently English, Spanish, and Swedish)
 - Responsive design for use on various devices
-- Pagination for better navigation through exercise list
 - Dark mode with a terminal-like theme
 - Customizable settings for user preferences
 - Installable as a PWA on supported devices
 - Available on Google Play Store as a Trusted Web Activity (TWA)
 
-## Latest Updates (v0.4.1)
+## Program Generation Controls
 
-- Unified exercise data management system
-- Improved dark mode implementation with better contrast
-- Enhanced exercise loading and filtering capabilities
-- Better error handling and debugging support
-- Consolidated exercise service layer
+The new program generation interface allows users to customize their workout plans with the following parameters:
+
+- **Exercise Variety**: Control how much variation there is between workout sessions
+- **Workout Intensity**: Adjust the overall intensity of the generated program
+- **Strength vs Cardio**: Balance between strength training and cardiovascular exercises
+- **Sets and Reps**: Define custom ranges for exercise sets and repetitions
+- **Session Duration**: Set the desired length of workout sessions
+
+These controls help create more personalized and effective workout programs that match individual preferences and goals.
+
+## Latest Updates (v0.4.2)
+
+- Advanced workout program controls for customization
+  - Exercise variety preference slider
+  - Workout intensity control
+  - Strength vs cardio focus adjustment
+  - Set and rep range controls
+  - Session duration control
+- Improved exercise selection algorithm with muscle group targeting
+- Debug information panel for workout generation
 
 ## Technologies Used
 

@@ -1,26 +1,44 @@
-import { Exercise, UserProfile, WorkoutPlan, MuscleGroup, ExerciseType, Goal, Difficulty } from '../../types';
+// src/components/ExerciseProgrammer/workoutPlanGenerator.ts
+
 import { 
-  calculateExerciseDuration,
+  Exercise, 
+  UserProfile, 
+  WorkoutPlan, 
+  MuscleGroup, 
+  ExerciseType,
+  ExerciseParameters,
+  Goal, 
+  Difficulty,
+  WorkoutGenerationParams,
+  DayWorkoutParams,
+  GeneratorResult
+} from '../../types';
+
+import {
   calculateIntensity,
   getOptimizedWorkoutDays,
   filterExercisesByEquipment,
   getTargetMuscleGroups,
   formatExerciseInstructions,
   getExerciseDuration,
-  ExerciseParameters,
   ExerciseTimings,
-  exerciseTimings
+  exerciseTimings,
+  calculateExerciseDuration
 } from '../../utils/workoutUtils';
+
+import {
+  isStrengthExercise,
+  isCardioExercise,
+  matchesTargets,
+  getDayTargetMuscles
+} from '../../utils/workoutGeneratorUtils';
 
 const DEBUG = true;
 const log = (...args: any[]) => {
   if (DEBUG) console.log(...args);
 };
 
-interface GeneratorResult {
-  plan: WorkoutPlan;
-  debug: any;
-}
+
 
 // Define type order as a const to ensure type safety
 const typeOrder = {
@@ -37,148 +55,70 @@ const typeOrder = {
   [ExerciseType.MetabolicConditioning]: 11
 } as const;
 
-interface GeneratorResult {
-  plan: WorkoutPlan;
-  debug: any;
-}
-
-export async function generateWorkoutPlan(
-  exercises: Exercise[],
-  userProfile: UserProfile,
-  selectedMuscleGroups: MuscleGroup[]
-): Promise<GeneratorResult> {
-  const debug: any = {
-    userProfile,
-    selectedMuscleGroups: selectedMuscleGroups.map(mg => mg.toString()),
-    totalAvailableExercises: exercises.length,
-    exerciseDetails: exercises.map(e => ({
-      name: e.name,
-      primaryMuscle: e.primaryMuscleGroup,
-      secondaryMuscles: e.secondaryMuscleGroups,
-      type: e.primaryType,
-      difficulty: e.difficulty
-    }))
-  };
-
-  console.log('Starting workout plan generation');
-  console.log('User profile:', userProfile);
-  console.log('Selected muscle groups:', selectedMuscleGroups);
-
-  // Get workout days
-  const workoutDays = getOptimizedWorkoutDays(userProfile);
-  debug.workoutDays = workoutDays;
-
-  // Calculate base intensity
-  const baseIntensity = calculateIntensity(userProfile);
-  debug.baseIntensity = baseIntensity;
-
-  // Filter available exercises based on equipment
-  let availableExercises = filterExercisesByEquipment(exercises, userProfile.availableEquipment);
-  debug.availableExercises = availableExercises.length;
-  debug.availableExerciseNames = availableExercises.map(e => e.name);
-
-  console.log('Filtered exercises by equipment:', {
-    total: availableExercises.length,
-    exercises: availableExercises.map(e => ({
-      name: e.name,
-      primaryMuscle: e.primaryMuscleGroup,
-      secondaryMuscles: e.secondaryMuscleGroups,
-      type: e.primaryType,
-      difficulty: e.difficulty
-    }))
-  });
-
-  // Use selected muscle groups or default to a balanced split
-  const muscleGroups = selectedMuscleGroups.length > 0 ? selectedMuscleGroups : [
-    MuscleGroup.FullBody,
-    MuscleGroup.Chest,
-    MuscleGroup.Back,
-    MuscleGroup.Quads,
-    MuscleGroup.Hamstrings,
-    MuscleGroup.Glutes,
-    MuscleGroup.Abs,
-    MuscleGroup.Obliques,
-    MuscleGroup.TransverseAbdominis
-  ];
-
-  console.log('Using muscle groups:', muscleGroups);
-
-  // Create muscle group chunks for each day
-  const musclesPerDay = Math.max(2, Math.ceil(muscleGroups.length / workoutDays.length));
-  const muscleGroupChunks = [];
+export async function generateWorkoutPlan(params: WorkoutGenerationParams): Promise<GeneratorResult> {
+  console.log('Starting workout plan generation with params:', params);
   
-  for (let i = 0; i < muscleGroups.length; i += musclesPerDay) {
-    muscleGroupChunks.push(muscleGroups.slice(i, i + musclesPerDay));
-  }
-
-  // Ensure we have chunks for all days
-  while (muscleGroupChunks.length < workoutDays.length) {
-    muscleGroupChunks.push([MuscleGroup.FullBody]);
-  }
-
-  console.log('Muscle group chunks:', muscleGroupChunks);
+  const workoutDays = getOptimizedWorkoutDays(params.userProfile);
+  const baseIntensity = params.intensityPreference;
 
   const plan: WorkoutPlan = {
-    name: `${userProfile.name}'s Workout Plan`,
+    name: `${params.userProfile.name}'s Workout Plan`,
     days: [],
     week: 1,
     intensity: baseIntensity,
-    targetMuscleGroups: muscleGroups
+    targetMuscleGroups: params.selectedMuscleGroups
+  };
+
+  // Debug information
+  const debug = {
+    params,
+    workoutDays,
+    baseIntensity,
+    generatedDays: [] as any[]
   };
 
   // Generate workouts for each day
   for (let i = 0; i < workoutDays.length; i++) {
     const dayOfWeek = workoutDays[i];
-    const dayTargets = muscleGroupChunks[i % muscleGroupChunks.length];
-    
-    console.log(`\nGenerating workout for ${dayOfWeek}:`, {
+    const dayTargets = getDayTargetMuscles(
+      params.selectedMuscleGroups,
+      i,
+      params.varietyPreference
+    );
+
+    const dayExercises = await generateDayWorkout({
+      userProfile: params.userProfile,
+      availableExercises: params.availableExercises,
+      dayTargets,
+      baseIntensity,
       dayIndex: i,
-      targets: dayTargets
+      strengthExerciseCount: Math.round(params.exercisesPerSession * params.strengthFocus),
+      cardioExerciseCount: Math.round(params.exercisesPerSession * (1 - params.strengthFocus)),
+      strengthTime: params.sessionDuration * params.strengthFocus,
+      cardioTime: params.sessionDuration * (1 - params.strengthFocus),
+      setsPreference: params.setsPreference,
+      repsPreference: params.repsPreference,
+      varietyPreference: params.varietyPreference
     });
 
-    debug[`day${i}Targets`] = dayTargets;
-
-  const dayExercises = await generateDayWorkout(
-    userProfile,
-    availableExercises,
-    dayTargets,
-    baseIntensity,
-    i,
-    plan.days,
-    debug
-  );
-
-    console.log(`Generated exercises for ${dayOfWeek}:`, {
-      count: dayExercises.length,
+    debug.generatedDays.push({
+      dayOfWeek,
+      targets: dayTargets,
       exercises: dayExercises.map(e => e.name)
     });
-
-    debug[`day${i}Exercises`] = dayExercises.map(e => e.name);
 
     if (dayExercises.length > 0) {
       plan.days.push({
         dayOfWeek,
         exercises: dayExercises,
         targetMuscleGroups: dayTargets,
-        totalVolume: calculateDayVolume(dayExercises, userProfile)
+        totalVolume: calculateDayVolume(dayExercises, params.userProfile)
       });
-    } else {
-      console.log(`WARNING: No exercises generated for ${dayOfWeek}`);
     }
   }
 
-  console.log('\nFinal plan:', {
-    totalDays: plan.days.length,
-    daysWithExercises: plan.days.filter(d => d.exercises.length > 0).length,
-    exercisesPerDay: plan.days.map(d => ({
-      day: d.dayOfWeek,
-      count: d.exercises.length
-    }))
-  });
-
   return { plan, debug };
 }
-
 const difficultyLevels = {
   [Difficulty.Beginner]: 1,
   [Difficulty.Intermediate]: 2,
@@ -188,124 +128,99 @@ const difficultyLevels = {
   [Difficulty.Master]: 6
 } as const;
 
-async function generateDayWorkout(
-  profile: UserProfile,
-  availableExercises: Exercise[],
-  targetMuscles: MuscleGroup[],
-  baseIntensity: number,
-  dayIndex: number,
-  previousDays: Array<{
-    dayOfWeek: string;
-    exercises: Exercise[];
-    targetMuscleGroups: MuscleGroup[];
-    totalVolume: number;
-  }> = [],
-  debug: any
-): Promise<Exercise[]> {
+async function generateDayWorkout(params: DayWorkoutParams): Promise<Exercise[]> {
   const dayExercises: Exercise[] = [];
-  let remainingDuration = calculateTotalWorkoutDuration(profile);
+  let remainingStrengthTime = params.strengthTime;
+  let remainingCardioTime = params.cardioTime;
 
-  // Normalize muscle group names for comparison
-  const normalizeMuscleName = (name: string): string => 
-    name.toLowerCase().replace(/[\s-_]+/g, '');
+  const strengthExercises = params.availableExercises.filter((e: Exercise) => 
+    isStrengthExercise(e) && matchesTargets(e, params.dayTargets)
+  );
 
-  const normalizedTargets = targetMuscles.map(normalizeMuscleName);
-  
-  debug[`day${dayIndex}Details`] = {
-    targetMuscles,
-    normalizedTargets,
-    availableExercisesCount: availableExercises.length
-  };
-
-  // Filter exercises
-  const filteredExercises = availableExercises.filter(exercise => {
-    const primaryNormalized = normalizeMuscleName(exercise.primaryMuscleGroup);
-    const secondaryNormalized = exercise.secondaryMuscleGroups.map(normalizeMuscleName);
-
-    const matchesPrimary = normalizedTargets.includes(primaryNormalized);
-    const matchesSecondary = secondaryNormalized.some(muscle => 
-      normalizedTargets.includes(muscle)
-    );
-    const isFullBody = normalizedTargets.includes('fullbody') && 
-                      (primaryNormalized === 'fullbody' || exercise.secondaryMuscleGroups.length >= 3);
-
-    // Add filtering details to debug
-    if (!debug[`day${dayIndex}Filtering`]) {
-      debug[`day${dayIndex}Filtering`] = [];
-    }
-    debug[`day${dayIndex}Filtering`].push({
-      exercise: exercise.name,
-      primaryMuscle: primaryNormalized,
-      secondaryMuscles: secondaryNormalized,
-      matchesPrimary,
-      matchesSecondary,
-      isFullBody,
-      passed: matchesPrimary || matchesSecondary || isFullBody
-    });
-
-    return matchesPrimary || matchesSecondary || isFullBody;
-  });
-
-  debug[`day${dayIndex}FilteredExercises`] = {
-    before: availableExercises.length,
-    after: filteredExercises.length,
-    matches: filteredExercises.map(e => e.name)
-  };
-
-  // Sort exercises by type
-  const sortedExercises = filteredExercises.sort((a, b) => {
-    const priorityA = typeOrder[a.primaryType] ?? 99;
-    const priorityB = typeOrder[b.primaryType] ?? 99;
-    return priorityA - priorityB;
-  });
-
-  // Add exercises while respecting time constraints
-  for (const exercise of sortedExercises) {
-    const timing = exerciseTimings[exercise.primaryType] as ExerciseTimings | undefined;
-    if (!timing) {
-      if (!debug[`day${dayIndex}TimingIssues`]) {
-        debug[`day${dayIndex}TimingIssues`] = [];
+  for (let i = 0; i < params.strengthExerciseCount; i++) {
+    const exercise = selectExercise(strengthExercises, dayExercises, params);
+    if (exercise) {
+      const duration = getExerciseDuration(exercise, {
+        sets: params.setsPreference.min,
+        repsPerSet: params.repsPreference.min,
+        intensity: params.baseIntensity
+      });
+      
+      if (duration > 0 && duration <= remainingStrengthTime) {
+        dayExercises.push(exercise);
+        remainingStrengthTime = Math.max(0, remainingStrengthTime - duration);
       }
-      debug[`day${dayIndex}TimingIssues`].push({
-        exercise: exercise.name,
-        type: exercise.primaryType
-      });
-      continue;
     }
-
-    const duration = getExerciseDuration(exercise, {
-      ...timing,
-      intensity: baseIntensity * (timing.intensity || 1)
-    });
-    
-    if (!debug[`day${dayIndex}ExerciseConsideration`]) {
-      debug[`day${dayIndex}ExerciseConsideration`] = [];
-    }
-    debug[`day${dayIndex}ExerciseConsideration`].push({
-      exercise: exercise.name,
-      duration,
-      remainingDuration,
-      exerciseCount: dayExercises.length,
-      canAdd: duration <= remainingDuration && dayExercises.length < 4
-    });
-
-    if (duration <= remainingDuration && dayExercises.length < 4) {
-      dayExercises.push({
-        ...exercise,
-        durationInMinutes: duration
-      });
-      remainingDuration -= duration;
-    }
-
-    if (dayExercises.length >= 4 || remainingDuration <= 5) break;
   }
 
-  debug[`day${dayIndex}FinalExercises`] = {
-    count: dayExercises.length,
-    exercises: dayExercises.map(e => e.name)
-  };
+  const cardioExercises = params.availableExercises.filter((e: Exercise) => 
+    isCardioExercise(e) && matchesTargets(e, params.dayTargets)
+  );
+
+  for (let i = 0; i < params.cardioExerciseCount; i++) {
+    const exercise = selectExercise(cardioExercises, dayExercises, params);
+    if (exercise) {
+      const duration = getExerciseDuration(exercise, {
+        duration: Math.min(30, remainingCardioTime),
+        intensity: params.baseIntensity
+      });
+      
+      if (duration > 0 && duration <= remainingCardioTime) {
+        dayExercises.push(exercise);
+        remainingCardioTime = Math.max(0, remainingCardioTime - duration);
+      }
+    }
+  }
 
   return dayExercises;
+}
+
+function selectExercise(
+  available: Exercise[], 
+  selected: Exercise[], 
+  params: DayWorkoutParams
+): Exercise | null {
+  // Sort available exercises by suitability
+  const sortedExercises = available
+    .filter(e => !selected.includes(e))
+    .sort((a, b) => {
+      const scoreA = calculateExerciseScore(a, selected, params);
+      const scoreB = calculateExerciseScore(b, selected, params);
+      return scoreB - scoreA;
+    });
+
+  return sortedExercises[0] || null;
+}
+
+function calculateExerciseScore(
+  exercise: Exercise,
+  selectedExercises: Exercise[],
+  params: DayWorkoutParams
+): number {
+  const { varietyPreference, userProfile } = params;
+  
+  let score = 1;
+
+  // Prefer exercises that match the user's level
+  const levelMatch = Math.abs(
+    difficultyLevels[exercise.difficulty] - 
+    difficultyLevels[userProfile.difficulty]
+  );
+  score *= (1 - levelMatch * 0.2);
+
+  // Prefer varied muscle groups if variety is high
+  const muscleGroupOverlap = selectedExercises.filter(e =>
+    e.primaryMuscleGroup === exercise.primaryMuscleGroup
+  ).length;
+  score *= (1 - muscleGroupOverlap * varietyPreference);
+
+  // Prefer exercises that use available equipment
+  const hasRequiredEquipment = exercise.requiredEquipment.every(eq =>
+    userProfile.availableEquipment.includes(eq) || eq.toLowerCase() === 'none'
+  );
+  score *= hasRequiredEquipment ? 1 : 0;
+
+  return score;
 }
 
 function calculateTotalWorkoutDuration(profile: UserProfile): number {
@@ -333,3 +248,5 @@ function calculateDayVolume(exercises: Exercise[], profile: UserProfile): number
     return total + (duration * exercise.caloriesBurnedPerMinute);
   }, 0);
 }
+
+

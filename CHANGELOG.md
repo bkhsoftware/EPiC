@@ -5,6 +5,30 @@ All notable changes to the EPiC (Exercise Programmer in Code) project will be do
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.4.2] - 2024-11-29
+
+### Added
+- Advanced workout program controls for customization
+  - Exercise variety preference slider
+  - Workout intensity control
+  - Strength vs cardio focus adjustment
+  - Set and rep range controls
+  - Session duration control
+- Improved exercise selection algorithm with muscle group targeting
+- Debug information panel for workout generation
+
+### Changed
+- Enhanced workout plan generation with better exercise distribution
+- Improved type safety across components
+- Updated exercise duration calculations for better accuracy
+- Refined user interface for program controls
+
+### Fixed
+- Type conflicts in workout generation parameters
+- Exercise duration calculation edge cases
+- Component prop type mismatches
+- Exercise selection algorithm bugs
+
 ## [0.4.1] - 2024-10-25
 
 ### Added
