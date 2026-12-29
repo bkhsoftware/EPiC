@@ -1,5 +1,6 @@
 // Every movement EPiC knows. One entry:
 // m(id, group, level 1-5, 'body areas it loads', 'things it needs', position, tradition, extras, [Swedish], [English])
+// LIGHT, further down, lists the areas a movement uses without loading them much.
 // Areas: knees wrists shoulders back neck hips balance floor. Things: wall chair counter towel bag.
 // extras: sides = the two sides are done one after the other, hold = you stay in the position, backup = only used when nothing else fits.
 // Texts: [name, step, step, step, what to mind]
@@ -208,6 +209,22 @@ m('legs-wall', 'calm', 1, 'floor', 'wall', 'floor', 'yoga', { hold: true },
 m('rest', 'calm', 1, 'floor', '', 'floor', 'yoga', { hold: true },
   ['Ligg och landa', 'Ligg på rygg med armar och ben utslagna.', 'Låt golvet bära hela din tyngd.', 'Lägg märke till hur kroppen känns nu.', 'Lägg en kudde under knäna om ryggen vill det.'],
   ['Lie and settle', 'Lie on your back with your arms and legs spread out.', 'Let the floor carry all your weight.', 'Notice how your body feels now.', 'Put a cushion under your knees if your back wants it.']);
+
+/* ---------- Used lightly ---------- */
+// Areas that take part in a movement without carrying much. Those who want to can leave these movements out too.
+// A movement that is missing here uses none of the areas beyond what is listed as loaded above.
+const LIGHT = {
+  march: 'knees hips balance', shake: 'knees shoulders wrists', dance: 'knees hips back shoulders', 'arm-swings': 'knees', 'lift-sky': 'knees neck wrists', 'side-bend': 'hips neck', 'hip-circles': 'knees',
+  'cat-cow': 'back neck shoulders', 'down-dog': 'back neck hips', 'low-lunge': 'balance back shoulders', 'deep-squat': 'back balance', ginga: 'hips back shoulders',
+  'fist-press': 'shoulders wrists', 'counter-push': 'back', 'knee-push': 'back neck', 'push-up': 'back neck', dand: 'hips neck knees',
+  'blade-squeeze': 'shoulders neck', 'towel-pull': 'back shoulders wrists hips', 'back-lift': 'shoulders', 'bag-row': 'shoulders wrists knees', swimming: 'hips', 'bag-row-two': 'shoulders wrists knees hips neck',
+  'calf-raise': 'balance', 'chair-stand': 'hips back balance', 'leg-raise': 'hips back knees', 'wall-sit': 'hips back', squat: 'hips back balance shoulders', 'split-squat': 'hips', 'side-lunge': 'balance back', 'reverse-lunge': 'hips', baithak: 'hips back shoulders',
+  'leg-back': 'balance back hips', 'hip-hinge': 'hips knees', bridge: 'back hips neck knees', 'bag-lift': 'hips knees wrists shoulders', 'single-bridge': 'hips neck knees',
+  'knee-lift': 'balance hips knees', 'toe-taps': 'hips back', 'bag-hold': 'shoulders wrists back', 'bird-dog': 'back shoulders hips balance neck', 'knee-plank': 'back neck', 'dead-bug': 'hips back', 'side-plank-knee': 'back hips neck', plank: 'neck', bear: 'back hips neck', 'side-plank': 'hips neck',
+  'weight-shift': 'knees hips balance shoulders', 'one-leg': 'hips knees', tree: 'knees back', 'warrior-two': 'balance back', 'warrior-three': 'hips knees neck',
+  'stand-tree': 'knees shoulders', child: 'back hips neck', 'knees-hug': 'back neck', 'legs-wall': 'hips back',
+};
+for (const x of MOVES) x.light = words(LIGHT[x.id]);
 
 export const BY_ID = Object.fromEntries(MOVES.map(x => [x.id, x]));
 

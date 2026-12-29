@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
-import { MOVES, BY_ID, GROUPS, MAIN, AREAS, THINGS, LENGTHS, context, allowed, plan, choose, step, others, learn, clean, week, period, iso, parse } from '../js/model.js';
+import { MOVES, BY_ID, GROUPS, MAIN, AREAS, THINGS, LENGTHS, GENTLE, KINDS, context, allowed, plan, revise, choose, step, others, learn, clean, week, period, iso, parse } from '../js/model.js';
 import { TRADITIONS } from '../data/moves.js';
 import { FIG } from '../data/figures.js';
 import { solve, blend, BODY } from '../js/figure.js';
@@ -13,6 +13,7 @@ test('every movement is complete in both languages, and has a picture', () => {
   for (const x of MOVES) {
     assert.ok(FIG[x.id], `${x.id} has no picture`); assert.ok(GROUPS.includes(x.group)); assert.ok(x.level >= 1 && x.level <= 5); assert.ok(!x.from || TRADITIONS[x.from], x.from);
     for (const a of x.areas) assert.ok(AREAS.includes(a), `${x.id}: ${a}`); for (const a of x.things) assert.ok(THINGS.includes(a), `${x.id}: ${a}`);
+    for (const a of x.light) { assert.ok(AREAS.includes(a) && a !== 'floor', `${x.id}: ${a}`); assert.ok(!x.areas.includes(a), `${x.id}: ${a} is both loaded and light`); }
     assert.equal(x.areas.includes('floor'), x.pos === 'floor', `${x.id}: the floor`);
     for (const l of ['sv', 'en']) for (const t of [x[l].name, ...x[l].steps, x[l].mind]) assert.ok(typeof t === 'string' && t.length > 2, `${x.id} ${l}`);
     for (const l of ['sv', 'en']) for (const t of [...x[l].steps, x[l].mind]) assert.match(t, /[.]$/, `${x.id} ${l}: ${t}`);
@@ -38,9 +39,30 @@ test('with any one or two areas to go easy on, every session is full and never l
   }
 });
 
-test('with everything to go easy on, or nothing at home, there is still a session', () => {
-  for (const s of [{ care: AREAS }, { things: [] }, { care: ['back', 'floor'], things: [] }, { care: AREAS, things: [] }]) for (const length of LENGTHS) {
-    const c = context({ settings: s }), p = plan(length, c); assert.equal(p.length, length, JSON.stringify(s)); for (const i of p) assert.ok(allowed(BY_ID[i.id], c));
+test('in strict mode nothing uses those areas even lightly, and sessions get shorter instead of repeating themselves', () => {
+  for (const care of [...pairs, AREAS]) for (const things of [THINGS, []]) for (const length of LENGTHS) {
+    const c = context({ settings: { care, things, strict: true } }), p = plan(length, c), n = {};
+    assert.ok(p.length <= length);
+    for (const i of p) { const x = BY_ID[i.id]; assert.ok(![...x.areas, ...x.light].some(a => care.includes(a)), `${care}: ${i.id}`); n[i.id] = (n[i.id] ?? 0) + 1; }
+    for (const k in n) assert.ok(n[k] <= (length === 15 ? 3 : 2), `${k} ${n[k]} times`);
+  }
+});
+
+test('a missing group never pushes another one out', () => {
+  for (const base of [1, 2, 3]) for (const length of [10, 15]) for (const g of MAIN) {
+    const c = context({ settings: { base }, bans: MOVES.filter(x => x.group === g).map(x => x.id) }), p = plan(length, c);
+    assert.deepEqual(MAIN.filter(k => !p.some(i => i.group === k)), [g]); assert.equal(p.length, length);
+  }
+});
+
+test('refusing everything gives an empty session, not a broken one', () => { for (const n of LENGTHS) assert.deepEqual(plan(n, context({ bans: MOVES.map(x => x.id) })), []); });
+
+test('a gentle moment has no strength movements in it', () => { for (const care of pairs) assert.ok(plan(GENTLE, context({ settings: { base: 3, care } })).every(i => !MAIN.includes(i.group) && BY_ID[i.id].level <= 3)); });
+
+test('refusing a movement in the middle of a session also changes what comes later', () => {
+  for (const length of LENGTHS) for (const base of [1, 3]) for (const seed of [1, 2, 3]) {
+    const c = context({ settings: { base }, seed }), p = plan(length, c);
+    p.forEach((x, n) => { const l = learn({ [x.id]: 'pain' }, c), after = { ...c, ...l, s: { ...c.s, care: BY_ID[x.id].areas } }, r = revise(p, n, after); assert.deepEqual(r.slice(0, n), p.slice(0, n)); assert.ok(r.length <= p.length); for (const y of r.slice(n)) assert.ok(allowed(BY_ID[y.id], after), `${x.id} to ${y.id}`); });
   }
 });
 
@@ -88,7 +110,7 @@ test('after pain comes something gentler, never something as heavy that loads th
     for (let n = 0; now && n < 15; n++) {
       c = { ...c, ...learn({ [now.id]: 'pain' }, c) }; hurt.push(now); const next = choose(now.group, c);
       if (next) { assert.ok(allowed(next, c)); for (const h of hurt) { assert.notEqual(next.id, h.id); assert.ok(next.level < h.level || (body(h).length && !body(h).some(a => next.areas.includes(a))), `${h.id} hurt, then ${next.id}`); } }
-      for (const n of LENGTHS) assert.equal(plan(n, c).length, n); now = next;
+      for (const n of LENGTHS) assert.ok(plan(n, c).length <= n); now = next;
     }
     assert.equal(now, null);
   }
@@ -102,9 +124,14 @@ test('saved data survives being damaged, and never brings anything unknown in', 
   assert.deepEqual(clean(JSON.parse(JSON.stringify(o))), o);
 });
 
+test('other kinds of movement are kept, and data from version 1.0 still loads', () => {
+  const o = clean({ settings: { base: 2, care: ['back'], things: ['wall'], pace: 'steady', goal: 3 }, log: [{ d: '2026-12-29', k: 'w', min: 20 }, { d: '2026-12-29', k: 'w', min: 45, a: 'bike' }, { d: '2026-12-29', k: 'w', min: 15, a: 'own', n: '  Paddla  ' }, { d: '2026-12-29', k: 'w', min: 15, a: 'nonsense' }] });
+  assert.equal(o.settings.goal, 3); assert.equal(o.settings.strict, false); assert.deepEqual(o.log.map(e => [e.a, e.n]), [[undefined, undefined], ['bike', undefined], ['own', 'Paddla'], [undefined, undefined]]); assert.deepEqual(o.mine, []);
+});
+
 test('weeks start on Monday, also across the new year and summer time', () => {
   const log = [{ d: '2026-12-27', k: 's', min: 10 }, { d: '2026-12-28', k: 's', min: 10 }, { d: '2027-01-02', k: 'w', min: 30 }];
-  assert.deepEqual(week(log, parse('2027-01-03')), { sessions: 1, home: 10, walk: 30 });
+  assert.deepEqual(week(log, parse('2027-01-03')), { sessions: 1, other: 30, onlyWalks: true });
   assert.equal(iso(parse('2026-03-29')), '2026-03-29'); const a = []; for (let i = 0; i < 400; i++) a.push(period(new Date(2026, 0, 5 + i))); for (let i = 1; i < a.length; i++) assert.ok(a[i] - a[i - 1] === 0 || a[i] - a[i - 1] === 1);
 });
 

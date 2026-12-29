@@ -22,10 +22,11 @@ To publish it, turn on GitHub Pages for the main branch and the root folder.
 | `js/figure.js` | Draws and animates a figure from a pose. Limbs have fixed lengths, so a figure can't stretch |
 | `js/model.js` | Chooses sessions and learns from how they felt. No page or storage, so it can be tested |
 | `js/player.js` | The guided session: clock, tones, optional voice |
+| `js/rug.js` | The stripes, and the rug as a picture to save |
 | `js/app.js` | The pages. State is saved in the browser under `epic.v1` |
 | `sw.js` | Offline support. Raise `VERSION` whenever a file changes |
 
-To add a movement, add an entry in `data/moves.js` and a pose with the same id in `data/figures.js`. The tests then check both.
+To add a movement, add an entry in `data/moves.js` and a pose with the same id in `data/figures.js`. The tests then check both. Say which areas it loads, and under `LIGHT` which ones it uses without loading them much.
 
 `docs/lists` holds the exercise lists from the first version, about 1,660 names from 20 kinds of movement, as a source for later.
 
